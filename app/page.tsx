@@ -1,6 +1,8 @@
 import About from '@/components/About'
+import FeaturedProjects from '@/components/FeaturedProjects'
 import Hero from '@/components/Hero'
 import Nav from '@/components/Nav'
+import ProjectGallery from '@/components/ProjectGallery'
 import NextSections from '@/components/NextSections'
 import SignatureIntro from '@/components/SignatureIntro'
 
@@ -12,6 +14,8 @@ export default function Page() {
       <main>
         <Hero />
         <About />
+        <FeaturedProjects />
+        <ProjectGallery />
         <NextSections />
       </main>
     </>

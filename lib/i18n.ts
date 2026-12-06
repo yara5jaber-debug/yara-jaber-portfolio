@@ -22,6 +22,21 @@ const en = {
       { k: 'Based in', v: 'Gaza, Palestine' },
     ] as Row[],
   },
+  projectsSection: {
+    num: '02', label: 'SELECTED WORK', title: ['Selected', 'Work.'] as [string, string],
+    statement: 'Thoughtfully built digital experiences, where design meets engineering.',
+    view: 'Read the case study', live: 'Live demo', code: 'Source code',
+    highlights: 'Highlights', stack: 'Stack', previews: 'Previews',
+    needShot: 'Screenshot needed', addFile: 'Add this file',
+    caseLabel: 'CASE STUDY', back: 'All work', next: 'Next project', contents: 'Contents', glance: 'At a glance', gallery: 'More views', category: 'Category',
+    controls: 'Screenshot navigation', prev: 'Previous screenshot', nextShot: 'Next screenshot', showShot: 'Show screenshot', of: 'of',
+  },
+  gallerySection: {
+    num: '03', label: 'MORE WORK', title: ['More', 'Projects.'] as [string, string],
+    statement: 'More projects, built along the way.',
+    index: 'Projects', live: 'Live demo', code: 'Source code', details: 'Project details',
+    noLive: 'No public demo link yet', next: 'Next section', features: 'Features', views: 'Views',
+  },
 }
 export type Dict = typeof en
 const ar: Dict = {
@@ -45,6 +60,21 @@ const ar: Dict = {
       { k: 'اللغات', v: 'العربية (لغة أم) · الإنجليزية (متوسط)' },
       { k: 'المكان', v: 'غزة، فلسطين' },
     ] as Row[],
+  },
+  projectsSection: {
+    num: '٠٢', label: 'أعمال مختارة', title: ['أعمال', 'مختارة.'],
+    statement: 'مشاريع رقمية تجمع بين التصميم المدروس والهندسة البرمجية.',
+    view: 'اقرأ دراسة الحالة', live: 'العرض المباشر', code: 'الكود المصدري',
+    highlights: 'أبرز النقاط', stack: 'التقنيات', previews: 'المعاينات',
+    needShot: 'لقطة شاشة مطلوبة', addFile: 'أضيفي هذا الملف',
+    caseLabel: 'دراسة حالة', back: 'كل الأعمال', next: 'المشروع التالي', contents: 'المحتويات', glance: 'نظرة سريعة', gallery: 'لقطات إضافية', category: 'التصنيف',
+    controls: 'التنقل بين اللقطات', prev: 'اللقطة السابقة', nextShot: 'اللقطة التالية', showShot: 'عرض اللقطة', of: 'من',
+  },
+  gallerySection: {
+    num: '٠٣', label: 'المزيد من الأعمال', title: ['مشاريع', 'أخرى.'],
+    statement: 'مشاريع أخرى أنجزتُها خلال رحلتي في التطوير.',
+    index: 'المشاريع', live: 'العرض المباشر', code: 'الكود المصدري', details: 'تفاصيل المشروع',
+    noLive: 'لا يوجد رابط عرض عام بعد', next: 'القسم التالي', features: 'الميزات', views: 'العروض',
   },
 }
 export const dict: Record<Lang, Dict> = { en, ar }
