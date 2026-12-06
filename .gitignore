@@ -10,3 +10,5 @@ coverage/
 .DS_Store
 Thumbs.db
 /public/files/Yara-Hamed-Jaber-CV.pdf
+
+AGENTS.md
