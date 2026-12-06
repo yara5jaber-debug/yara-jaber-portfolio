@@ -1,0 +1,9 @@
+/* Reusable scroll-reveal system. <Reveal variant="..."> adds data-in="1" when the element enters the viewport. */
+.reveal { --rd:0s; transition:opacity .9s var(--ease) var(--rd), transform .9s var(--ease) var(--rd), clip-path 1.1s var(--ease) var(--rd); }
+.reveal-up { opacity:0; transform:translateY(24px); }
+.reveal-rise { display:block; transform:translateY(112%); }
+.reveal-clip { clip-path:inset(0 0 100% 0); }
+.reveal-line { transform:scaleX(0); transform-origin:left; }
+html[dir="rtl"] .reveal-line { transform-origin:right; }
+.reveal[data-in] { opacity:1; transform:none; }
+.reveal-clip[data-in] { clip-path:inset(0); } /* only the image wipe uses clip-path, so other text is never cropped */

@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@theme inline {
+  --color-bg: var(--bg); --color-fg: var(--fg); --color-accent: var(--accent);
+  --color-solid: var(--accent-solid); --color-muted: var(--muted); --color-line: var(--line);
+}
+/* Brand tokens: Soft Beige #F3E6D5 · Berry Wine #70152F · Dark Cocoa #2D1C18 */
+:root {
+  --bg:#F3E6D5; --fg:#2D1C18; --accent:#70152F; --accent-solid:#70152F; --on-solid:#F3E6D5;
+  --muted:#6A4D45; --line:rgba(45,28,24,.22); --jaber-a:#70152F; --jaber-b:#B97789; --glow:rgba(112,21,47,.08);
+  --ease:cubic-bezier(.2,.75,.2,1);
+  --f-display:"Playfair Display",Georgia,serif; --f-body:"DM Sans",system-ui,sans-serif;
+}
+html[data-theme="dark"] {
+  --bg:#1F1311; --fg:#F3E6D5; --accent:#E08AA2; --muted:#C2AB98; --line:rgba(243,230,213,.22);
+  --jaber-a:#E9A9BA; --jaber-b:#C0566F; --glow:rgba(224,138,162,.10); color-scheme:dark;
+}
+html[lang="ar"] { --f-display:"Amiri","Noto Naskh Arabic",serif; --f-body:"IBM Plex Sans Arabic","DM Sans",system-ui,sans-serif; }
+html { scroll-behavior:smooth; scroll-padding-top:5rem; }
+body { background:var(--bg); color:var(--fg); font-family:var(--f-body); transition:background-color .4s,color .4s; -webkit-font-smoothing:antialiased; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+
+.kicker { font-size:.75rem; font-weight:500; letter-spacing:.3em; }
+html[lang="ar"] .kicker { letter-spacing:0; font-size:.9rem; }
+.logo { font-family:"Playfair Display",Georgia,serif; font-weight:600; font-size:1.75rem; }
+.icon-btn { display:inline-flex; height:2.5rem; min-width:2.5rem; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:999px; transition:border-color .2s,color .2s; }
+.icon-btn:hover { border-color:var(--accent); color:var(--accent); }
+.nav-link { position:relative; font-size:.9rem; font-weight:500; padding:.25rem 0; transition:color .2s; }
+.nav-link::after { content:""; position:absolute; inset-inline:0; bottom:-2px; height:2px; background:var(--accent); transform:scaleX(0); transition:transform .3s var(--ease); }
+.nav-link:hover, .nav-link[aria-current="true"] { color:var(--accent); }
+.nav-link:hover::after, .nav-link[aria-current="true"]::after { transform:scaleX(1); }
+.mobile-links .nav-link { font-family:var(--f-display); font-size:1.6rem; padding:.9rem 0; border-bottom:1px solid var(--line); }
+.mobile-links .nav-link::after { display:none; }
+.menu-in { animation:rv .35s var(--ease) both; }
+.btn { display:inline-flex; align-items:center; gap:.5rem; padding:.9rem 1.6rem; border-radius:999px; font-size:.95rem; font-weight:500; transition:transform .25s var(--ease),background-color .2s,color .2s,border-color .2s; }
+.btn:hover { transform:translateY(-2px); }
+.btn-solid { background:var(--accent-solid); color:var(--on-solid); }
+.btn-solid:hover { background:color-mix(in srgb,var(--accent-solid) 85%,black); }
+.btn-ghost { border:1px solid var(--fg); }
+.btn-ghost:hover { border-color:var(--accent); color:var(--accent); }
+.link-u { background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat; padding-bottom:2px; transition:color .2s,background-size .3s var(--ease); }
+.link-u:hover { color:var(--accent); background-size:0 1px; background-position:100% 100%; }
+.tech { transition:color .2s,transform .25s var(--ease); }
+.tech:hover { color:var(--accent); transform:translateY(-2px); }
+
+.hero-glow { position:absolute; inset:0; background:radial-gradient(55% 55% at 88% 22%,var(--glow),transparent 70%); pointer-events:none; }
+
+/* Signature */
+.sig { position:relative; display:inline-block; line-height:.9; --s:.05s;
+  /* ---- Signature orbit & star tuning knobs (see "How to adjust" notes) ---- */
+  --orbit-left:-6%; --orbit-width:112%; --orbit-top:.9em; --orbit-height:1.05em; --orbit-tilt:-4deg;
+  --orbit-hide-until:26%; --orbit-full-from:40%; /* the line is invisible before 26% and fully drawn from 40%, so the whole J stays clear */
+  --star-size:.2em; --star-top:.52em; --star-right:-.16em; --star-left:auto;
+  /* ---- Custom J knobs: size, baseline lift, space between J and A ---- */
+  --j-height:1.02em;
+--j-lift:-.01em;
+--j-gap:-.08em;
+}
+.sig-intro { --s:.5s; }
+/* Padding + equal negative margin = extra room for swashes/descenders (the J curl) without moving the layout. */
+.sig-mask { position:relative; z-index:1; display:block; overflow:hidden; padding:.4em .14em .3em .1em; margin:-.4em -.14em -.3em -.1em; }
+.sig-rise { display:block; white-space:nowrap; font-weight:500; transform:translateY(125%); padding:.4em .14em .3em .1em; margin:-.4em -.14em -.3em -.1em; } /* padding keeps the gradient (background-clip:text) painting under the whole glyph */
+.sig-hero .sig-rise { font-family:var(--f-display); font-style:italic; }
+.sig-intro .sig-rise { font-family:"Playfair Display",Georgia,serif; font-style:italic; }
+.sig-yara { color:var(--fg); animation-delay:var(--s); }
+.sig-jaber { animation-delay:calc(var(--s) + .25s); }
+.sig-rest { background:linear-gradient(95deg,var(--jaber-a) 0%,var(--jaber-b) 48%,var(--jaber-a) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+/* The custom J: height is relative to the font size, so it scales with the name on every screen. */
+.brand-j {
+  display: inline-block;
+  height: var(--j-height);
+  aspect-ratio: 450 / 500;
+  width: auto;
+  overflow: visible;
+  vertical-align: var(--j-lift);
+  margin-inline-end: var(--j-gap);
+  color: var(--jaber-a);
+  transform: scaleX(0.92);
+  transform-origin: right center;
+}
+.sig-orbit { position:absolute; z-index:0; left:var(--orbit-left); right:var(--orbit-right,auto); width:var(--orbit-width); top:var(--orbit-top); height:var(--orbit-height); transform:rotate(var(--orbit-tilt)); overflow:visible; pointer-events:none; --dd:calc(var(--s) + .5s);
+  -webkit-mask-image:linear-gradient(to right,transparent var(--orbit-hide-until),#000 var(--orbit-full-from)); mask-image:linear-gradient(to right,transparent var(--orbit-hide-until),#000 var(--orbit-full-from)); }
+html[dir="rtl"] .sig-orbit { -webkit-mask-image:linear-gradient(to left,transparent var(--orbit-hide-until),#000 var(--orbit-full-from)); mask-image:linear-gradient(to left,transparent var(--orbit-hide-until),#000 var(--orbit-full-from)); }
+.sig-orbit ellipse, .portrait-orbit ellipse { fill:none; stroke:var(--accent); stroke-width:1.1; vector-effect:non-scaling-stroke; opacity:.85; }
+.sig-star { position:absolute; z-index:2; right:var(--star-right); left:var(--star-left); top:var(--star-top); width:var(--star-size); height:var(--star-size); color:var(--accent); opacity:0; transform:scale(.2); animation-delay:calc(var(--s) + 1s); }
+/* Arabic signature: its own composition (not a mirror of the English one).
+   Two tight lines, the orbit frames the surname, the star floats beside the first word, away from letter tails. */
+.sig-arabic .sig-rise { font-family:var(--f-display); font-style:normal; font-weight:700; line-height:1.05; }
+.sig-arabic { line-height:1; --j-height:0em;
+  --orbit-left:auto; --orbit-right:-.15em; --orbit-width:1.5em; --orbit-top:1.02em; --orbit-height:.84em; --orbit-tilt:-3deg;
+  --orbit-hide-until:0%; --orbit-full-from:0%;
+  --star-right:auto; --star-left:-.22em; --star-top:.05em; }
+.sig-arabic .sig-mask + .sig-mask { margin-top:-.85em; } /* pulls the surname up under the first name */
+
+/* Portrait */
+.portrait { position:relative; width:min(72vw,300px);
+  /* ---- Portrait orbit tuning knobs: size relative to the portrait, tilt, and draw-in delay ---- */
+  --orbit-w:128%; --orbit-h:112%; --orbit-rot:-14deg; --orbit-delay:.9s; }
+@media (min-width:1024px) { .portrait { width:clamp(250px,24vw,340px); } }
+.portrait-frame { position:relative; z-index:1; aspect-ratio:4/5; overflow:hidden; border-radius:999px 999px 18px 18px; background:var(--line); }
+.portrait-back { position:absolute; z-index:0; inset:0; border:1px solid var(--accent); border-radius:999px 999px 18px 18px; transition:transform .25s ease-out;
+  transform:translate(calc(16px + var(--px,0) * -10px), calc(16px + var(--py,0) * -8px)); }
+html[dir="rtl"] .portrait-back { transform:translate(calc(-16px + var(--px,0) * -10px), calc(16px + var(--py,0) * -8px)); }
+/* The orbit is centred on the portrait and sits BEHIND the photo, so it rings the portrait and can never cross the face. */
+.portrait-orbit { position:absolute; z-index:0; left:50%; top:50%; width:var(--orbit-w); height:var(--orbit-h); overflow:visible; pointer-events:none; transition:transform .25s ease-out; --dd:var(--orbit-delay);
+  transform:translate(-50%,-50%) translate(calc(var(--px,0) * 12px), calc(var(--py,0) * 8px)) rotate(var(--orbit-rot)); }
+.portrait-star { position:absolute; z-index:2; top:-1.2rem; inset-inline-end:-1.4rem; width:1.7rem; height:1.7rem; color:var(--accent); }
+.portrait-tag { position:absolute; z-index:2; bottom:-.9rem; inset-inline-start:1rem; background:var(--bg); border:1px solid var(--line); padding:.45rem .8rem; font-size:.65rem; }
+
+/* Intro overlay */
+.intro { position:fixed; inset:0; z-index:100; display:none; place-items:center; background:var(--bg); }
+html[data-intro="play"] .intro { display:grid; }
+.intro.intro-leave { display:grid; animation:introOut .6s var(--ease) forwards; }
+.intro-mark { font-family:"Playfair Display",Georgia,serif; font-weight:600; font-size:1.9rem; animation:fade .5s ease both; }
+.intro-line { width:min(260px,50vw); height:1px; background:var(--accent); transform:scaleX(0); animation:grow .7s var(--ease) .25s both; }
+.intro-skip { position:absolute; top:1.25rem; inset-inline-end:1.5rem; font-size:.8rem; font-weight:500; text-decoration:underline; text-underline-offset:4px; opacity:0; animation:fade .4s ease .5s forwards; }
+.intro-skip:hover { color:var(--accent); }
+
+/* Motion runs inside the intro, or inside the hero once the intro is done/skipped */
+.rv { opacity:0; }
+.draw { stroke-dasharray:3200; stroke-dashoffset:3200; }
+:is(.intro, html:not([data-intro="play"]) .hero) {
+  .sig-rise { animation:rise .85s var(--ease) both; }
+  .sig-star { animation-name:pop; animation-duration:.6s; animation-timing-function:var(--ease); animation-fill-mode:both; }
+  .draw { animation:draw 1.5s var(--ease) var(--dd,.6s) both; }
+  .rv { animation:rv .8s var(--ease) var(--d,0s) both; }
+}
+@keyframes rv { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+@keyframes rise { to { transform:translateY(0); } }
+@keyframes draw { to { stroke-dashoffset:0; } }
+@keyframes pop { from { opacity:0; transform:scale(.2) rotate(-90deg); } to { opacity:1; transform:none; } }
+@keyframes grow { to { transform:scaleX(1); } }
+@keyframes fade { to { opacity:1; } }
+@keyframes introOut { from { clip-path:inset(0); } to { clip-path:inset(0 0 100% 0); } }
+.intro-mark { opacity:0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:.001ms !important; animation-delay:0s !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+}

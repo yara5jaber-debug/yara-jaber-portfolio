@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.vercel/
+out/
+build/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+/public/files/Yara-Hamed-Jaber-CV.pdf

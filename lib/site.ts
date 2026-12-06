@@ -1,0 +1,15 @@
+// Single source of truth for public site data. No phone number on purpose.
+export const site = {
+  name: 'Yara Hamed Jaber',
+  email: 'yara.5jaber@gmail.com',
+  linkedin: 'https://linkedin.com/in/yara-jaber-07430b377',
+  github: 'https://github.com/yara5jaber-debug',
+  cv: '/files/Yara-Hamed-Jaber-CV.pdf',
+
+  // To change your portrait: put the new file in /public/images and edit `src` below. Nothing else needs to change.
+  // `focus` is CSS object-position: which part of the photo stays visible when it is cropped ("50% 35%" = centred, slightly high).
+  portrait: {
+    src: '/images/yara-portrait.jpg',
+    focus: '50% 35%',
+  },
+} as const
