@@ -139,9 +139,9 @@ export default function ProjectGallery() {
         </div>
 
         <Reveal>
-          <a href="#experience" className="gal-next">
+          <a href="#skills" className="gal-next">
             <span className="kicker">{g.next}</span>
-            <span className="gal-next-name">{t.nav.experience}</span>
+            <span className="gal-next-name">{t.skillsSection.name}</span>
             <span aria-hidden="true" className="gal-next-arrow">↓</span>
           </a>
         </Reveal>

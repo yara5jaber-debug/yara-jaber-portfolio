@@ -1,7 +1,7 @@
 /* About section styles. Colours and fonts come from the tokens in globals.css. */
 .about { position:relative; padding-block:clamp(5rem,11vw,9rem); border-top:1px solid var(--line); }
 .about-num { display:block; font-family:"Playfair Display",Georgia,serif; font-style:italic; font-weight:500; font-size:clamp(4.5rem,13vw,10.5rem); line-height:.8; color:transparent; -webkit-text-stroke:1px var(--accent); }
-.about-title { font-family:var(--f-display); font-weight:500; font-size:clamp(2.5rem,7.2vw,6.2rem); line-height:1; letter-spacing:-.01em; }
+.about-title { font-family:var(--f-display); font-weight:500; font-size:clamp(2.2rem,5.4vw,4.9rem); line-height:1; letter-spacing:-.01em; }
 .about-line { display:block; overflow:hidden; padding:.05em .1em .2em; margin:-.05em -.1em -.2em; }
 .about-accent { color:var(--accent); font-style:italic; }
 .about-figure { position:relative; max-width:320px; }
@@ -30,7 +30,7 @@ html[dir="rtl"] .about-row::after { transform-origin:right; }
 
 /* Arabic composition: its own scale, line heights and glyphs (not a mirror of the English one) */
 .about-ar .about-num { font-family:"Amiri",serif; font-style:normal; font-weight:700; line-height:1; }
-.about-ar .about-title { font-weight:700; font-size:clamp(2.2rem,6vw,5rem); line-height:1.3; letter-spacing:0; }
+.about-ar .about-title { font-weight:700; font-size:clamp(2rem,5.2vw,4.4rem); line-height:1.3; letter-spacing:0; }
 .about-ar .about-accent { font-style:normal; }
 .about-ar .about-lead { line-height:1.75; font-size:clamp(1.35rem,2.3vw,1.9rem); }
 .about-ar .about-body { line-height:2; font-size:1.08rem; }

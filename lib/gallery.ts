@@ -60,7 +60,7 @@ export const galleryItems: GalleryProject[] = [
   },
   {
     slug: 'user-management-system',
-    name: 'User Management',
+    name: 'User Management System',
     status: 'published',
     category: { en: 'Web Application', ar: 'تطبيق ويب' },
     summary: {
@@ -68,8 +68,8 @@ export const galleryItems: GalleryProject[] = [
       ar: 'بدأ كمشروع تدريبي باستخدام JSON Server خلال تدريب AfaaqWare، ثم تطوّر إلى تطبيق قابل للنشر باستخدام Supabase Auth وقاعدة بيانات وVercel.',
     },
     features: {
-      en: ['Authentication', 'User listing and searching', 'Editing users', 'Dashboard statistics', 'Profile management', 'Responsive layout', 'Arabic and English support'],
-      ar: ['تسجيل الدخول والمصادقة', 'عرض المستخدمين والبحث فيهم', 'تعديل بيانات المستخدمين', 'إحصائيات لوحة التحكم', 'إدارة الملف الشخصي', 'تصميم متجاوب', 'دعم العربية والإنجليزية'],
+      en: ['Authentication', 'User listing, searching, and editing', 'Interactive statistics dashboard', 'Profile management', 'Responsive design', 'Arabic and English support'],
+      ar: ['تسجيل الدخول والمصادقة', 'عرض المستخدمين والبحث فيهم وتعديلهم', 'لوحة إحصائيات تفاعلية', 'إدارة الملف الشخصي', 'تصميم متجاوب', 'دعم العربية والإنجليزية'],
     },
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase'],
     links: { live: 'https://user-management-system-mu-six.vercel.app', github: 'https://github.com/yara5jaber-debug/user-management-system' },

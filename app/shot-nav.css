@@ -1,0 +1,13 @@
+/* Subtle screenshot navigation for the TALAQ showcase. Loaded after projects.css; the .pj-layered prefix makes these win over the older .pj-ctrl rules there. */
+.pj-layered .layer-main .layer-move { touch-action:pan-y; } /* vertical scroll still works, horizontal swipes change the screenshot */
+.pj-layered .pj-ctrl { gap:.9rem; margin-top:clamp(2rem,3.5vw,2.8rem); }
+.pj-layered .pj-ctrl-btn { width:2.3rem; height:2.3rem; border-color:var(--line); color:var(--muted); background:transparent; }
+.pj-layered .pj-ctrl-btn:hover { transform:none; color:var(--fg); border-color:var(--accent); background:color-mix(in srgb,var(--accent) 10%,transparent); }
+.pj-layered .pj-ctrl-btn:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.pj-layered .pj-chev { width:15px; height:15px; }
+.pj-layered .pj-ctrl-count { flex-direction:column; align-items:stretch; gap:.55rem; }
+.pj-ctrl-top { display:flex; align-items:baseline; gap:.9rem; min-width:0; }
+.pj-layered .pj-ctrl-cap { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pj-bars { display:flex; gap:.3rem; }
+.pj-bars span { flex:1; max-width:2.6rem; height:2px; background:var(--line); transition:background-color .4s var(--ease); }
+.pj-bars span[data-on="true"] { background:var(--accent); }

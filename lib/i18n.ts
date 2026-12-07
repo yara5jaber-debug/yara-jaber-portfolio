@@ -8,18 +8,17 @@ const en = {
   explore: 'Explore My Work', about: 'About Me', cv: 'Download CV', location: 'GAZA, PALESTINE',
   portraitAlt: 'Portrait of Yara Jaber', homeAria: 'Yara Jaber — home',
   aboutSection: {
-    num: '01', label: 'ABOUT ME', title: ['Front-end today.', 'Full-stack tomorrow.'] as [string, string],
-    lead: "I'm an early-career Front-End Developer, currently studying Computer Systems Engineering at Al-Azhar University – Gaza.",
-    p1: 'I have hands-on experience building responsive web applications with React.js, Next.js, TypeScript, Tailwind CSS, and Supabase.',
-    p2: 'My practical work includes REST API integration, form validation, authentication flows, role-based access control, and database-level security.',
-    close: "I'm motivated to keep growing toward full-stack development.",
+    num: '01', label: 'ABOUT ME', title: ['Full-Stack Developer', '& Computer Systems Engineer.'] as [string, string],
+    lead: "I'm a Full-Stack Developer and Computer Systems Engineer who builds responsive web applications from the interface to the database.",
+    p1: 'I work with React.js, Next.js, TypeScript, Tailwind CSS, and Supabase, and I integrate REST APIs, validate forms, and build authentication flows.',
+    p2: 'My work also covers role-based access control and database-level security with PostgreSQL and Row Level Security.',
+    close: 'I build complete products, from the first screen to the data behind it.',
     vertical: 'YARA JABER — PROFILE',
     rows: [
-      { k: 'Education', v: "Bachelor's Degree in Computer Systems Engineering (currently studying), Al-Azhar University – Gaza" },
-      { k: 'Focus', v: 'Front-End Development, growing toward Full-Stack Development' },
+      { k: 'Focus', v: 'Full-Stack Web Development' },
       { k: 'Stack', v: 'React.js · Next.js · TypeScript · Tailwind CSS · Supabase' },
+      { k: 'Practice', v: 'REST API integration · Form validation · Authentication flows · Role-based access control · Database-level security' },
       { k: 'Languages', v: 'Arabic (native) · English (intermediate)' },
-      { k: 'Based in', v: 'Gaza, Palestine' },
     ] as Row[],
   },
   projectsSection: {
@@ -37,6 +36,12 @@ const en = {
     index: 'Projects', live: 'Live demo', code: 'Source code', details: 'Project details',
     noLive: 'No public demo link yet', next: 'Next section', features: 'Features', views: 'Views',
   },
+  skillsSection: {
+    num: '04', label: 'SKILLS', name: 'Skills', title: ['Skills &', 'Practices.'] as [string, string],
+    statement: 'What I work with, and where each one shows up in my projects.',
+    groups: 'Categories', list: 'Skills', usedIn: 'Used in', noProjects: 'Listed skill, no linked project yet',
+    together: 'Appears in the same projects as', skillsWord: 'skills', next: 'Next section',
+  },
 }
 export type Dict = typeof en
 const ar: Dict = {
@@ -47,18 +52,17 @@ const ar: Dict = {
   explore: 'استكشف أعمالي', about: 'نبذة عني', cv: 'تحميل السيرة الذاتية (بالإنجليزية)', location: 'غزة، فلسطين',
   portraitAlt: 'صورة يارا جبر', homeAria: 'يارا جبر — الرئيسية',
   aboutSection: {
-    num: '٠١', label: 'نبذة عني', title: ['واجهات أمامية اليوم،', 'وتطوير متكامل غدًا.'],
-    lead: 'أنا مطوّرة واجهات أمامية في بداية مسيرتي المهنية، أدرس هندسة النظم الحاسوبية في جامعة الأزهر – غزة.',
-    p1: 'لديّ خبرة عملية في بناء تطبيقات ويب متجاوبة باستخدام React.js وNext.js وTypeScript وTailwind CSS وSupabase.',
-    p2: 'تشمل خبرتي العملية التكامل مع واجهات REST API، والتحقق من صحة النماذج، وتدفقات تسجيل الدخول، والتحكم بالصلاحيات حسب الأدوار، وحماية البيانات على مستوى قاعدة البيانات.',
-    close: 'وأنا متحمسة لمواصلة النمو نحو التطوير المتكامل (Full-Stack).',
+    num: '٠١', label: 'نبذة عني', title: ['مطوّرة Full-Stack', 'ومهندسة أنظمة حاسوب.'],
+    lead: 'أنا مطوّرة Full-Stack ومهندسة أنظمة حاسوب، أبني تطبيقات ويب متجاوبة من الواجهة حتى قاعدة البيانات.',
+    p1: 'أعمل بـ React.js وNext.js وTypeScript وTailwind CSS وSupabase، وأتولى التكامل مع واجهات REST API والتحقق من النماذج وبناء تدفقات تسجيل الدخول.',
+    p2: 'يشمل عملي أيضاً التحكم بالصلاحيات حسب الأدوار وحماية البيانات على مستوى قاعدة البيانات عبر PostgreSQL وRow Level Security.',
+    close: 'أبني منتجات متكاملة، من أول شاشة حتى البيانات التي تقف خلفها.',
     vertical: 'يارا جبر — نبذة',
     rows: [
-      { k: 'التعليم', v: 'بكالوريوس هندسة النظم الحاسوبية (قيد الدراسة) — جامعة الأزهر، غزة' },
-      { k: 'التوجّه', v: 'تطوير الواجهات الأمامية، نحو التطوير المتكامل (Full-Stack)' },
+      { k: 'التوجّه', v: 'تطوير ويب متكامل (Full-Stack)' },
       { k: 'الأدوات', v: 'React.js · Next.js · TypeScript · Tailwind CSS · Supabase', ltr: true },
+      { k: 'الممارسات', v: 'التكامل مع REST API · التحقق من النماذج · تدفقات تسجيل الدخول · التحكم بالصلاحيات حسب الأدوار · حماية البيانات على مستوى قاعدة البيانات' },
       { k: 'اللغات', v: 'العربية (لغة أم) · الإنجليزية (متوسط)' },
-      { k: 'المكان', v: 'غزة، فلسطين' },
     ] as Row[],
   },
   projectsSection: {
@@ -75,6 +79,12 @@ const ar: Dict = {
     statement: 'مشاريع أخرى أنجزتُها خلال رحلتي في التطوير.',
     index: 'المشاريع', live: 'العرض المباشر', code: 'الكود المصدري', details: 'تفاصيل المشروع',
     noLive: 'لا يوجد رابط عرض عام بعد', next: 'القسم التالي', features: 'الميزات', views: 'العروض',
+  },
+  skillsSection: {
+    num: '٠٤', label: 'المهارات', name: 'المهارات', title: ['مهارات', 'وممارسات.'],
+    statement: 'ما أعمل به، وأين يظهر كل منه في مشاريعي.',
+    groups: 'الفئات', list: 'المهارات', usedIn: 'يظهر في', noProjects: 'مهارة مدرجة، بلا مشروع مرتبط بعد',
+    together: 'يظهر في المشاريع نفسها مع', skillsWord: 'مهارة', next: 'القسم التالي',
   },
 }
 export const dict: Record<Lang, Dict> = { en, ar }

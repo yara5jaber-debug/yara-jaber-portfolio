@@ -1,0 +1,61 @@
+/* Skills section. Colours and fonts come from the tokens in globals.css; shared pieces (.pj-*, .gal-next) live in projects.css / gallery.css. */
+.skills { position:relative; padding-block:clamp(5rem,11vw,9rem); border-top:1px solid var(--line); }
+.sk-grid { display:grid; gap:3rem; margin-top:clamp(3rem,7vw,5rem); }
+.sk-grid > * { min-width:0; }
+@media (min-width:1024px) { .sk-grid { grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:5rem; align-items:start; } }
+
+/* categories */
+.sk-groups { display:grid; grid-template-columns:1fr 1fr; gap:0 1.5rem; }
+@media (min-width:1024px) { .sk-groups { grid-template-columns:1fr; position:sticky; top:6.5rem; } }
+.sk-group { position:relative; width:100%; display:grid; grid-template-columns:2.2rem 1fr; grid-template-areas:"num title" ". count" ". desc"; column-gap:.8rem; padding:1.1rem 0; text-align:start; border-top:1px solid var(--line); color:var(--muted); transition:color .3s; }
+.sk-group::after { content:""; position:absolute; inset-inline:0; top:-1px; height:2px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .55s var(--ease); }
+html[dir="rtl"] .sk-group::after { transform-origin:right; }
+.sk-group.is-on::after { transform:scaleX(1); }
+.sk-group:hover, .sk-group.is-on { color:var(--fg); }
+.sk-group-num { grid-area:num; font-family:"Playfair Display",Georgia,serif; font-style:italic; color:var(--accent); align-self:center; }
+.skills-ar .sk-group-num { font-family:"Amiri",serif; font-style:normal; font-weight:700; }
+.sk-group-title { grid-area:title; font-family:var(--f-display); font-size:clamp(1.2rem,2.2vw,1.7rem); line-height:1.2; transition:transform .4s var(--ease); }
+.sk-group:hover .sk-group-title, .sk-group.is-on .sk-group-title { transform:translateX(.4rem); }
+html[dir="rtl"] .sk-group:hover .sk-group-title, html[dir="rtl"] .sk-group.is-on .sk-group-title { transform:translateX(-.4rem); }
+.sk-group.is-on .sk-group-title { color:var(--accent); font-style:italic; }
+.skills-ar .sk-group.is-on .sk-group-title { font-style:normal; font-weight:700; }
+.sk-group-count { grid-area:count; margin-top:.3rem; }
+.sk-group-desc { grid-area:desc; display:none; margin-top:.5rem; font-size:.85rem; line-height:1.6; color:var(--muted); }
+@media (min-width:1024px) { .sk-group.is-on .sk-group-desc { display:block; } }
+
+/* skills index */
+.sk-list { display:flex; flex-wrap:wrap; gap:.2rem 0; }
+.sk-list li { display:inline-flex; align-items:center; animation:skIn .6s var(--ease) both; animation-delay:calc(var(--i, 0) * 28ms); }
+.sk-list li:not(:last-child)::after { content:"/"; margin-inline:.9rem; color:var(--accent); opacity:.5; font-family:"Playfair Display",Georgia,serif; font-size:1.2rem; }
+@keyframes skIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+.sk-skill { position:relative; padding:.3rem 0; font-family:"Playfair Display",Georgia,serif; font-size:clamp(1.3rem,2.7vw,2.2rem); line-height:1.15; color:var(--muted); background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 1px no-repeat; transition:color .25s, background-size .4s var(--ease); }
+.sk-skill:hover { color:var(--fg); background-size:100% 1px; }
+.sk-skill.is-related { color:var(--fg); }
+.sk-skill.is-related::before { content:""; position:absolute; top:.35rem; inset-inline-end:-.35rem; width:.32rem; height:.32rem; border-radius:50%; background:var(--accent); }
+.sk-skill.is-on { color:var(--accent); font-style:italic; background-size:100% 1px; }
+
+/* detail */
+.sk-detail { display:grid; gap:2rem; margin-top:clamp(2.5rem,5vw,4rem); padding-top:2rem; border-top:1px solid var(--line); animation:swap .6s var(--ease) both; }
+@media (min-width:768px) { .sk-detail { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:3rem; } }
+.sk-detail-group { color:var(--accent); }
+.sk-detail-name { margin-top:.8rem; font-family:"Playfair Display",Georgia,serif; font-weight:500; font-style:italic; font-size:clamp(2.2rem,5vw,4rem); line-height:1; letter-spacing:-.01em; }
+.sk-label { color:var(--muted); }
+.sk-label-2 { margin-top:1.8rem; }
+.sk-projects { margin-top:.8rem; border-bottom:1px solid var(--line); }
+.sk-proj { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; padding-block:.9rem; border-top:1px solid var(--line); transition:color .25s; }
+.sk-proj-name { font-family:"Playfair Display",Georgia,serif; font-size:1.3rem; }
+.sk-proj-arrow { transition:transform .3s var(--ease); }
+.sk-proj:hover { color:var(--accent); }
+.sk-proj:hover .sk-proj-arrow { transform:translateX(6px); }
+html[dir="rtl"] .sk-proj:hover .sk-proj-arrow { transform:scaleX(-1) translateX(6px); }
+.sk-none { margin-top:.8rem; color:var(--muted); line-height:1.7; }
+.sk-related { margin-top:.8rem; display:flex; flex-wrap:wrap; gap:.5rem; }
+.sk-chip { padding:.35rem .8rem; border:1px solid var(--line); font-size:.82rem; transition:border-color .25s, color .25s, background-color .25s; }
+.sk-chip:hover { border-color:var(--accent); color:var(--accent); background:color-mix(in srgb,var(--accent) 8%,transparent); }
+
+/* Arabic composition */
+.skills-ar .pj-title { font-weight:700; font-size:clamp(2.2rem,6vw,5rem); line-height:1.3; letter-spacing:0; }
+.skills-ar .pj-accent { font-style:normal; }
+.skills-ar .pj-statement { line-height:1.9; }
+.skills-ar .sk-group-title { font-weight:700; line-height:1.5; }
+.skills-ar .sk-none, .skills-ar .sk-group-desc { line-height:1.9; }

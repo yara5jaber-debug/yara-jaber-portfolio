@@ -6,6 +6,7 @@ import MediaFrame from './MediaFrame'
 import ProjectLinks from './ProjectLinks'
 import { digits, type Project } from '@/lib/projects'
 import '@/app/projects.css'
+import '@/app/shot-nav.css'
 
 function Stack({ stack }: { stack: string[] }) {
   return (
@@ -107,10 +108,15 @@ function Layered({ project }: { project: Project }) {
           {n > 1 && (
             <div className="pj-ctrl" role="group" aria-label={s.controls}>
               <button type="button" className="pj-ctrl-btn" aria-label={s.prev} onClick={() => go(-1)}><Chevron /></button>
-              <p className="pj-ctrl-count" aria-live="polite">
-                <span className="pj-ctrl-num">{digits(pad(active + 1), lang)} / {digits(pad(n), lang)}</span>
-                <span className="pj-ctrl-cap">{media[active].caption[lang]}</span>
-              </p>
+              <div className="pj-ctrl-count">
+                <p className="pj-ctrl-top" aria-live="polite">
+                  <span className="pj-ctrl-num">{digits(pad(active + 1), lang)} / {digits(pad(n), lang)}</span>
+                  <span className="pj-ctrl-cap">{media[active].caption[lang]}</span>
+                </p>
+                <div className="pj-bars" aria-hidden="true">
+                  {media.map((m, i) => <span key={m.file} data-on={i === active} />)}
+                </div>
+              </div>
               <button type="button" className="pj-ctrl-btn" aria-label={s.nextShot} onClick={() => go(1)}><Chevron next /></button>
             </div>
           )}

@@ -69,11 +69,12 @@ export const projects: Project[] = [
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Google Gemini API'],
     links: { live: 'https://talaq.vercel.app', github: 'https://github.com/yara5jaber-debug/talaq' },
     media: [
+      { file: '/images/projects/talaq-ticket-management.png', ready: true, alt: { en: 'TALAQ ticket management screen', ar: 'شاشة إدارة التذاكر في TALAQ' }, caption: { en: 'Ticket management', ar: 'إدارة التذاكر' } },
+      { file: '/images/projects/talaq-manager-dashboard.png', ready: true, alt: { en: 'TALAQ manager dashboard', ar: 'لوحة تحكم المدير في TALAQ' }, caption: { en: 'Manager dashboard', ar: 'لوحة تحكم المدير' } },
       { file: '/images/projects/talaq-customer.png', ready: true, alt: { en: 'TALAQ customer interface with a request form and a list of requests', ar: 'واجهة العميل في TALAQ مع نموذج طلب وقائمة طلباته' }, caption: { en: 'Customer interface', ar: 'واجهة العميل' } },
-      { file: '/images/projects/talaq-manager.png', ready: true, alt: { en: 'TALAQ manager dashboard', ar: 'لوحة تحكم المدير في TALAQ' }, caption: { en: 'Manager dashboard', ar: 'لوحة تحكم المدير' } },
+      { file: '/images/projects/talaq-user-profile.png', ready: true, alt: { en: 'TALAQ user profile screen', ar: 'شاشة الملف الشخصي للمستخدم في TALAQ' }, caption: { en: 'User profile', ar: 'الملف الشخصي للمستخدم' } },
       { file: '/images/projects/talaq-login-desktop.png', ready: true, alt: { en: 'TALAQ sign-in screen on desktop', ar: 'شاشة تسجيل الدخول في TALAQ على سطح المكتب' }, caption: { en: 'Sign-in (desktop)', ar: 'تسجيل الدخول (سطح المكتب)' } },
       { file: '/images/projects/talaq-login-mobile.png', ready: true, alt: { en: 'TALAQ sign-in screen on mobile', ar: 'شاشة تسجيل الدخول في TALAQ على الهاتف' }, caption: { en: 'Sign-in (mobile)', ar: 'تسجيل الدخول (الهاتف)' } },
-      // Still missing: a ticket-detail screenshot. When you have it, save it as talaq-ticket-detail.png and add an entry here.
     ],
     caseStudy: [
       {
