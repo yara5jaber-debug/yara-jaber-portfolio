@@ -64,7 +64,7 @@ The design direction combines editorial typography, expressive visual details, s
 
 ## Projects
 
-The portfolio is planned to showcase three projects:
+The portfolio showcases two featured projects and a published secondary gallery:
 
 ### 1. TALAQ
 An Arabic support ticket management platform connecting customers, support agents, and managers.
@@ -90,9 +90,6 @@ A learning management platform featuring course discovery, enrollment, lessons, 
 - JSON Server
 
 [Live Demo](https://edutrack-wine.vercel.app) · [GitHub Repository](https://github.com/yara5jaber-debug/edutrack)
-
-### 3. Ayrim
-Additional project planned for the portfolio. Details and technical documentation will be added after verification.
 
 ## Getting Started
 
