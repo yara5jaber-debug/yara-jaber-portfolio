@@ -4,12 +4,20 @@ import { useState, type PointerEvent } from 'react'
 import { usePrefs } from './PrefsProvider'
 import Reveal from './Reveal'
 import MediaFrame from './MediaFrame'
+import SectionHeader from './SectionHeader'
 import { digits } from '@/lib/projects'
 import { publishedGalleryProjects, type PublishedGalleryProject } from '@/lib/gallery'
 import '@/app/projects.css'
 import '@/app/gallery.css'
 
-const hostOf = (p: PublishedGalleryProject) => (p.links?.live ? new URL(p.links.live).host : '')
+const hostOf = (p: PublishedGalleryProject) => {
+  if (!p.links?.live) return ''
+  try {
+    return new URL(p.links.live).host
+  } catch {
+    return ''
+  }
+}
 
 // Text + links for one project.
 function Detail({ project }: { project: PublishedGalleryProject }) {
@@ -49,7 +57,7 @@ function Shots({ project, shot, onPick, sizes }: { project: PublishedGalleryProj
       {media.length > 1 && (
         <div className="stage-tabs gal-tabs" role="group" aria-label={t.gallerySection.views}>
           {media.map((m, i) => (
-            <button key={m.file} type="button" className="stage-tab" aria-pressed={i === shot} onClick={() => onPick(i)}>
+            <button key={`${project.slug}-${m.file}-${i}`} type="button" className="stage-tab" aria-pressed={i === shot} onClick={() => onPick(i)}>
               <span className="kicker">{digits(`0${i + 1}`, lang)}</span>
               <span>{m.caption[lang]}</span>
             </button>
@@ -83,21 +91,7 @@ export default function ProjectGallery() {
   return (
     <section id="gallery" className={`gallery${lang === 'ar' ? ' gallery-ar' : ''}`} aria-labelledby="gallery-title">
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
-        <div className="flex items-end gap-5 lg:gap-8">
-          <Reveal><span className="pj-num" aria-hidden="true">{g.num}</span></Reveal>
-          <div className="mb-2 flex flex-1 items-center gap-4 lg:mb-4">
-            <Reveal delay={0.1}><p className="kicker">{g.label}</p></Reveal>
-            <Reveal variant="line" delay={0.2} className="h-px flex-1 bg-fg/30" />
-          </div>
-        </div>
-
-        <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-12 lg:items-end">
-          <h2 id="gallery-title" className="pj-title lg:col-span-7">
-            <span className="pj-line"><Reveal as="span" variant="rise">{g.title[0]}</Reveal></span>
-            <span className="pj-line pj-accent"><Reveal as="span" variant="rise" delay={0.12}>{g.title[1]}</Reveal></span>
-          </h2>
-          <Reveal delay={0.2} className="lg:col-span-4 lg:col-start-9"><p className="pj-statement">{g.statement}</p></Reveal>
-        </div>
+        <SectionHeader num={g.num} label={g.label} titleId="gallery-title" title={g.title} statement={g.statement} />
 
         <div className="gal-grid">
           <ol className="gal-list" aria-label={g.index}>
@@ -109,18 +103,43 @@ export default function ProjectGallery() {
                     className="gal-btn"
                     aria-pressed={i === active}
                     onClick={() => setActive(i)}
-                    onFocus={() => setActive(i)}
+                    onKeyDown={(e) => {
+                      const btns = e.currentTarget.closest('.gal-list')?.querySelectorAll<HTMLButtonElement>('.gal-btn')
+                      if (!btns || btns.length === 0) return
+                      if (e.key === 'ArrowDown') {
+                        e.preventDefault()
+                        const next = (i + 1) % btns.length
+                        btns[next].focus()
+                        setActive(next)
+                      } else if (e.key === 'ArrowUp') {
+                        e.preventDefault()
+                        const prev = (i - 1 + btns.length) % btns.length
+                        btns[prev].focus()
+                        setActive(prev)
+                      } else if (e.key === 'Home') {
+                        e.preventDefault()
+                        btns[0].focus()
+                        setActive(0)
+                      } else if (e.key === 'End') {
+                        e.preventDefault()
+                        const last = btns.length - 1
+                        btns[last].focus()
+                        setActive(last)
+                      }
+                    }}
                     onPointerEnter={(e) => { if (e.pointerType === 'mouse') setActive(i) }}
                   >
                     <span className="gal-num">{digits(`0${i + 1}`.slice(-2), lang)}</span>
                     <span className="gal-name" dir="ltr">{p.name}</span>
                     <span className="gal-meta kicker">{p.category[lang]}</span>
                   </button>
-                  {/* phones: the preview opens right under the selected name */}
-                  <div className="gal-inline" hidden={i !== active}>
-                    <Shots project={p} shot={shotOf(p)} onPick={pick(p)} sizes="100vw" />
-                    <Detail project={p} />
-                  </div>
+                  {/* phones: only mount the active preview under the selected name to avoid duplicate hidden DOM trees */}
+                  {i === active && (
+                    <div className="gal-inline">
+                      <Shots project={p} shot={shotOf(p)} onPick={pick(p)} sizes="100vw" />
+                      <Detail project={p} />
+                    </div>
+                  )}
                 </Reveal>
               </li>
             ))}
@@ -132,7 +151,7 @@ export default function ProjectGallery() {
               <Shots project={current} shot={shotOf(current)} onPick={pick(current)} sizes="(min-width: 1024px) 42vw, 100vw" />
             </div>
             <ol className="gal-notes" dir="ltr" aria-hidden="true">
-              {current.stack.map((x, i) => <li key={x}><span>{`0${i + 1}`}</span>{x}</li>)}
+              {current.stack.map((x, i) => <li key={`${x}-${i}`}><span>{String(i + 1).padStart(2, '0')}</span>{x}</li>)}
             </ol>
             <Detail project={current} />
           </div>

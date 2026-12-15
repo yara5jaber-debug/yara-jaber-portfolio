@@ -9,17 +9,64 @@ import '@fontsource/amiri/700.css'
 import '@fontsource/ibm-plex-sans-arabic/400.css'
 import '@fontsource/ibm-plex-sans-arabic/500.css'
 import './globals.css'
+import Footer from '@/components/Footer'
 import PrefsProvider from '@/components/PrefsProvider'
+import { site, siteUrl } from '@/lib/site'
+
+const siteTitle = 'Yara Jaber — Full-Stack Developer & Computer Systems Engineer'
+const siteDescription =
+  'Full-Stack Developer & Computer Systems Engineer building complete, responsive web applications with React, Next.js, TypeScript, Tailwind CSS, and Supabase.'
 
 export const metadata: Metadata = {
-  title: 'Yara Jaber — Creative Front-End Developer',
-  description: 'I design and build web experiences that are beautiful, performant, and meaningful.',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: siteTitle,
+    template: '%s | Yara Jaber',
+  },
+  description: siteDescription,
+  keywords: [
+    'Yara Jaber',
+    'يارا جبر',
+    'Full-Stack Developer',
+    'Computer Systems Engineer',
+    'Next.js',
+    'React',
+    'TypeScript',
+    'Tailwind CSS',
+    'Supabase',
+  ],
+  authors: [{ name: 'Yara Jaber', url: site.github }],
+  creator: 'Yara Jaber',
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    alternateLocale: ['ar'],
+    url: '/',
+    siteName: 'Yara Jaber',
+    title: siteTitle,
+    description: siteDescription,
+    images: [{ url: site.portrait.src, alt: 'Portrait of Yara Jaber' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteTitle,
+    description: siteDescription,
+    images: [site.portrait.src],
+  },
+  robots: { index: true, follow: true },
 }
-export const viewport: Viewport = { themeColor: '#F3E6D5' }
 
-// Runs before first paint: restores language/theme and decides whether the intro plays this session.
-const boot = `(function(){try{var d=document.documentElement,s=localStorage;
-if(s.getItem('yj-lang')==='ar'){d.lang='ar';d.dir='rtl'}
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F3E6D5' },
+    { media: '(prefers-color-scheme: dark)', color: '#1F1311' },
+  ],
+}
+
+// Runs before first paint: marks JS active, restores language/theme without flash, and decides whether the intro plays this session.
+const boot = `(function(){try{var d=document.documentElement,s=localStorage;d.dataset.js='1';
+if(s.getItem('yj-lang')==='ar'){d.lang='ar';d.dir='rtl';d.dataset.langSync='pending';setTimeout(function(){delete d.dataset.langSync},1500)}
 if(s.getItem('yj-theme')==='dark')d.dataset.theme='dark';
 var skip=matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('yj-intro');
 d.dataset.intro=skip?'skip':'play';
@@ -29,7 +76,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" dir="ltr" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: boot }} /></head>
-      <body><PrefsProvider>{children}</PrefsProvider></body>
+      <body><PrefsProvider>{children}<Footer /></PrefsProvider></body>
     </html>
   )
 }

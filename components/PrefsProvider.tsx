@@ -18,20 +18,38 @@ export default function PrefsProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>('light')
   useEffect(() => {
     const el = document.documentElement
-    setLang(el.lang === 'ar' ? 'ar' : 'en')
+    const targetLang: Lang = el.lang === 'ar' ? 'ar' : 'en'
+    setLang(targetLang)
     setTheme(el.dataset.theme === 'dark' ? 'dark' : 'light')
+    if (targetLang === 'en') {
+      delete el.dataset.langSync
+    }
   }, [])
-  const toggleLang = useCallback(() => {
-    const n: Lang = lang === 'en' ? 'ar' : 'en'
+  useEffect(() => {
     const el = document.documentElement
-    el.lang = n; el.dir = n === 'ar' ? 'rtl' : 'ltr'
-    save('yj-lang', n); setLang(n)
+    const docLang: Lang = el.lang === 'ar' ? 'ar' : 'en'
+    if (lang === docLang) {
+      delete el.dataset.langSync
+    }
   }, [lang])
+  const toggleLang = useCallback(() => {
+    setLang((prev) => {
+      const n: Lang = prev === 'en' ? 'ar' : 'en'
+      const el = document.documentElement
+      el.lang = n
+      el.dir = n === 'ar' ? 'rtl' : 'ltr'
+      save('yj-lang', n)
+      return n
+    })
+  }, [])
   const toggleTheme = useCallback(() => {
-    const n: Theme = theme === 'light' ? 'dark' : 'light'
-    document.documentElement.dataset.theme = n
-    save('yj-theme', n); setTheme(n)
-  }, [theme])
+    setTheme((prev) => {
+      const n: Theme = prev === 'light' ? 'dark' : 'light'
+      document.documentElement.dataset.theme = n
+      save('yj-theme', n)
+      return n
+    })
+  }, [])
   const value = useMemo(() => ({ lang, theme, t: dict[lang], toggleLang, toggleTheme }), [lang, theme, toggleLang, toggleTheme])
   return <PrefsCtx.Provider value={value}>{children}</PrefsCtx.Provider>
 }

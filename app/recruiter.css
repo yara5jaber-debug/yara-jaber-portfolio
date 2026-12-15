@@ -1,0 +1,55 @@
+/* Recruiter view. Tokens from globals.css. Print styles force a readable light palette. */
+.rc { padding-top:clamp(7rem,12vw,9rem); padding-bottom:clamp(4rem,8vw,7rem); }
+.rc-grid { display:grid; gap:3rem; }
+.rc-grid > * { min-width:0; }
+@media (min-width:1024px) { .rc-grid { grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:5rem; align-items:start; } .rc-side { position:sticky; top:7rem; } }
+.rc-kicker { color:var(--accent); }
+.rc-name { margin-top:1rem; font-family:var(--f-display); font-weight:500; font-size:clamp(2.6rem,6vw,4.6rem); line-height:.98; letter-spacing:-.02em; }
+.rc-name span { display:block; font-style:italic; color:var(--accent); }
+.rc-role { margin-top:1.2rem; font-size:1.05rem; line-height:1.5; }
+.rc-brand { margin-top:.6rem; font-family:var(--f-display); font-style:italic; color:var(--muted); }
+.rc-actions { display:grid; gap:.7rem; margin-top:2rem; list-style:none; padding:0; }
+.rc-actions .btn { width:100%; justify-content:center; }
+.rc-act { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; width:100%; padding:.8rem 0; border-top:1px solid var(--line); text-align:start; transition:color .25s,padding .35s var(--ease); }
+.rc-act:hover { color:var(--accent); padding-inline-start:.5rem; }
+
+.rc-sec { padding-block:2.2rem; border-top:1px solid var(--line); animation:rcIn .7s var(--ease) both; }
+.rc-sec:first-child { border-top:0; padding-top:0; }
+@keyframes rcIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+.rc-h { display:flex; align-items:baseline; gap:1rem; font-family:var(--f-display); font-weight:500; font-size:clamp(1.6rem,3vw,2.3rem); line-height:1.2; }
+.rc-h span { font-family:"Playfair Display",Georgia,serif; font-style:italic; font-size:1rem; color:var(--accent); }
+.rc-rows { margin-top:1.4rem; }
+.rc-row { display:grid; gap:.3rem 2rem; padding-block:1rem; border-top:1px solid var(--line); }
+@media (min-width:640px) { .rc-row { grid-template-columns:9rem 1fr; align-items:baseline; } }
+.rc-row dt { color:var(--muted); }
+.rc-projects { margin-top:1.4rem; list-style:none; padding:0; }
+.rc-project { padding-block:1.6rem; border-top:1px solid var(--line); }
+.rc-pname { font-family:"Playfair Display",Georgia,serif; font-style:italic; font-size:clamp(1.6rem,3vw,2.2rem); color:var(--accent); }
+.rc-psum { max-width:60ch; margin-top:.7rem; line-height:1.75; }
+.rc-chips { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1rem; list-style:none; padding:0; }
+.rc-chips li { padding:.2rem .65rem; border:1px solid var(--line); font-size:.78rem; }
+.rc-case { display:inline-block; margin-top:1.1rem; }
+.rc-list { margin-top:1.2rem; list-style:none; padding:0; border-bottom:1px solid var(--line); }
+.rc-link { display:flex; justify-content:space-between; gap:1rem; padding-block:.9rem; border-top:1px solid var(--line); font-family:"Playfair Display",Georgia,serif; font-size:1.25rem; transition:color .25s; }
+.rc-link:hover { color:var(--accent); }
+.rc-skillgroups { display:grid; gap:1.4rem; margin-top:1.4rem; }
+.rc-skillgroup h3 { color:var(--muted); }
+.rc-slash { display:flex; flex-wrap:wrap; margin-top:.5rem; list-style:none; padding:0; font-family:"Playfair Display",Georgia,serif; font-size:1.2rem; }
+.rc-slash li:not(:last-child)::after { content:"/"; margin-inline:.7rem; color:var(--accent); opacity:.6; }
+.rc-contact-line { margin-top:1.2rem; color:var(--muted); }
+.rc-mail { display:inline-block; margin-top:.6rem; font-family:"Playfair Display",Georgia,serif; font-style:italic; font-size:clamp(1.3rem,3.4vw,2.2rem); overflow-wrap:anywhere; color:var(--accent); }
+
+.rc-ar .rc-name { font-family:"Amiri",serif; font-weight:700; line-height:1.3; letter-spacing:0; }
+.rc-ar .rc-name span, .rc-ar .rc-brand, .rc-ar .rc-h span, .rc-ar .rc-pname, .rc-ar .rc-mail { font-style:normal; }
+.rc-ar .rc-h, .rc-ar .rc-role { font-weight:700; line-height:1.5; }
+.rc-ar .rc-psum, .rc-ar .rc-contact-line { line-height:1.95; }
+.rc-ar .kicker { letter-spacing:0; }
+
+@media print {
+  :root, html[data-theme="dark"] { --bg:#fff; --fg:#111; --accent:#70152F; --muted:#444; --line:#bbb; --glow:transparent; }
+  header, footer, .rc-actions, .ask { display:none !important; }
+  .rc { padding-top:0; }
+  .rc-grid { display:block; }
+  .rc-sec { animation:none; break-inside:avoid; }
+}
+@media (prefers-reduced-motion: reduce) { .rc-sec { animation:none; } }

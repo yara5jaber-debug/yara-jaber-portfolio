@@ -9,6 +9,7 @@ export default function SignatureIntro() {
   const { t } = usePrefs()
   const [state, setState] = useState<'idle' | 'leaving' | 'gone'>('idle')
   const finished = useRef(false)
+  const leaveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
   const finish = useCallback(() => {
     if (finished.current) return
@@ -16,13 +17,17 @@ export default function SignatureIntro() {
     document.documentElement.dataset.intro = 'done'
     try { sessionStorage.setItem('yj-intro', '1') } catch {}
     setState('leaving')
-    setTimeout(() => setState('gone'), 650)
+    clearTimeout(leaveTimer.current)
+    leaveTimer.current = setTimeout(() => setState('gone'), 650)
   }, [])
 
   useEffect(() => {
     if (document.documentElement.dataset.intro !== 'play') { setState('gone'); return }
     const id = setTimeout(finish, 1950)
-    return () => clearTimeout(id)
+    return () => {
+      clearTimeout(id)
+      clearTimeout(leaveTimer.current)
+    }
   }, [finish])
 
   if (state === 'gone') return null

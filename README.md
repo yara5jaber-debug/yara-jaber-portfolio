@@ -32,23 +32,24 @@ The portfolio is built using:
 | React | Component-based UI development |
 | TypeScript | Type-safe development |
 | Tailwind CSS v4 | Utility-first styling |
-| CSS Modules | Component-specific styling |
+| Section CSS | Component- and section-specific stylesheets |
 
 ## Current Features
 
 - Editorial-inspired personal brand and visual identity.
-- Custom animated signature introduction.
-- Responsive Hero section.
-- Custom SVG signature typography.
-- Bilingual content architecture (English and Arabic).
-- Right-to-left (RTL) language support.
-- Light and Dark theme support.
-- Reusable React components.
-- Responsive layouts for desktop and mobile.
-- Centralized website information and portrait configuration.
-- Reduced-motion accessibility support.
+- Custom animated signature introduction (`SignatureIntro`).
+- Responsive Hero section and `Footer` landmark.
+- Custom SVG signature typography (`Signature`, `BrandJ`).
+- Bilingual content architecture (English and Arabic) with RTL support.
+- Light and Dark theme support with pre-paint boot script.
+- About section, TALAQ and EduTrack featured showcases, and static case-study routes (`/projects/[slug]`).
+- Exhibition-style secondary Project Gallery (`ProjectGallery`).
+- Interactive Skills explorer linked to real projects (`Skills`).
+- The Journal UI and `/journal/[slug]` article route (`Journal`, `ArticleView`, `JournalCover`, `CodeBlock`), awaiting published bilingual entries.
+- Branded bilingual `not-found.tsx` and `error.tsx` views.
+- Reduced-motion and no-JS visibility fallbacks.
 
-*Features listed here describe the current portfolio implementation. Additional sections are being developed.*
+*Features listed here describe the current portfolio implementation. Remaining sections are being developed in phases.*
 
 ## Brand Identity
 
@@ -142,28 +143,58 @@ yara-jaber-portfolio/
 │   ├── globals.css
 │   ├── layout.tsx
 │   ├── page.tsx
+│   ├── not-found.tsx
+│   ├── error.tsx
 │   ├── about.css
-│   └── reveal.css
+│   ├── projects.css
+│   ├── shot-nav.css
+│   ├── gallery.css
+│   ├── skills.css
+│   ├── journal.css
+│   ├── reveal.css
+│   ├── projects/[slug]/page.tsx
+│   └── journal/[slug]/page.tsx
 │
 ├── components/
-│   ├── Hero.tsx
-│   ├── Nav.tsx
 │   ├── About.tsx
+│   ├── ArticleView.tsx
 │   ├── BrandJ.tsx
+│   ├── CaseStudy.tsx
+│   ├── CodeBlock.tsx
+│   ├── FeaturedProjects.tsx
+│   ├── Footer.tsx
+│   ├── Hero.tsx
+│   ├── Journal.tsx
+│   ├── JournalCover.tsx
+│   ├── MediaFrame.tsx
+│   ├── Nav.tsx
+│   ├── NextSections.tsx
+│   ├── PrefsProvider.tsx
+│   ├── ProjectGallery.tsx
+│   ├── ProjectLinks.tsx
+│   ├── ProjectShowcase.tsx
+│   ├── Reveal.tsx
 │   ├── Signature.tsx
 │   ├── SignatureIntro.tsx
-│   ├── PrefsProvider.tsx
-│   ├── Reveal.tsx
+│   ├── Skills.tsx
 │   └── TechStrip.tsx
 │
 ├── lib/
+│   ├── gallery.ts
 │   ├── i18n.ts
-│   └── site.ts
+│   ├── journal.ts
+│   ├── journal-data.ts
+│   ├── journal-source.ts
+│   ├── projects.ts
+│   ├── site.ts
+│   └── skills.ts
 │
+├── docs/
 ├── public/
 │   └── images/
 │
 ├── .gitignore
+├── AGENTS.md
 ├── package.json
 ├── package-lock.json
 ├── next.config.ts
@@ -178,17 +209,16 @@ The portfolio is being developed in phases:
 - [x] Personal brand and design direction.
 - [x] Signature introduction.
 - [x] Hero section.
-- [x] Initial About section.
-- [ ] Featured Projects and case studies.
-- [ ] Secondary Project Gallery.
-- [ ] Skills section.
-- [ ] Experience timeline.
-- [ ] The Journal.
+- [x] About section.
+- [x] Featured Projects and case studies (`TALAQ`, `EduTrack`).
+- [x] Secondary Project Gallery.
+- [x] Skills section.
+- [ ] Experience ("Career Constellation" — deferred awaiting verified content and assets).
+- [ ] The Journal (UI & `/journal/[slug]` route built; awaiting published bilingual articles).
 - [ ] Contact section.
-- [ ] Admin Dashboard.
-- [ ] Supabase integration.
-- [ ] Advanced portfolio features.
-- [ ] Final deployment and custom domain.
+- [ ] Ask Yara, Yara Lab, and Recruiter Mode.
+- [ ] Admin Dashboard and Supabase integration.
+- [ ] Final testing, deployment, and custom domain.
 
 ## Localization
 

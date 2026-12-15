@@ -136,10 +136,14 @@ Keep project descriptions, technologies, screenshots, and achievements factually
 - Default branch: main
 - Repository visibility: Public.
 - Signature Intro: implemented.
-- Hero: approved design direction.
-- About: implemented initially; professional identity and location privacy updates are required.
-- Featured Projects: implementation in progress; local integration requires owner approval.
-- TALAQ and EduTrack: primary featured projects.
+- Hero: implemented with approved Full-Stack Developer & Computer Systems Engineer title and no geographic location.
+- About: implemented with approved Full-Stack Developer & Computer Systems Engineer identity and no geographic location.
+- Featured Projects: TALAQ and EduTrack showcases and `/projects/[slug]` case-study routes implemented.
+- Secondary Project Gallery & Skills: implemented (`ProjectGallery`, `Skills`).
+- Experience: deferred (timeline concept rejected; Career Constellation concept awaiting verified content and assets; `#experience` currently uses temporary `NextSections` anchor).
+- The Journal: UI, `/journal/[slug]` route, and local data seam implemented (`lib/journal.ts`, `lib/journal-data.ts`, `lib/journal-source.ts`); awaiting owner-approved published bilingual articles.
+- Footer, `not-found.tsx`, `error.tsx`: implemented.
+- Contact, Ask Yara, Yara Lab, Recruiter Mode, Admin Dashboard, and Supabase: pending future approved phases (`#contact` currently uses temporary `NextSections` anchor).
 
 Never assume sandbox changes have been transferred into the local workspace.
 

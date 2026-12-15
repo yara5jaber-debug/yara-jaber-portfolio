@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { usePrefs } from './PrefsProvider'
 import Reveal from './Reveal'
+import SectionHeader from './SectionHeader'
 import { digits } from '@/lib/projects'
 import { projectInfo, relatedSkills, skillGroups, skills, skillsOf, type SkillGroupId } from '@/lib/skills'
 import '@/app/projects.css'
@@ -30,21 +31,7 @@ export default function Skills() {
   return (
     <section id="skills" className={`skills${lang === 'ar' ? ' skills-ar' : ''}`} aria-labelledby="skills-title">
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
-        <div className="flex items-end gap-5 lg:gap-8">
-          <Reveal><span className="pj-num" aria-hidden="true">{s.num}</span></Reveal>
-          <div className="mb-2 flex flex-1 items-center gap-4 lg:mb-4">
-            <Reveal delay={0.1}><p className="kicker">{s.label}</p></Reveal>
-            <Reveal variant="line" delay={0.2} className="h-px flex-1 bg-fg/30" />
-          </div>
-        </div>
-
-        <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-12 lg:items-end">
-          <h2 id="skills-title" className="pj-title lg:col-span-7">
-            <span className="pj-line"><Reveal as="span" variant="rise">{s.title[0]}</Reveal></span>
-            <span className="pj-line pj-accent"><Reveal as="span" variant="rise" delay={0.12}>{s.title[1]}</Reveal></span>
-          </h2>
-          <Reveal delay={0.2} className="lg:col-span-4 lg:col-start-9"><p className="pj-statement">{s.statement}</p></Reveal>
-        </div>
+        <SectionHeader num={s.num} label={s.label} titleId="skills-title" title={s.title} statement={s.statement} />
 
         <div className="sk-grid">
           <nav className="sk-groups" aria-label={s.groups}>

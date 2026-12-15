@@ -20,13 +20,15 @@
 - [x] Interactive skills groups and project relationships.
 - [x] CV PDF and portrait assets.
 
+- [x] P0 fixes: removed Hero location reference, aligned title/metadata to `Full-Stack Developer & Computer Systems Engineer`, fixed `ProjectShowcase.tsx` `<ol>` list markup, and gitignored root diagnostic `.txt` logs.
+- [x] P1 stabilization: stabilized Journal numbering/Arabic digits/CSS (`Journal.tsx`, `journal.ts`, `journal.css`, `ArticleView.tsx`), improved `Reveal.tsx` typing + reduced-motion/no-JS fallbacks (`layout.tsx`, `reveal.css`, `globals.css`), fixed `ProjectGallery.tsx` URL/keyboard handling, `SignatureIntro.tsx` timeout cleanup, `PrefsProvider.tsx` functional updates, and `Nav.tsx` mobile drawer accessibility; added `Footer.tsx`, `app/not-found.tsx`, and `app/error.tsx`.
+- [x] P2 quality, SEO, performance, and security: removed rejected timeline Experience code (`Experience.tsx`, `experience.css`, `experienceSection`); temporarily disabled the Hero CV download button (`Hero.tsx`) pending the verified final CV; eliminated the Arabic initial-render text flash (`layout.tsx`, `globals.css`, `PrefsProvider.tsx`); added `metadataBase`, canonical URLs, OpenGraph/Twitter metadata, `app/sitemap.ts`, `app/robots.ts`, `Person`/`Article` JSON-LD, `app/icon.svg`, `app/apple-icon.tsx`, and dark/light `themeColor`; configured `turbopack.root` and HTTP security headers in `next.config.ts`; extracted `SectionHeader.tsx` and removed inactive `.gal-inline` duplicate mounts in `ProjectGallery.tsx`; added focused `node --test` tests (`tests/portfolio.test.mjs`).
+
 ## Current Implementation
-- Homepage composition is implemented through Skills.
-- Experience, Journal, and Contact navigation/anchors use `NextSections.tsx`.
-- The repository is on `main`.
-- Documentation now exists in `docs/`.
-- `npm run typecheck` passes with the stale cache removed.
-- `npm run build` passes and statically generates `/`, `/projects/talaq`, and `/projects/edutrack`.
+- Homepage composition (`app/page.tsx`) includes `Person` JSON-LD, SignatureIntro, Nav, Hero, About, FeaturedProjects, ProjectGallery, Skills, temporary `experience` anchor (`NextSections`), Journal, temporary `contact` anchor (`NextSections`), and global `Footer` (`app/layout.tsx`).
+- The repository is on `main` (uncommitted working-tree changes awaiting owner review).
+- Documentation in `README.md`, `AGENTS.md`, and `docs/` is synchronized with the workspace.
+- `npm run typecheck`, `node --test tests/portfolio.test.mjs`, and `npm run build` pass cleanly without the parent-lockfile warning.
 
 ## Pending
 - Replace temporary Experience, Journal, and Contact placeholders.
@@ -39,16 +41,15 @@
 - Rebuild an English-only CV with verified ATS-ready content.
 - Configure lint tooling and a lint script.
 - Configure a test runner and test suite.
-- Resolve the Next.js parent-lockfile workspace-root warning.
+- Resolve the Next.js parent-lockfile workspace-root warning. -> configured via `turbopack.root` in `next.config.ts`.
 
 ## Known Issues
-- The Hero currently contains `GAZA, PALESTINE` in `lib/i18n.ts`; project instructions require no geographic reference in the Hero or About sections and identify this About update as pending.
 - `NextSections.tsx` is explicitly temporary.
 - The existing README lists the project roadmap but is not a substitute for verified implementation status.
-- No test suite or test script is present in `package.json`.
-- No lint script or ESLint dependency is configured, so lint validation could not be run through the project.
-- Next.js reports a workspace-root warning because a parent `C:\Users\Jber\package-lock.json` exists outside this Git repository.
-- No application-source TypeScript errors remain after cache removal.
+- No ESLint dependency (`eslint`, `eslint-config-next`) or `lint` script is installed yet (awaiting owner approval to install devDependencies).
+- No `test` script is wired into `package.json` yet (`tests/portfolio.test.mjs` runs via `node --test` with zero dependencies).
+- `/public/files/Yara-Hamed-Jaber-CV.pdf` is gitignored and unverified; the Hero CV button is temporarily disabled (`Hero.tsx`) until the final verified English-only CV is rebuilt and published.
+- `public/images/projects/talaq-login-mobile.png` is byte-for-byte identical to `talaq-login-desktop.png`, `booking-interface-selected.png` is identical to `booking-interface-overview.png`, and `talaq-manager.png` is unused; kept intact pending separate visual review.
 
 ## Next Steps
 1. Approve and implement Experience only after current phase review.
@@ -56,3 +57,20 @@
 3. Implement Contact.
 4. Add remaining advanced features in the approved phase sequence.
 5. Run build, typecheck, and manual accessibility/responsive checks.
+
+## Phase Status (supersedes earlier Experience/Next Steps notes above)
+- P0, P1, & P2: completed (pending ESLint devDependency installation approval) and awaiting owner review.
+- Experience & Credentials (05): Implemented `ExperienceCredentials` (`components/ExperienceCredentials.tsx`, `app/credentials.css`, `lib/credentials.ts`, `lib/credentials-source.ts`) replacing the `#experience` placeholder with verified Approved Technologies W.L.L. practical training (`July 2026 – September 2026`) and Code Tech `FrontEnd Web Development` (`120` hours, `July 24, 2025 – September 25, 2025`) certificate + interactive PDF viewer/open/download actions and 2 reserved internal slots. Full interactive Career Constellation remains deferred per `docs/DECISIONS.md` until remaining verified stations/certificates are provided.
+- Yara Lab (08): Implemented 3 published interactive workbenches (`components/lab/RtlInspector.tsx`, `components/lab/BrandContrastLab.tsx`, `components/lab/AccessControlLab.tsx`, plus shared pure helpers in `lib/lab-simulators.ts`): RTL/Logical CSS Inspector, Brand & Contrast Lab (WCAG 2.1 ratio + fluid `clamp()` preview), and educational client-side RBAC Access Control Simulator. Upgraded `components/Lab.tsx` to reuse `SectionHeader`, gate pointer glow to mouse (`pointerType === 'mouse'`), add arrow-key rail navigation + `aria-live` filter counts, and harden `isVisible()` in `lib/lab.ts`. Made `.lab-stage` responsive in `app/lab.css`.
+- Journal: UI and route code stabilized (`lib/journal.ts`, `lib/journal-data.ts`, `lib/journal-source.ts`, `components/Journal.tsx`, `components/JournalCover.tsx`, `components/ArticleView.tsx`, `components/CodeBlock.tsx`, `app/journal/[slug]/page.tsx`, `app/journal.css`, `t.journalSection`). Renders only published, complete, bilingual entries in production; shows an empty state while `lib/journal-data.ts` holds only drafts. Awaiting owner-approved published entries.
+- Remaining: Owner approval for `eslint` + `eslint-config-next` installation and `package.json` scripts (`lint`, `test`); separate visual review of duplicate/unused screenshots; published Journal entries; Experience content; Contact; later phases; final verified CV rebuild.
+- Exact next step: Owner reviews P2 changes and confirms ESLint package installation or next phase.
+
+
+## Pre-Supabase frontend completion (code delivered; NOT verified, NOT approved)
+- Delivered: Services (07), Lab (08, local typed data, dev-only labelled drafts), Testimonials (empty; renders nothing), Contact (09, or 10 with testimonials) with Resend email delivery, Footer (with Recruiter link), `/recruiter` (printable, verified data only), Ask Yara interface (backend disconnected), Nav with Services and Lab, next-section chain Skills → Experience placeholder → Journal → Services → Lab → Contact. Section numbers use `padStart`.
+- Contact: `lib/contact.ts` (shared validation), `app/api/contact/route.ts` (origin check, size cap, honeypot, 2.5 s minimum fill time, link cap, validation, Resend REST call, plain text only), `lib/rate-limit.ts` (in-memory), `components/Contact.tsx`. "Sent" is shown only when Resend returned an id. With no credentials the server answers 503 and the form opens the visitor's email app, saying so. Env: RESEND_API_KEY, CONTACT_FROM_EMAIL, CONTACT_TO_EMAIL (optional), CONTACT_RATE_SALT (optional). No package installed.
+- Hero location text emptied via `location: ''` in `lib/i18n.ts`; Hero markup cleanup needs `components/Hero.tsx`.
+- Not done: typecheck, build, manual checks, Hero markup, Resend domain verification.
+- Deferred, unchanged: Supabase, migrations, admin, Career/Credential Constellation, real Journal content, unverified experience and certificates.
+- Exact next step: owner applies the files, runs `npm run typecheck` and `npm run build`, sends the first error and `components/Hero.tsx`; then the separate Supabase phase.

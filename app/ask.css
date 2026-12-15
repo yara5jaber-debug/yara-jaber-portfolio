@@ -1,0 +1,40 @@
+/* Ask Yara launcher and panel. Tokens from globals.css. Hidden while the signature intro plays. */
+.ask { position:fixed; inset-inline-end:1.25rem; bottom:1.25rem; z-index:45; display:flex; flex-direction:column; align-items:flex-end; gap:.8rem; }
+html[dir="rtl"] .ask { align-items:flex-start; }
+html[data-intro="play"] .ask { display:none; }
+.ask-launch { display:inline-flex; align-items:center; gap:.55rem; padding:.75rem 1.2rem; border-radius:999px; background:var(--accent-solid); color:var(--on-solid); font-size:.9rem; font-weight:500;
+  box-shadow:0 8px 28px -10px rgba(45,28,24,.45); transition:transform .25s var(--ease), background-color .2s; }
+.ask-launch:hover { transform:translateY(-2px); background:color-mix(in srgb,var(--accent-solid) 85%,black); }
+.ask-launch svg { transition:transform .6s var(--ease); }
+.ask-launch:hover svg, .ask-launch[aria-expanded="true"] svg { transform:rotate(90deg) scale(1.15); }
+
+.ask-panel { width:min(26rem,calc(100vw - 2.5rem)); max-height:min(34rem,72svh); display:flex; flex-direction:column; background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:18px; overflow:hidden;
+  box-shadow:0 24px 60px -24px rgba(45,28,24,.5); animation:askIn .45s var(--ease) both; transform-origin:bottom right; }
+html[dir="rtl"] .ask-panel { transform-origin:bottom left; }
+@keyframes askIn { from { opacity:0; transform:translateY(14px) scale(.97); } to { opacity:1; transform:none; } }
+.ask-head { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; padding:1.1rem 1.2rem; border-bottom:1px solid var(--line); }
+.ask-title { font-family:var(--f-display); font-style:italic; font-size:1.4rem; line-height:1.2; color:var(--accent); }
+.ask-sub { margin-top:.25rem; font-size:.82rem; line-height:1.5; color:var(--muted); }
+.ask-log { flex:1; min-height:8rem; overflow-y:auto; padding:1.1rem 1.2rem; display:grid; gap:1rem; align-content:start; overscroll-behavior:contain; }
+.ask-suggest ul { margin-top:.7rem; display:grid; gap:.5rem; list-style:none; padding:0; }
+.ask-prompt { width:100%; padding:.6rem .9rem; border:1px solid var(--line); border-radius:12px; text-align:start; font-size:.88rem; line-height:1.5; transition:border-color .2s,color .2s,transform .25s var(--ease); }
+.ask-prompt:hover { border-color:var(--accent); color:var(--accent); transform:translateX(3px); }
+html[dir="rtl"] .ask-prompt:hover { transform:translateX(-3px); }
+.ask-msg { animation:askIn .4s var(--ease) both; }
+.ask-who { color:var(--muted); }
+.ask-text { margin-top:.3rem; line-height:1.65; font-size:.95rem; }
+.ask-you .ask-text { padding-inline-start:.8rem; border-inline-start:2px solid var(--accent); }
+.ask-note .ask-text { color:var(--muted); }
+.ask-mail { display:inline-block; margin-top:.6rem; font-size:.9rem; }
+.ask-busy { font-size:.85rem; color:var(--muted); animation:askPulse 1.2s ease-in-out infinite; }
+@keyframes askPulse { 50% { opacity:.4; } }
+.ask-form { display:flex; align-items:flex-end; gap:.6rem; padding:.8rem 1.2rem 1rem; border-top:1px solid var(--line); }
+.ask-input { flex:1; min-width:0; resize:none; padding:.55rem 0; background:transparent; color:var(--fg); border:0; border-bottom:1px solid var(--line); font:inherit; font-size:.95rem; line-height:1.5; }
+.ask-input:focus { outline:none; border-bottom-color:var(--accent); }
+.ask-send { padding:.6rem 1.1rem; font-size:.85rem; }
+.ask-send:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+.ask-ar .ask-title { font-style:normal; font-weight:700; }
+.ask-ar .ask-text, .ask-ar .ask-sub { line-height:1.9; }
+.ask-ar .kicker { letter-spacing:0; }
+@media (max-width:480px) { .ask { inset-inline-end:.75rem; bottom:.75rem; } }
+@media (prefers-reduced-motion: reduce) { .ask-busy { animation:none; } }

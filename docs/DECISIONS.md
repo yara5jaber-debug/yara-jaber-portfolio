@@ -53,3 +53,45 @@
 - Verified content for Experience, Journal, and Contact.
 - Any approved product copy replacing the current temporary location label.
 - Final deployment/domain details beyond the repository links in existing documentation.
+
+## Deferred Design: Experience — "YARA — CAREER CONSTELLATION" (approved concept, awaiting content)
+- Interactive constellation of connected star nodes. Career stations: AfaaqWare, Masar, Avatar, Summer Training, Code Tech. Clicking a star reveals an animated detail panel.
+- A Credential Constellation presents certificates, with an interactive certificate preview viewer.
+- Elegant connections, subtle glowing stars, refined animations and meaningful interactions. Premium editorial feel with a strong WOW factor. No traditional timeline, generic cards or CV-style layout (the timeline Experience was rejected).
+- Content: verified experience and certificate data only. Do not show "Student" or emphasise student status; present the academic background without implying graduation; never invent dates, qualifications or experience. Focus on professional identity, technical capabilities, projects, training and achievements.
+- Closing statement: "Every experience adds a new point to the person I am becoming."
+- Preserve brand colours and typography, section numbering (Experience = 05), EN/AR with RTL/LTR, light/dark, responsive design and reduced motion. Replace only the Experience implementation; do not touch Nav, Hero or Journal.
+- Status: DEFERRED until the owner provides verified content and assets.
+
+## Journal
+- Types, visibility rules, sorting, reading-time calculation, and date formatting live in `lib/journal.ts`; article entries live in `lib/journal-data.ts` (`journalArticles`); `lib/journal-source.ts` provides an async data-access seam (`listSummaries`, `listSlugs`, `getArticle`, `getNext`) ready for future Supabase migration.
+- Only `published` entries with a non-empty slug, valid date, and both EN and AR title/excerpt are rendered in production; `draft` entries are visible only when `NODE_ENV !== 'production'`. Section number is 06; article pages live at `/journal/[slug]`.
+- Journal UI copy (statement, empty state) is provisional and needs owner approval alongside real published articles.
+
+## Accessibility & Error Boundaries (P1)
+- Scroll-reveal and intro hidden states in `app/reveal.css` and `app/globals.css` are gated behind `html[data-js="1"]` (set by the `boot` script in `app/layout.tsx`) and overridden under `@media (prefers-reduced-motion: reduce)`, ensuring content remains readable if JavaScript fails or motion is reduced.
+- Branded bilingual `app/not-found.tsx`, `app/error.tsx`, and `components/Footer.tsx` reuse existing brand tokens, `Nav`, and `PrefsProvider` conventions.
+
+## Quality, SEO, Performance & Security (P2)
+- Returning Arabic visitors (`yj-lang === 'ar'`) suppress the initial English SSR body paint briefly via `html[data-lang-sync="pending"]` (with a 1500ms safety timeout) until `PrefsProvider` commits the Arabic state, preventing an English-to-Arabic text flash without breaking static generation (`SSG`) or hydration.
+- `next.config.ts` sets `turbopack.root` to the repository directory and configures baseline security headers (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, `X-DNS-Prefetch-Control`, and a non-breaking `Content-Security-Policy` compatible with the inline boot script and JSON-LD).
+- Client-side `localStorage` language switching keeps one canonical URL per route (EN SSR metadata with `alternateLocale: ['ar']`); it does not create separately indexable `/ar` URLs.
+- Focused zero-dependency tests use Node's built-in `node --test` runner in `tests/portfolio.test.mjs`; ESLint package installation (`eslint`, `eslint-config-next`) awaits owner approval.
+
+## Contact delivery, Ask Yara, Lab, Recruiter (pre-Supabase)
+- Contact sends email through Resend's REST API from `app/api/contact/route.ts` (server-side key, no package). It reports success only when Resend returns an id. Without credentials it states that sending is not set up and opens the visitor's email app. Contact does not use Supabase.
+- Contact spam protection: same-origin check, 8 KB cap, honeypot, minimum fill time, link cap, control-character stripping, plain-text email body, and in-memory rate limits (3 per 10 minutes and 8 per day per hashed IP, 200 per day global). The in-memory limiter is a basic brake on serverless hosts; a shared store replaces it later.
+- The reply email is optional; without it Yara cannot answer.
+- Ask Yara is an interface only; `lib/ask.ts` documents the future contract and never produces answers.
+- Lab uses local typed data and labelled drafts that never render in production. Recruiter Mode contains no experience, certificates, education dates or student label.
+- Hero location is removed by emptying the translation; the markup cleanup is pending.
+
+## Experience & Credentials (05 — Verified Subset Implemented)
+- Replaced `#experience` placeholder with `ExperienceCredentials` (`components/ExperienceCredentials.tsx`, `lib/credentials.ts`, `lib/credentials-source.ts`, `app/credentials.css`) displaying only verified documents: Approved Technologies W.L.L. practical training (explicitly distinguished from permanent employment, with owner-authorized original Arabic PDF) and Code Tech `FrontEnd Web Development` certificate (`120` hours).
+- Two additional credential slots (`reserved-credential-1`, `reserved-credential-2`) are reserved internally with `status: 'reserved'` and never rendered. Document links are omitted automatically if a PDF is missing on disk (`existsSync` check in `lib/credentials-source.ts`).
+- `next.config.ts` permits same-origin PDF preview (`X-Frame-Options: SAMEORIGIN`, `frame-ancestors 'self'`) on `/files/credentials/:path*`. The full Career Constellation concept above remains preserved for future expansion once remaining verified items are supplied.
+
+## Yara Lab Interactive Workbenches (08)
+- Replaced placeholder draft slots in `lib/lab-data.ts` with 3 published inline interactive experiments driven by `Experiment.interactive` (`'rtl' | 'contrast' | 'rbac'`) and modular components under `components/lab/`, backed by pure TypeScript helpers in `lib/lab-simulators.ts`.
+- Access Control Simulator (`AccessControlLab.tsx`) runs deterministic client-side RBAC rule evaluation for `Customer`, `Agent`, and `Manager` roles and is explicitly labelled as an educational simulation rather than live authentication, backend authorization, or Supabase RLS.
+- Responsive `.lab-stage` height replaces the rigid `4/3` aspect-ratio on interactive workbenches while retaining `aspect-ratio: 4/3` for empty/generative art fallback states.

@@ -11,3 +11,9 @@ coverage/
 Thumbs.db
 /public/files/Yara-Hamed-Jaber-CV.pdf
 *.tsbuildinfo
+/build-errors.txt
+/typecheck-errors.txt
+/lint-errors.txt
+/diagnostics-source.txt
+/files.txt
+/handoff.txt

@@ -1,4 +1,6 @@
 // Single source of truth for public site data. No phone number on purpose.
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://yara-jaber-portfolio.vercel.app'
+
 export const site = {
   name: 'Yara Hamed Jaber',
   email: 'yara.5jaber@gmail.com',

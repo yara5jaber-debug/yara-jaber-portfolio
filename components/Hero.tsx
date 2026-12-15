@@ -1,6 +1,7 @@
 'use client'
 import Image from 'next/image'
 import type { CSSProperties, PointerEvent } from 'react'
+import portraitImg from '@/public/images/yara-portrait.jpg'
 import { usePrefs } from './PrefsProvider'
 import Signature from './Signature'
 import TechStrip from './TechStrip'
@@ -34,7 +35,16 @@ export default function Hero() {
           <div className="rv mt-8 flex flex-wrap items-center gap-3" style={d('.7s')}>
             <a href="#projects" className="btn btn-solid">{t.explore} <span aria-hidden="true" className="inline-block rtl:-scale-x-100">↗</span></a>
             <a href="#about" className="btn btn-ghost">{t.about}</a>
-            <a href={site.cv} download className="link-u ms-2 text-sm font-medium">{t.cv}</a>
+            {/* Temporarily disabled until the verified final CV PDF is ready for deployment. */}
+            <button
+              type="button"
+              disabled
+              aria-label={`${t.cv} — ${t.cvPending}`}
+              title={t.cvPending}
+              className="ms-2 cursor-not-allowed text-sm font-medium text-muted opacity-75"
+            >
+              {t.cv}
+            </button>
           </div>
           <div className="rv mt-12" style={d('.85s')}><TechStrip /></div>
         </div>
@@ -43,11 +53,20 @@ export default function Hero() {
           <div className="portrait rv" style={d('.35s')}>
             <div className="portrait-back" aria-hidden="true" />
             <div className="portrait-frame">
-              <Image src={site.portrait.src} alt={t.portraitAlt} fill priority sizes="(min-width: 1024px) 340px, 72vw" className="object-cover" style={{ objectPosition: site.portrait.focus }} />
+              <Image
+                src={site.portrait.src}
+                alt={t.portraitAlt}
+                fill
+                priority
+                placeholder={portraitImg.blurDataURL ? 'blur' : undefined}
+                blurDataURL={portraitImg.blurDataURL}
+                sizes="(min-width: 1024px) 340px, 72vw"
+                className="object-cover"
+                style={{ objectPosition: site.portrait.focus }}
+              />
             </div>
             <svg className="portrait-orbit" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse className="draw" cx="50" cy="50" rx="49" ry="47" /></svg>
             <svg className="portrait-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C12.8 7.200 16.800 11.200 24 12C16.800 12.800 12.800 16.800 12 24C11.200 16.800 7.200 12.800 0 12C7.200 11.200 11.200 7.200 12 0Z" /></svg>
-            <span className="portrait-tag kicker">{t.location}</span>
           </div>
           <ul className="rv flex gap-6 text-sm font-medium" style={d('1s')}>
             {social.map(([label, href]) => (

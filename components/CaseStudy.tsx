@@ -64,8 +64,8 @@ export default function CaseStudy({ project }: { project: Project }) {
                     <h2 id={`${sec.id}-h`} className="cs-sec-title">{sec.title[lang]}</h2>
                   </div>
                   <div className="cs-sec-body">
-                    {sec.body?.[lang].map((p) => <p key={p}>{p}</p>)}
-                    {sec.list && <ul className="cs-list">{sec.list[lang].map((li) => <li key={li}>{li}</li>)}</ul>}
+                    {sec.body?.[lang].map((p, idx) => <p key={`${sec.id}-p-${idx}`}>{p}</p>)}
+                    {sec.list && <ul className="cs-list">{sec.list[lang].map((li, idx) => <li key={`${sec.id}-li-${idx}`}>{li}</li>)}</ul>}
                     {sec.kind === 'stack' && (
                       <ul className="pj-stack cs-stack" dir="ltr" aria-label="Technologies">{project.stack.map((x) => <li key={x}>{x}</li>)}</ul>
                     )}
@@ -82,7 +82,7 @@ export default function CaseStudy({ project }: { project: Project }) {
             <p className="kicker">{s.gallery}</p>
             <div className="mt-6 grid gap-8 md:grid-cols-2">
               {gallery.map((m, i) => (
-                <Reveal key={m.file} delay={i * 0.1}>
+                <Reveal key={`${m.file}-${i}`} delay={i * 0.1}>
                   <MediaFrame media={m} domain={project.domain} sizes="(min-width: 768px) 50vw, 100vw" />
                   <p className="kicker cs-cap">{m.caption[lang]}</p>
                 </Reveal>

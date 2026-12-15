@@ -114,7 +114,7 @@ function Layered({ project }: { project: Project }) {
                   <span className="pj-ctrl-cap">{media[active].caption[lang]}</span>
                 </p>
                 <div className="pj-bars" aria-hidden="true">
-                  {media.map((m, i) => <span key={m.file} data-on={i === active} />)}
+                  {media.map((m, i) => <span key={`${m.file}-${i}`} data-on={i === active} />)}
                 </div>
               </div>
               <button type="button" className="pj-ctrl-btn" aria-label={s.nextShot} onClick={() => go(1)}><Chevron next /></button>
@@ -147,7 +147,7 @@ function Stage({ project }: { project: Project }) {
       </Reveal>
       <div className="stage-tabs" role="group" aria-label={t.projectsSection.previews}>
         {project.media.map((m, i) => (
-          <button key={m.file} type="button" className="stage-tab" aria-pressed={i === active} onClick={() => setActive(i)}>
+          <button key={`${m.file}-${i}`} type="button" className="stage-tab" aria-pressed={i === active} onClick={() => setActive(i)}>
             <span className="kicker">{digits(`0${i + 1}`, lang)}</span>
             <span>{m.caption[lang]}</span>
           </button>
@@ -162,10 +162,12 @@ function Stage({ project }: { project: Project }) {
         </div>
         <ol className="pj-index-list lg:col-span-6 lg:col-start-7">
           {project.highlights[lang].map((h, i) => (
-            <Reveal key={h} delay={i * 0.08} className="pj-index-item">
-              <span className="pj-index-num">{digits(`0${i + 1}`, lang)}</span>
-              <span>{h}</span>
-            </Reveal>
+            <li key={h}>
+              <Reveal delay={i * 0.08} className="pj-index-item">
+                <span className="pj-index-num">{digits(`0${i + 1}`, lang)}</span>
+                <span>{h}</span>
+              </Reveal>
+            </li>
           ))}
         </ol>
       </div>

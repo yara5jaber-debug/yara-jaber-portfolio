@@ -13,6 +13,8 @@ FR-9: Switch EduTrack and gallery previews.
 FR-10: Render only published secondary gallery projects with complete required fields.
 FR-11: Show skill groups, selected skills, linked projects, and related skills.
 FR-12: Use real or clearly labelled missing media; never fabricate screenshots.
+FR-13: Render published bilingual Journal entries in `#journal` and `/journal/[slug]`, and render drafts only in non-production environments; show an empty state when no published entries exist.
+FR-14: Provide a global `<footer>` landmark and branded bilingual 404 (`app/not-found.tsx`) and error (`app/error.tsx`) pages.
 
 ## User Stories
 - As a recruiter, I can scan Yara's identity, skills, and featured work quickly.
@@ -23,12 +25,12 @@ FR-12: Use real or clearly labelled missing media; never fabricate screenshots.
 - As a future maintainer, I can update identity, project, gallery, skill, and translation data without changing components.
 
 ## Accessibility
-- Use semantic sections, headings, buttons, lists, links, and descriptive image alternatives.
-- Provide visible `:focus-visible` styling and meaningful control labels.
-- Preserve keyboard operation for navigation and interactive project controls.
+- Use semantic sections, headings, lists (`<ol>`/`<ul>` with `<li>` children), buttons, links, `<footer>`, and descriptive image alternatives.
+- Provide visible `:focus-visible` styling, meaningful control labels, and mobile drawer focus/scroll-lock/Escape management.
+- Preserve keyboard operation for navigation and interactive project/gallery controls (`ArrowUp`/`ArrowDown`/`Home`/`End` in ProjectGallery, arrows in TALAQ showcase).
 - Mark decorative SVG and signature portions as hidden from assistive technology.
 - Keep light/dark text contrast through centralized CSS tokens.
-- Honor `prefers-reduced-motion`.
+- Honor `prefers-reduced-motion` and ensure content remains accessible when JavaScript is unavailable (`html[data-js="1"]` gating).
 - Do not rely on hover alone for active project or skill selection.
 
 ## Responsive Behavior
@@ -39,14 +41,14 @@ FR-12: Use real or clearly labelled missing media; never fabricate screenshots.
 
 ## Acceptance Criteria
 AC-1: No application code or package configuration changes are required for bilingual/theme switching.
-AC-2: `/projects/talaq` and `/projects/edutrack` render with English metadata and localized content.
-AC-3: Unknown project paths return Next.js not-found behavior.
+AC-2: `/projects/talaq`, `/projects/edutrack`, and `/journal/[slug]` render with metadata and localized content.
+AC-3: Unknown project or journal paths return the branded bilingual `app/not-found.tsx` view.
 AC-4: Missing media is labelled with the expected file path.
-AC-5: Experience, Journal, and Contact contain real content only after later approved implementation phases.
+AC-5: Experience and Contact contain real content only after later approved implementation phases; Journal shows published articles once approved entries are added.
 AC-6: No removed project remains in public navigation or project data.
-AC-7: `npm run typecheck` succeeds after generated TypeScript cache cleanup.
-AC-8: Geographic location is not displayed in Hero or About unless an approved, explicit privacy decision changes the requirement.
+AC-7: `npm run typecheck` and `npm run build` succeed cleanly.
+AC-8: Geographic location is not displayed in Hero or About (removed in P0).
 
 ## Explicitly Missing
-- Real Experience, Journal, and Contact implementations.
-- Ask Yara, Yara Lab, Recruiter Mode, Admin Dashboard, and Supabase integration.
+- Verified Experience content/assets (Career Constellation) and published Journal articles.
+- Contact implementation, Ask Yara, Yara Lab, Recruiter Mode, Admin Dashboard, and Supabase integration.
