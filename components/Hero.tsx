@@ -35,16 +35,9 @@ export default function Hero() {
           <div className="rv mt-8 flex flex-wrap items-center gap-3" style={d('.7s')}>
             <a href="#projects" className="btn btn-solid">{t.explore} <span aria-hidden="true" className="inline-block rtl:-scale-x-100">↗</span></a>
             <a href="#about" className="btn btn-ghost">{t.about}</a>
-            {/* Temporarily disabled until the verified final CV PDF is ready for deployment. */}
-            <button
-              type="button"
-              disabled
-              aria-label={`${t.cv} — ${t.cvPending}`}
-              title={t.cvPending}
-              className="ms-2 cursor-not-allowed text-sm font-medium text-muted opacity-75"
-            >
+            <a href={site.cv} download="Yara-Hamed-Jaber-CV.pdf" className="ms-2 text-sm font-medium text-muted underline underline-offset-4 transition-colors hover:text-accent">
               {t.cv}
-            </button>
+            </a>
           </div>
           <div className="rv mt-12" style={d('.85s')}><TechStrip /></div>
         </div>

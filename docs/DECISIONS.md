@@ -95,3 +95,8 @@
 - Replaced placeholder draft slots in `lib/lab-data.ts` with 3 published inline interactive experiments driven by `Experiment.interactive` (`'rtl' | 'contrast' | 'rbac'`) and modular components under `components/lab/`, backed by pure TypeScript helpers in `lib/lab-simulators.ts`.
 - Access Control Simulator (`AccessControlLab.tsx`) runs deterministic client-side RBAC rule evaluation for `Customer`, `Agent`, and `Manager` roles and is explicitly labelled as an educational simulation rather than live authentication, backend authorization, or Supabase RLS.
 - Responsive `.lab-stage` height replaces the rigid `4/3` aspect-ratio on interactive workbenches while retaining `aspect-ratio: 4/3` for empty/generative art fallback states.
+
+## Ask Yara Server-Side Backend (Zero-Dependency Gemini REST)
+- Connected `lib/ask.ts` (`ASK_ENDPOINT = '/api/ask'`) to `app/api/ask/route.ts`, calling the Google Gemini REST `generateContent` endpoint directly via native `fetch` with a 12s `AbortSignal.timeout` and `x-goog-api-key` header (server-side `GEMINI_API_KEY`, optional `ASK_MODEL` defaulting to `gemini-2.5-flash`).
+- Grounded context is generated per language strictly from verified `published` local modules (`buildPortfolioKnowledge(lang)` in `lib/knowledge.ts`), excluding draft Journal entries, reserved credential slots, geographic references, and unverified claims.
+- Requests enforce same-origin validation, `application/json`, `2500`-byte body cap, `500`-character sanitized question limit (`lib/ask-validation.ts`), strict `'en' | 'ar'` check, isolated `allowAsk` rate limits (`6 / 10min`, `25 / 24h`, `300 / 24h` global in `lib/rate-limit.ts`), and `503` graceful `mailto:` fallback when unconfigured.

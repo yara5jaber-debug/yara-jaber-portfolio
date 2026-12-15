@@ -11,11 +11,12 @@ import '@fontsource/ibm-plex-sans-arabic/500.css'
 import './globals.css'
 import Footer from '@/components/Footer'
 import PrefsProvider from '@/components/PrefsProvider'
+import { profile } from '@/lib/profile'
 import { site, siteUrl } from '@/lib/site'
 
-const siteTitle = 'Yara Jaber — Full-Stack Developer & Computer Systems Engineer'
+const siteTitle = `Yara Jaber — ${profile.title.en}`
 const siteDescription =
-  'Full-Stack Developer & Computer Systems Engineer building complete, responsive web applications with React, Next.js, TypeScript, Tailwind CSS, and Supabase.'
+  `${profile.title.en}. ${profile.tagline.en} Building responsive web applications with React.js, Next.js, TypeScript, Tailwind CSS, and Supabase.`
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -27,10 +28,9 @@ export const metadata: Metadata = {
   keywords: [
     'Yara Jaber',
     'يارا جبر',
-    'Full-Stack Developer',
-    'Computer Systems Engineer',
+    'Front-End Developer',
+    'React.js',
     'Next.js',
-    'React',
     'TypeScript',
     'Tailwind CSS',
     'Supabase',

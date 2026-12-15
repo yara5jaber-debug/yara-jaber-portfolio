@@ -1,0 +1,336 @@
+[
+  {
+    "id": "react-component-architecture",
+    "slug": "react-component-architecture",
+    "status": "published",
+    "featured": true,
+    "category": "engineering",
+    "coverVariant": "orbit",
+    "cover": {
+      "src": "/images/projects/edutrack-dashboard.png",
+      "alt": {
+        "en": "EduTrack dashboard built with composable React components",
+        "ar": "لوحة تحكم EduTrack المبنية بمكوّنات React قابلة للتركيب"
+      },
+      "focus": "50% 25%"
+    },
+    "date": "2026-10-18",
+    "title": {
+      "en": "Designing Composable React Components Without Prop Bloat",
+      "ar": "تصميم مكوّنات React قابلة للتركيب دون تضخّم الخصائص"
+    },
+    "excerpt": {
+      "en": "Practical patterns for keeping React UI primitives cohesive: replacing overlapping boolean props with discriminated unions, elevating composition, and colocating state.",
+      "ar": "أنماط عملية للحفاظ على تماسك واجهات React: استبدال الأعلام المنطقية المتداخلة بأنواع مميّزة، وتفضيل التركيب الصريح، وتوطين الحالة قرب موضع استخدامها."
+    },
+    "tags": [
+      "React",
+      "TypeScript",
+      "Component Architecture",
+      "Composition"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": {
+          "en": "Most awkward React components do not start out complicated. They begin with a single clear responsibility, and over several feature iterations they accumulate optional boolean flags such as isCompact, showHeader, hasBorder, or disablePadding. Before long, every render path checks four interacting conditions, tests cover only a fraction of flag permutations, and even minor visual tweaks carry unexpected regressions.",
+          "ar": "معظم مكوّنات React المعقّدة لا تبدأ معقدة؛ بل تنطلق بمسؤولية واحدة واضحة، ثم تتراكم حولها عبر الميزات المتلاحقة خصائص منطقية اختيارية مثل isCompact وshowHeader وhasBorder وdisablePadding. وسرعان ما يفحص كل تصيير أربع شروط متشابكة، ولا تغطي الاختبارات سوى جزء ضئيل من التبديلات، فيصبح أبسط تعديل بصري محفوفاً بالأخطاء."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "en": "Replace Flag Soup With Discriminated Unions",
+          "ar": "استبدال تداخل الأعلام بالأنواع المميّزة (Discriminated Unions)"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "Independent boolean props permit contradictory combinations at the type level. When a card, form banner, or status panel operates in mutually exclusive modes—such as empty, loading, or interactive—modeling those modes as a TypeScript discriminated union lets the compiler guarantee that each branch receives only the data it requires. Exhaustive branching inside the component replaces defensive runtime null checks scattered across JSX.",
+          "ar": "الخصائص المنطقية المنفصلة تسمح نظرياً بتركيبات متناقضة على مستوى الأنواع. عندما يعمل مكوّن لوحة أو حالة في أوضاع متبادلة مثل الوضع الفارغ أو التحميل أو التفاعلي، فإن تمثيلها عبر TypeScript Discriminated Union يجعل المترجم يفرض تمرير الحقول الصحيحة لكل وضع فقط، ويستبدل الفحوصات الدفاعية المبعثرة داخل JSX بتفريع واضح ومنضبط."
+        }
+      },
+      {
+        "type": "code",
+        "code": "type PanelState =\n  | { kind: 'empty'; message: string }\n  | { kind: 'loading'; label: string }\n  | { kind: 'ready'; title: string; items: readonly string[]; onSelect: (item: string) => void }\n\nexport function StatusPanel({ state }: { state: PanelState }) {\n  if (state.kind === 'empty') return <p role=\"status\">{state.message}</p>\n  if (state.kind === 'loading') return <p aria-busy=\"true\">{state.label}</p>\n\n  return (\n    <section aria-label={state.title}>\n      <ul>\n        {state.items.map((item) => (\n          <li key={item}>\n            <button type=\"button\" onClick={() => state.onSelect(item)}>{item}</button>\n          </li>\n        ))}\n      </ul>\n    </section>\n  )\n}"
+      },
+      {
+        "type": "h2",
+        "text": {
+          "en": "Prefer Explicit Composition Over Configuration Objects",
+          "ar": "تفضيل التركيب الصريح على تمرير إعدادات ضخمة"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "A second common source of bloat appears when container components swallow every nuance of their child markup through string props like headerActionLabel, leadingIconName, and footerNote. Instead of rebuilding a miniature templating DSL inside props, expose focused layout slots via children or small semantic wrappers such as a shared section header primitive. Call sites remain self-documenting because the JSX tree directly matches the rendered DOM hierarchy.",
+          "ar": "المصدر الشائع الثاني لتضخّم الخصائص يظهر عندما يبتلع المكوّن الحاوي كل تفاصيل محتواه الداخلي عبر خصائص نصية وإعدادات طويلة. بدلاً من إعادة بناء لغة قوالب مصغّرة داخل الخصائص، يكفي إتاحة التركيب الصريح عبر children أو مقاطع هيكلية محددة مثل مكوّن عنوان موحّد للأقسام، فتبقى مواضع الاستدعاء واضحة لأن شجر JSX يطابق البنية الفعلية للعرض."
+        }
+      },
+      {
+        "type": "diagram",
+        "variant": "composition",
+        "caption": {
+          "en": "Figure: Discriminated unions, explicit JSX composition slots, and colocated state keep boundaries clear.",
+          "ar": "شكل توضيحي: الأنواع المميّزة ومواضع التركيب الصريحة وتوطين الحالة تحافظ على وضوح حدود المكوّنات."
+        }
+      },
+      {
+        "type": "quote",
+        "text": {
+          "en": "Strong component boundaries make impossible states unrepresentable and let layouts evolve without rewriting every call site.",
+          "ar": "حدود المكوّنات الواضحة تجعل الحالات المستحيلة غير قابلة للتمثيل، وتسمح بتطوير التخطيط دون إعادة كتابة كل موضع استدعاء."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "en": "Colocate State and Avoid Redundant Effect Syncing",
+          "ar": "توطين الحالة وتجنّب المزامنة الزائدة داخل useEffect"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "State placement determines how easy a subtree is to reason about. Keep ephemeral UI state—such as an active filter tab, copy feedback timer, or open disclosure index—as close to the interactive controls that own it as possible. Just as importantly, avoid mirroring derived values into secondary useState variables updated by useEffect; computing filtered arrays, active fallback items, and counters directly during render removes an entire class of stale-render bugs.",
+          "ar": "موضع حفظ الحالة يحدّد سهولة فهم الشجرة البرمجية وصيانتها. احفظ حالات الواجهة العابرة—مثل التصنيف النشط أو مؤقّت إشعار النسخ أو العنصر المفتوح—في أقرب مستوى للمكوّن المتحكم بها. وتجنّب نسخ القيم المشتقة إلى حالة إضافية تتحدث عبر useEffect؛ فحساب القوائم المصفّاة والعنصر البديل والعدادات أثناء render يلغي فئة كاملة من أخطاء عدم التزامن."
+        }
+      },
+      {
+        "type": "code",
+        "code": "function FilterableList({ items }: { items: readonly { id: string; category: string; label: string }[] }) {\n  const [category, setCategory] = useState<'all' | string>('all')\n  const [selectedId, setSelectedId] = useState<string | null>(null)\n\n  const visible = category === 'all' ? items : items.filter((item) => item.category === category)\n  const activeItem = visible.find((item) => item.id === selectedId) ?? visible[0] ?? null\n\n  return { visible, activeItem, setCategory, setSelectedId }\n}"
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "When hooks, DOM measurements, or pointer listeners are genuinely needed, encapsulate cleanup inside narrow custom hooks or explicit event handlers gated by device capabilities such as pointerType checks. Over time, small single-purpose components paired with explicit data flow scale far more gracefully than monoliths packed with conditional flags.",
+          "ar": "وعندما تدعو الحاجة فعلاً إلى مستمعي أحداث أو قياسات DOM أو مؤقتات، احصر منطق التنظيف داخل دوال أو تأثيرات مركّزة ومقيّدة بنوع المؤشر المناسب. بمرور الوقت، تنمو المكوّنات الصغيرة واضحة المسؤولية بسلاسة تفوق المكوّنات المتخمة بالشروط المتداخلة."
+        }
+      }
+    ]
+  },
+  {
+    "id": "nextjs-rendering-and-data-flow",
+    "slug": "nextjs-rendering-and-data-flow",
+    "status": "published",
+    "category": "engineering",
+    "coverVariant": "constellation",
+    "cover": {
+      "src": "/images/projects/user-management-dashboard.png",
+      "alt": {
+        "en": "User Management System dashboard built with Next.js App Router",
+        "ar": "لوحة تحكم نظام إدارة المستخدمين المبنية بـ Next.js App Router"
+      },
+      "focus": "50% 25%"
+    },
+    "date": "2026-11-04",
+    "title": {
+      "en": "Predictable Data Flow in the Next.js App Router",
+      "ar": "تدفق البيانات المتوقّع في Next.js App Router"
+    },
+    "excerpt": {
+      "en": "Structuring async data seams, Server Component boundaries, static params, and per-route metadata so interactive leaves stay lightweight.",
+      "ar": "تنظيم طبقات جلب البيانات، وحدود مكوّنات الخادم، وتوليد المسارات الساكنة، والبيانات الوصفية لكل صفحة بحيث تبقى الواجهة التفاعلية خفيفة وسريعة."
+    },
+    "tags": [
+      "Next.js",
+      "App Router",
+      "Server Components",
+      "TypeScript"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": {
+          "en": "In the Next.js App Router, rendering starts on the server by default. That architectural model changes how applications move data from storage to the browser: routes and layouts become server-side orchestrators that filter records, validate visibility rules, generate metadata, and pass plain serializable props down to focused client components.",
+          "ar": "في معمارية App Router داخل Next.js يبدأ التصيير على الخادم افتراضياً، وهو نموذج يغيّر مسار البيانات من التخزين إلى المتصفح؛ إذ تصبح الصفحات والتخطيطات نقاط تنسيق على الخادم تتحقق من صلاحية الظهور، وتولّد البيانات الوصفية، وتمرّر بيانات قابلة للتسلسل إلى مكوّنات عميل محددة."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "en": "Separate Data Access From Component Markup",
+          "ar": "فصل طبقة الوصول إلى البيانات عن مكوّنات العرض"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "Introducing a clean async data-access module between typed domain data and route files prevents UI components from coupling to persistence mechanics. Exposing semantic queries such as listSummaries(), getArticle(), and getRelated() lets every page consume stable contracts. When a site evolves from local typed modules toward an external database or headless CMS, component props and rendering templates remain completely untouched.",
+          "ar": "وضع وحدة بيانات غير متزامنة رشيقة بين السجلات المكتوبة بـ TypeScript وملفات المسارات يمنع ارتباط الواجهة بتفاصيل التخزين. إتاحة دوال دلالية مثل listSummaries() وgetArticle() وgetRelated() يمنح الصفحات عقود بيانات ثابتة؛ وعندما ينتقل المشروع من ملفات محلية إلى قاعدة بيانات لاحقاً تبقى مكوّنات العرض دون تغيير."
+        }
+      },
+      {
+        "type": "code",
+        "code": "export async function listSummaries(): Promise<ArticleSummary[]> {\n  const visible = sortArticles(articles.filter(isVisible))\n  return visible.map(({ body: _body, ...summary }) => ({\n    ...summary,\n    minutes: minutesOf(summary, _body),\n  }))\n}\n\nexport async function getArticle(slug: string): Promise<ArticleFull | null> {\n  const entry = sortArticles(articles.filter(isVisible)).find((item) => item.slug === slug)\n  return entry ? { ...entry, minutes: minutesOf(entry, entry.body) } : null\n}"
+      },
+      {
+        "type": "h2",
+        "text": {
+          "en": "Push \"use client\" Boundaries Toward Interactive Leaves",
+          "ar": "دفع حدود \"use client\" نحو الأوراق التفاعلية فقط"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "Marking an entire route with \"use client\" forces static prose, layout scaffolding, and helper imports into browser bundles and prevents server-only utilities such as filesystem verification from running during builds. Keeping pages as Server Components allows summary lists, metadata tags, and JSON-LD scripts to render cleanly on the server, while category filters, scroll progress indicators, and clipboard buttons sit neatly inside leaf client components.",
+          "ar": "وضع التوجيه \"use client\" على كامل الصفحة يدفع النصوص الساكنة وتوابعها إلى حزمة المتصفح ويمنع تشغيل فحوصات الخادم أو الملفات أثناء البناء. إبقاء الصفحة كمكوّن خادم يتيح تصيير الملخصات والبيانات الوصفية ومخططات JSON-LD على الخادم، بينما يقتصر التفاعل في المتصفح على الأوراق مثل أزرار التصفية ومؤشر التمرير ونسخ الكود."
+        }
+      },
+      {
+        "type": "diagram",
+        "variant": "dataflow",
+        "caption": {
+          "en": "Figure: Server-side data seams feed metadata and routes while pushing interactive client boundaries to the leaves.",
+          "ar": "شكل توضيحي: تمرّر طبقة البيانات الموثّقة النتائج إلى مكوّنات الخادم وتقتصر حدود العميل على الأوراق التفاعلية."
+        }
+      },
+      {
+        "type": "quote",
+        "text": {
+          "en": "Hydration cost scales with the size of your client boundary: serialize only what an interaction actually needs.",
+          "ar": "تكلفة الإماهة (Hydration) تتناسب طردياً مع اتساع حدود العميل؛ مرّر فقط البيانات التي يعتمد عليها التفاعل."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "en": "Static Params, Metadata, and Explicit Not-Found Guards",
+          "ar": "المسارات الساكنة، البيانات الوصفية، وحماية الصفحات المفقودة"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "Dynamic routes stay reliable when generateStaticParams(), generateMetadata(), and the route component share one deterministic visibility check. Drafts, incomplete records, and malformed external URLs are filtered at the data boundary before HTML generation. Requesting an unknown or hidden slug hits notFound() immediately rather than falling back to half-populated cards or empty templates.",
+          "ar": "تحافظ المسارات الديناميكية على موثوقيتها عندما تشترك generateStaticParams() وgenerateMetadata() ومكوّن الصفحة في قاعدة تحقق واحدة. تُصفّى المسودات والسجلات غير المكتملة عند حدود البيانات قبل توليد HTML، وعند طلب رابط غير صالح يستدعى notFound() فوراً دون عرض واجهات ناقصة."
+        }
+      },
+      {
+        "type": "code",
+        "code": "export async function generateStaticParams() {\n  const slugs = await listSlugs()\n  return slugs.map((slug) => ({ slug }))\n}\n\nexport default async function DetailPage({ params }: { params: Promise<{ slug: string }> }) {\n  const { slug } = await params\n  const item = await getArticle(slug)\n  if (!item) notFound()\n\n  return <ArticleView article={item} />\n}"
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "Designing around thin async data seams, narrow client leaves, and aligned static generation rules produces applications that are faster in production, simpler to verify in unit tests, and straightforward to evolve.",
+          "ar": "التصميم القائم على طبقات بيانات معزولة، وحدود عميل ضيقة، وقواعد توليد ساكن متسقة ينتج تطبيقات أسرع في الإنتاج، وأسهل في اختبار الوحدات، وأكثر جاهزية للتطوير المستقبلي."
+        }
+      }
+    ]
+  },
+  {
+    "id": "frontend-rtl-and-accessibility",
+    "slug": "frontend-rtl-and-accessibility",
+    "status": "published",
+    "category": "design",
+    "coverVariant": "arc",
+    "cover": {
+      "src": "/images/projects/talaq-customer.png",
+      "alt": {
+        "en": "TALAQ Arabic RTL customer ticket interface",
+        "ar": "واجهة العميل العربية (RTL) في منصة TALAQ"
+      },
+      "focus": "50% 20%"
+    },
+    "date": "2026-11-28",
+    "title": {
+      "en": "Engineering Bilingual RTL Interfaces That Respect Accessibility",
+      "ar": "هندسة واجهات ثنائية اللغة (RTL) تراعي إمكانية الوصول"
+    },
+    "excerpt": {
+      "en": "Building coherent Arabic and English layouts from shared tokens using CSS logical properties, bidirectional isolation, and keyboard-first semantics.",
+      "ar": "بناء واجهات عربية وإنجليزية متماسكة من نفس النظام التصميمي عبر خصائص CSS المنطقية، وعزل النصوص ثنائية الاتجاه، وضوابط لوحة المفاتيح."
+    },
+    "tags": [
+      "RTL",
+      "CSS Logical Properties",
+      "Accessibility",
+      "BiDi"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": {
+          "en": "Supporting Arabic alongside English involves far more than swapping strings and toggling dir=\"rtl\" on the document root. Stylesheets written with physical properties like left, right, margin-left, and text-align: left rapidly accumulate fragile override blocks, misaligned accent borders, and awkward horizontal scroll gaps as soon as content shifts right-to-left.",
+          "ar": "دعم اللغة العربية إلى جانب الإنجليزية يتجاوز تبديل النصوص وإضافة dir=\"rtl\" على جذر المستند. فأوراق الأنماط المعتمدة على الاتجاهات المكانية الثابتة مثل left وright وmargin-left سرعان ما تفرض استثناءات متكررة، وحدوداً غير محاذاة، وأشرطة تمرير أفقية غير مقصودة عند التحوّل إلى العرض من اليمين إلى اليسار."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "en": "Write Styles Once With CSS Logical Properties",
+          "ar": "كتابة الأنماط مرة واحدة عبر خصائص CSS المنطقية"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "CSS logical properties anchor spacing, borders, and inset offsets to the active inline reading flow instead of fixed screen edges. Replacing border-left, padding-left, and left with border-inline-start, padding-inline-start, and inset-inline-start lets a single stylesheet mirror cards, badges, and callouts automatically between English LTR and Arabic RTL without duplicating layout rules.",
+          "ar": "تربط خصائص CSS المنطقية الهوامش والحدود والمحاذاة بتدفق القراءة النشط بدلاً من حواف الشاشة الثابتة. استبدال border-left وpadding-left وleft بـ border-inline-start وpadding-inline-start وinset-inline-start يتيح لورقة أنماط واحدة عكس البطاقات والشارات تلقائياً بين LTR وRTL دون تكرار قواعد التخطيط."
+        }
+      },
+      {
+        "type": "code",
+        "code": ".editorial-callout {\n  padding-block: 1rem;\n  padding-inline-start: 1.5rem;\n  padding-inline-end: 1rem;\n  border-inline-start: 2px solid var(--accent);\n  text-align: start;\n}\n\n.sticky-badge {\n  position: absolute;\n  inset-block-start: 1rem;\n  inset-inline-end: 1rem;\n}"
+      },
+      {
+        "type": "h2",
+        "text": {
+          "en": "Isolate Mixed Scripts and Mirror Only Directional Icons",
+          "ar": "عزل النصوص المختلطة وعكس الأيقونات الاتجاهية فقط"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "Technical interfaces written in Arabic naturally combine Arabic sentences with Latin project names, code fragments, hex colors, and package identifiers. Marking code containers, technical tag pills, and version strings with explicit dir=\"ltr\" prevents Unicode punctuation from reordering mid-line. Likewise, only directional arrows showing back or next navigation should mirror in RTL, while symmetrical icons such as checkmarks, clocks, and stars stay intact.",
+          "ar": "تجمع الواجهات التقنية العربية بطبيعتها بين الجمل العربية وأسماء المشاريع اللاتينية ومقتطفات الأكواد ورموز الألوان. تحديد dir=\"ltr\" صراحةً على صناديق الكود والوسوم التقنية والروابط يمنع اضطراب علامات الترقيم، بينما تُعكس أسهم الاتجاه فقط دون عكس الرموز المتماثلة كعلامة الصح أو النجمة."
+        }
+      },
+      {
+        "type": "diagram",
+        "variant": "rtl",
+        "caption": {
+          "en": "Figure: CSS logical properties mirror borders, spacing, and directional cues automatically between LTR and RTL.",
+          "ar": "شكل توضيحي: تعكس خصائص CSS المنطقية الحدود والمسافات وأسهم الاتجاه تلقائياً بين LTR وRTL."
+        }
+      },
+      {
+        "type": "quote",
+        "text": {
+          "en": "Genuine RTL engineering is structural: typography, spacing, directional cues, and keyboard navigation should mirror together.",
+          "ar": "هندسة RTL الحقيقية بنيوية وليست تجميلية؛ إذ ينبغي أن يتناغم الخط والمسافات والإشارات الاتجاهية والتنقّل بلوحة المفاتيح معاً."
+        }
+      },
+      {
+        "type": "h2",
+        "text": {
+          "en": "Accessible Controls, Live Announcements, and Reduced Motion",
+          "ar": "ضوابط الوصول والإعلانات الفورية واحترام تقليل الحركة"
+        }
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "Visual polish in either direction relies on sound assistive semantics: real button elements with aria-pressed states for filter toggles, live regions (aria-live=\"polite\") that announce updated result counts cleanly, high-contrast focus outlines via :focus-visible, and CSS motion rules gated by prefers-reduced-motion so all users can read, filter, and navigate without friction.",
+          "ar": "تكتمل جودة التصميم في أي اتجاه بسلامة الدلالات البرمجية: استخدام أزرار button حقيقية مع aria-pressed لمرشّحات العرض، ومناطق aria-live=\"polite\" لإعلان تغيّر النتائج، ومؤشر تركيز واضح عبر :focus-visible، واحترام prefers-reduced-motion حتى تظل القراءة والتنقّل مريحة للجميع."
+        }
+      },
+      {
+        "type": "code",
+        "code": "<div role=\"group\" aria-label={filtersLabel}>\n  {categories.map((cat) => (\n    <button\n      key={cat.id}\n      type=\"button\"\n      aria-pressed={active === cat.id}\n      onClick={() => onSelect(cat.id)}\n    >\n      {cat.label}\n    </button>\n  ))}\n  <p className=\"sr-only\" aria-live=\"polite\">{count} {resultsLabel}</p>\n</div>"
+      },
+      {
+        "type": "p",
+        "text": {
+          "en": "Treating logical CSS, bidirectional script boundaries, and keyboard accessibility as foundational defaults—rather than post-launch patches—yields interfaces that feel native in both English and Arabic across desktop and mobile viewports.",
+          "ar": "اعتماد خصائص CSS المنطقية، وعزل النصوص ثنائية الاتجاه، وإمكانية الوصول عبر لوحة المفاتيح كأصول تصميمية منذ البداية يُنتج واجهات تبدو طبيعية وأصيلة باللغتين على الشاشات الكبيرة والهواتف على حدّ سواء."
+        }
+      }
+    ]
+  }
+]

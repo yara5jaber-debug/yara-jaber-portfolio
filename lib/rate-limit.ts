@@ -14,12 +14,17 @@ function take(key: string, limit: number, windowMs: number): boolean {
 }
 
 // The visitor key is a salted hash; the raw IP is never stored or logged.
-function visitorKey(req: Request): string {
+function visitorKey(req: Request, salt?: string): string {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('x-real-ip') || 'unknown'
-  return createHash('sha256').update(`${process.env.CONTACT_RATE_SALT ?? ''}|${ip}`).digest('hex').slice(0, 32)
+  return createHash('sha256').update(`${salt ?? ''}|${ip}`).digest('hex').slice(0, 32)
 }
 
 export function allowContact(req: Request): boolean {
-  const k = visitorKey(req)
+  const k = visitorKey(req, process.env.CONTACT_RATE_SALT)
   return take(`c10:${k}`, 3, 10 * 60_000) && take(`c24:${k}`, 8, 24 * 3_600_000) && take('c-global', 200, 24 * 3_600_000)
+}
+
+export function allowAsk(req: Request): boolean {
+  const k = visitorKey(req, process.env.ASK_RATE_SALT || process.env.CONTACT_RATE_SALT)
+  return take(`a10:${k}`, 6, 10 * 60_000) && take(`a24:${k}`, 25, 24 * 3_600_000) && take('a-global', 300, 24 * 3_600_000)
 }

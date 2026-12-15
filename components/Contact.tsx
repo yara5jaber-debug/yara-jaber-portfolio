@@ -25,7 +25,11 @@ export default function Contact({ n }: { n: number }) {
   const [status, setStatus] = useState<Status>('idle')
   const [copied, setCopied] = useState(false)
   const started = useRef(0)
-  useEffect(() => { started.current = Date.now() }, [])
+  const copyTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => {
+    started.current = Date.now()
+    return () => clearTimeout(copyTimer.current)
+  }, [])
 
   const errText = (e: ContactError) => (e === 'required' ? c.errRequired : e === 'invalid' ? c.errEmail : c.errTooLong)
   const clear = (f: ContactField) => { if (errors[f]) setErrors((x) => ({ ...x, [f]: undefined })) }
@@ -48,7 +52,14 @@ export default function Contact({ n }: { n: number }) {
   }
 
   const copy = async () => {
-    try { await navigator.clipboard.writeText(site.email); setCopied(true); setTimeout(() => setCopied(false), 2000) } catch { setCopied(false) }
+    try {
+      await navigator.clipboard.writeText(site.email)
+      setCopied(true)
+      clearTimeout(copyTimer.current)
+      copyTimer.current = setTimeout(() => setCopied(false), 2000)
+    } catch {
+      setCopied(false)
+    }
   }
 
   const notice: Record<Status, string> = { idle: '', sending: c.sending, sent: c.sent, fallback: c.fallback, failed: c.failed, rejected: c.rejected, limited: c.limited, tooFast: c.tooFast }
@@ -95,18 +106,11 @@ export default function Contact({ n }: { n: number }) {
               <ul className="ct-links">
                 <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="ct-link"><span dir="ltr">LinkedIn</span><span aria-hidden="true">↗</span><span className="sr-only"> {c.newTab}</span></a></li>
                 <li><a href={site.github} target="_blank" rel="noopener noreferrer" className="ct-link"><span dir="ltr">GitHub</span><span aria-hidden="true">↗</span><span className="sr-only"> {c.newTab}</span></a></li>
-                {/* Temporarily disabled until the verified final CV PDF is ready for deployment. */}
                 <li>
-                  <button
-                    type="button"
-                    disabled
-                    aria-label={`${t.cv} — ${t.cvPending}`}
-                    title={t.cvPending}
-                    className="ct-link w-full cursor-not-allowed text-start text-muted opacity-75"
-                  >
+                  <a href={site.cv} download="Yara-Hamed-Jaber-CV.pdf" className="ct-link">
                     <span>{t.cv}</span>
                     <span aria-hidden="true">↓</span>
-                  </button>
+                  </a>
                 </li>
               </ul>
             </Reveal>

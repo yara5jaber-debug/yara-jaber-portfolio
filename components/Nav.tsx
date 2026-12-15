@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { usePrefs } from './PrefsProvider'
 import { site } from '@/lib/site'
 
-const ids = ['home', 'about', 'projects', 'experience', 'journal', 'services', 'lab', 'contact'] as const
+const ids = ['home', 'about', 'projects', 'experience', 'services', 'lab', 'contact'] as const
 const tracked: readonly [string, (typeof ids)[number]][] = [
   ['home', 'home'],
   ['about', 'about'],
@@ -13,7 +13,6 @@ const tracked: readonly [string, (typeof ids)[number]][] = [
   ['gallery', 'projects'],
   ['skills', 'projects'],
   ['experience', 'experience'],
-  ['journal', 'journal'],
   ['services', 'services'],
   ['lab', 'lab'],
   ['contact', 'contact'],
@@ -124,7 +123,7 @@ export default function Nav() {
   }, [open])
 
   // Sub-pages have no homepage sections to observe: highlight the parent item (none on /recruiter).
-  const current = pathname.startsWith('/projects') ? 'projects' : pathname.startsWith('/journal') ? 'journal' : pathname.startsWith('/recruiter') ? '' : active
+  const current = pathname.startsWith('/projects') ? 'projects' : pathname.startsWith('/recruiter') ? '' : active
   const links = ids.map((id) => (
     <Link key={id} href={`/#${id}`} className="nav-link" aria-current={current === id ? 'true' : undefined} onClick={() => setOpen(false)}>{t.nav[id]}</Link>
   ))

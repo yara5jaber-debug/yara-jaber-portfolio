@@ -1,4 +1,3 @@
-import { NextResponse } from 'next/server'
 import { TOPIC_LABELS, isTopic, normalizeContact, validateContact, type ContactInput } from '@/lib/contact'
 import { allowContact } from '@/lib/rate-limit'
 import { site } from '@/lib/site'
@@ -6,7 +5,10 @@ import { site } from '@/lib/site'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
+const MAX_BODY_BYTES = 8000
+
+const json = (body: unknown, status = 200) =>
+  Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
 const str = (v: unknown) => (typeof v === 'string' ? v : '')
 
 export async function POST(req: Request) {
@@ -18,15 +20,17 @@ export async function POST(req: Request) {
   }
   if (!req.headers.get('content-type')?.includes('application/json')) return json({ error: 'bad_request' }, 415)
 
-  // 2. Parse with a size cap
+  // 2. Parse with a byte cap and object shape check
   const raw = await req.text()
-  if (raw.length > 8000) return json({ error: 'too_large' }, 413)
-  let b: Record<string, unknown>
-  try { b = JSON.parse(raw) as Record<string, unknown> } catch { return json({ error: 'bad_request' }, 400) }
+  if (Buffer.byteLength(raw, 'utf8') > MAX_BODY_BYTES) return json({ error: 'too_large' }, 413)
+  let parsed: unknown
+  try { parsed = JSON.parse(raw) } catch { return json({ error: 'bad_request' }, 400) }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return json({ error: 'bad_request' }, 400)
+  const b = parsed as Record<string, unknown>
 
   // 3. Spam checks: hidden honeypot field and a minimum fill-in time
   if (str(b.website).trim()) return json({ error: 'rejected' }, 400)
-  if (typeof b.elapsed !== 'number' || b.elapsed < 2500) return json({ error: 'too_fast' }, 422)
+  if (typeof b.elapsed !== 'number' || !Number.isFinite(b.elapsed) || b.elapsed < 2500) return json({ error: 'too_fast' }, 422)
 
   // 4. Server-side validation (same rules as the form)
   if (!isTopic(b.topic)) return json({ error: 'invalid' }, 400)
@@ -36,10 +40,10 @@ export async function POST(req: Request) {
   if ((input.message.match(/https?:\/\/|www\./gi) ?? []).length > 2) return json({ error: 'rejected' }, 400)
 
   // 5. Honest fallback: without credentials nothing is sent and the form says so
-  const key = process.env.RESEND_API_KEY
-  const from = process.env.CONTACT_FROM_EMAIL
+  const key = process.env.RESEND_API_KEY?.trim()
+  const from = process.env.CONTACT_FROM_EMAIL?.trim()
   if (!key || !from) return json({ error: 'not_configured' }, 503)
-  const to = process.env.CONTACT_TO_EMAIL || site.email
+  const to = process.env.CONTACT_TO_EMAIL?.trim() || site.email
 
   // 6. Rate limit
   if (!allowContact(req)) return json({ error: 'rate_limited' }, 429)

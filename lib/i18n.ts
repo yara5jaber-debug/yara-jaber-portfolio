@@ -1,24 +1,26 @@
+import { profile } from './profile'
+
 export type Lang = 'en' | 'ar'
 type Row = { k: string; v: string; ltr?: boolean }
 const en = {
-  nav: { home: 'Home', about: 'About', projects: 'Projects', experience: 'Experience', journal: 'The Journal', services: 'Services', lab: 'Yara Lab', contact: 'Contact' },
+  nav: { home: 'Home', about: 'About', projects: 'Projects', experience: 'Experience', services: 'Services', lab: 'Yara Lab', contact: 'Contact' },
   getInTouch: 'Get in Touch', menu: 'Menu', theme: 'Toggle light/dark mode', langLabel: 'Switch language to Arabic', langShort: 'العربية',
-  skip: 'Skip intro', kicker: 'FULL-STACK DEVELOPER & COMPUTER SYSTEMS ENGINEER', name: ['YARA', 'JABER'] as [string, string],
+  skip: 'Skip intro', kicker: profile.title.en.toUpperCase(), name: profile.shortName.en,
   intro: 'I design and build web experiences that are beautiful, performant, and meaningful.',
   explore: 'Explore My Work', about: 'About Me', cv: 'Download CV', cvPending: 'CV update in progress',
   portraitAlt: 'Portrait of Yara Jaber', homeAria: 'Yara Jaber — home',
   aboutSection: {
-    num: '01', label: 'ABOUT ME', title: ['Full-Stack Developer', '& Computer Systems Engineer.'] as [string, string],
-    lead: "I'm a Full-Stack Developer and Computer Systems Engineer who builds responsive web applications from the interface to the database.",
+    num: '01', label: 'ABOUT ME', title: ['Front-End', 'Developer.'] as [string, string],
+    lead: 'Front-End Developer building responsive web applications with React.js, Next.js, and TypeScript.',
     p1: 'I work with React.js, Next.js, TypeScript, Tailwind CSS, and Supabase, and I integrate REST APIs, validate forms, and build authentication flows.',
     p2: 'My work also covers role-based access control and database-level security with PostgreSQL and Row Level Security.',
-    close: 'I build complete products, from the first screen to the data behind it.',
+    close: profile.tagline.en,
     vertical: 'YARA JABER — PROFILE',
     rows: [
-      { k: 'Focus', v: 'Full-Stack Web Development' },
+      { k: 'Focus', v: 'Front-End Development · React.js · Next.js · TypeScript' },
       { k: 'Stack', v: 'React.js · Next.js · TypeScript · Tailwind CSS · Supabase' },
       { k: 'Practice', v: 'REST API integration · Form validation · Authentication flows · Role-based access control · Database-level security' },
-      { k: 'Languages', v: 'Arabic (native) · English (intermediate)' },
+      { k: 'Languages', v: profile.languages.en },
     ] as Row[],
   },
   projectsSection: {
@@ -57,19 +59,6 @@ const en = {
     downloadPdf: 'Download PDF',
     closePreview: 'Close',
     next: 'Next section',
-  },
-  journalSection: {
-    num: '06', label: 'THE JOURNAL', title: ['The', 'Journal.'] as [string, string],
-    statement: 'Notes on building for the web.',
-    featured: 'Featured', allLabel: 'All', filters: 'Filter articles by category',
-    categories: { engineering: 'Engineering', design: 'Design', notes: 'Notes' },
-    read: 'Read article', minRead: 'min read', draftBadge: 'DRAFT PREVIEW',
-    draftNote: 'Draft preview: placeholder content for design review. This is not a published article.',
-    undated: 'Undated draft', empty: 'No articles to show yet. Published articles will appear here.',
-    noneInCategory: 'No articles in this category yet.', list: 'Articles', results: 'articles shown',
-    back: 'Back to the Journal', nextArticle: 'Next article', next: 'Next section',
-    details: 'Article details', categoryLabel: 'Category', dateLabel: 'Date', readingLabel: 'Reading time', topicsLabel: 'Topics', codeLabel: 'Code sample',
-    copyCode: 'Copy code', copy: 'Copy', copied: 'Copied', copyFailed: 'Copy failed',
   },
   servicesSection: {
     label: 'SERVICES', title: ['What I Can', 'Build.'] as [string, string],
@@ -204,7 +193,7 @@ const en = {
     explore: 'Explore', elsewhere: 'Elsewhere', top: 'Back to top', rights: 'All rights reserved.', recruiter: 'Recruiter view',
   },
   recruiterSection: {
-    label: 'RECRUITER VIEW', role: 'Full-Stack Developer & Computer Systems Engineer',
+    label: 'RECRUITER VIEW', role: profile.title.en,
     actions: 'Quick actions', email: 'Email Yara', print: 'Print this page', full: 'View the full portfolio',
     sections: { snapshot: 'Snapshot', projects: 'Featured projects', more: 'More projects', skills: 'Technical skills', contact: 'Contact' },
     caseStudy: 'Read the case study', newTab: '(opens in a new tab)', contactLine: 'The fastest way to reach Yara is by email.',
@@ -238,24 +227,24 @@ const en = {
 }
 export type Dict = typeof en
 const ar: Dict = {
-  nav: { home: 'الرئيسية', about: 'نبذة عني', projects: 'المشاريع', experience: 'الخبرة', journal: 'المجلّة', services: 'الخدمات', lab: 'المختبر', contact: 'تواصل' },
+  nav: { home: 'الرئيسية', about: 'نبذة عني', projects: 'المشاريع', experience: 'الخبرة', services: 'الخدمات', lab: 'المختبر', contact: 'تواصل' },
   getInTouch: 'تواصل معي', menu: 'القائمة', theme: 'تبديل الوضع الفاتح/الداكن', langLabel: 'التبديل إلى الإنجليزية', langShort: 'EN',
-  skip: 'تخطي المقدمة', kicker: 'مطوّرة Full-Stack ومهندسة أنظمة حاسوب', name: ['يارا', 'جبر'],
+  skip: 'تخطي المقدمة', kicker: profile.title.ar, name: profile.shortName.ar,
   intro: 'أصمّم وأبني تجارب ويب جميلة وسريعة وذات معنى.',
   explore: 'استكشف أعمالي', about: 'نبذة عني', cv: 'تحميل السيرة الذاتية (بالإنجليزية)', cvPending: 'السيرة الذاتية قيد التحديث',
   portraitAlt: 'صورة يارا جبر', homeAria: 'يارا جبر — الرئيسية',
   aboutSection: {
-    num: '٠١', label: 'نبذة عني', title: ['مطوّرة Full-Stack', 'ومهندسة أنظمة حاسوب.'],
-    lead: 'أنا مطوّرة Full-Stack ومهندسة أنظمة حاسوب، أبني تطبيقات ويب متجاوبة من الواجهة حتى قاعدة البيانات.',
+    num: '٠١', label: 'نبذة عني', title: ['مطوّرة', 'واجهات أمامية.'],
+    lead: 'مطوّرة واجهات أمامية (Front-End) أبني تطبيقات ويب متجاوبة بـ React.js وNext.js وTypeScript.',
     p1: 'أعمل بـ React.js وNext.js وTypeScript وTailwind CSS وSupabase، وأتولى التكامل مع واجهات REST API والتحقق من النماذج وبناء تدفقات تسجيل الدخول.',
     p2: 'يشمل عملي أيضاً التحكم بالصلاحيات حسب الأدوار وحماية البيانات على مستوى قاعدة البيانات عبر PostgreSQL وRow Level Security.',
-    close: 'أبني منتجات متكاملة، من أول شاشة حتى البيانات التي تقف خلفها.',
+    close: profile.tagline.ar,
     vertical: 'يارا جبر — نبذة',
     rows: [
-      { k: 'التوجّه', v: 'تطوير ويب متكامل (Full-Stack)' },
+      { k: 'التوجّه', v: 'تطوير الواجهات الأمامية · React.js · Next.js · TypeScript' },
       { k: 'الأدوات', v: 'React.js · Next.js · TypeScript · Tailwind CSS · Supabase', ltr: true },
       { k: 'الممارسات', v: 'التكامل مع REST API · التحقق من النماذج · تدفقات تسجيل الدخول · التحكم بالصلاحيات حسب الأدوار · حماية البيانات على مستوى قاعدة البيانات' },
-      { k: 'اللغات', v: 'العربية (لغة أم) · الإنجليزية (متوسط)' },
+      { k: 'اللغات', v: profile.languages.ar },
     ] as Row[],
   },
   projectsSection: {
@@ -294,19 +283,6 @@ const ar: Dict = {
     downloadPdf: 'تحميل PDF',
     closePreview: 'إغلاق',
     next: 'القسم التالي',
-  },
-  journalSection: {
-    num: '٠٦', label: 'المجلّة', title: ['من', 'المجلّة.'],
-    statement: 'ملاحظات حول البناء للويب.',
-    featured: 'مقال مميّز', allLabel: 'الكل', filters: 'تصفية المقالات حسب الفئة',
-    categories: { engineering: 'الهندسة', design: 'التصميم', notes: 'ملاحظات' },
-    read: 'اقرأ المقال', minRead: 'دقيقة قراءة', draftBadge: 'معاينة مسودة',
-    draftNote: 'معاينة مسودة: محتوى تجريبي لمراجعة التصميم. هذا ليس مقالاً منشوراً.',
-    undated: 'مسودة بلا تاريخ', empty: 'لا توجد مقالات للعرض بعد. ستظهر المقالات المنشورة هنا.',
-    noneInCategory: 'لا توجد مقالات في هذه الفئة بعد.', list: 'المقالات', results: 'مقالات معروضة',
-    back: 'العودة إلى المجلّة', nextArticle: 'المقال التالي', next: 'القسم التالي',
-    details: 'تفاصيل المقال', categoryLabel: 'الفئة', dateLabel: 'التاريخ', readingLabel: 'مدة القراءة', topicsLabel: 'المواضيع', codeLabel: 'مقتطف برمجي',
-    copyCode: 'نسخ الكود', copy: 'نسخ', copied: 'تم النسخ', copyFailed: 'تعذّر النسخ',
   },
   servicesSection: {
     label: 'الخدمات', title: ['ما يمكنني', 'بناؤه.'],
@@ -441,7 +417,7 @@ const ar: Dict = {
     explore: 'استكشف', elsewhere: 'روابط', top: 'العودة للأعلى', rights: 'جميع الحقوق محفوظة.', recruiter: 'عرض مسؤولي التوظيف',
   },
   recruiterSection: {
-    label: 'عرض مسؤولي التوظيف', role: 'مطوّرة Full-Stack ومهندسة أنظمة حاسوب',
+    label: 'عرض مسؤولي التوظيف', role: profile.title.ar,
     actions: 'إجراءات سريعة', email: 'راسل يارا', print: 'اطبع هذه الصفحة', full: 'عرض الموقع الكامل',
     sections: { snapshot: 'نظرة سريعة', projects: 'مشاريع مميزة', more: 'مشاريع أخرى', skills: 'المهارات التقنية', contact: 'التواصل' },
     caseStudy: 'اقرأ دراسة الحالة', newTab: '(يفتح في تبويب جديد)', contactLine: 'أسرع طريقة للتواصل مع يارا هي البريد الإلكتروني.',

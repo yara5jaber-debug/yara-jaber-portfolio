@@ -26,6 +26,12 @@ const config: NextConfig = {
   turbopack: {
     root: import.meta.dirname,
   },
+  async redirects() {
+    return [
+      { source: '/journal', destination: '/#projects', permanent: true },
+      { source: '/journal/:slug', destination: '/#projects', permanent: true },
+    ]
+  },
   async headers() {
     return [
       {

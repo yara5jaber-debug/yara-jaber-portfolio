@@ -32,18 +32,7 @@ export default function Recruiter() {
             <p className="rc-role">{r.role}</p>
             <p className="rc-brand">{t.footerSection.statement}</p>
             <ul className="rc-actions" aria-label={r.actions}>
-              {/* Temporarily disabled until the verified final CV PDF is ready for deployment. */}
-              <li>
-                <button
-                  type="button"
-                  disabled
-                  aria-label={`${t.cv} — ${t.cvPending}`}
-                  title={t.cvPending}
-                  className="btn btn-solid cursor-not-allowed opacity-60"
-                >
-                  {t.cv}
-                </button>
-              </li>
+              <li><a href={site.cv} download="Yara-Hamed-Jaber-CV.pdf" className="btn btn-solid">{t.cv}</a></li>
               <li><a href={`mailto:${site.email}`} className="btn btn-ghost">{r.email}</a></li>
               <li><a href={site.linkedin} {...ext} className="rc-act"><span dir="ltr">LinkedIn</span><span aria-hidden="true">↗</span><span className="sr-only"> {r.newTab}</span></a></li>
               <li><a href={site.github} {...ext} className="rc-act"><span dir="ltr">GitHub</span><span aria-hidden="true">↗</span><span className="sr-only"> {r.newTab}</span></a></li>

@@ -235,9 +235,9 @@ export default function ExperienceCredentials({ items }: { items: PublishedCrede
         </div>
 
         <Reveal>
-          <a href="#journal" className="gal-next">
+          <a href="#services" className="gal-next">
             <span className="kicker">{c.next}</span>
-            <span className="gal-next-name">{t.nav.journal}</span>
+            <span className="gal-next-name">{t.nav.services}</span>
             <span aria-hidden="true" className="gal-next-arrow">↓</span>
           </a>
         </Reveal>

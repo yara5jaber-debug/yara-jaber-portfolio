@@ -4,7 +4,6 @@ import Contact from '@/components/Contact'
 import ExperienceCredentials from '@/components/ExperienceCredentials'
 import FeaturedProjects from '@/components/FeaturedProjects'
 import Hero from '@/components/Hero'
-import Journal from '@/components/Journal'
 import Lab from '@/components/Lab'
 import Nav from '@/components/Nav'
 import ProjectGallery from '@/components/ProjectGallery'
@@ -13,9 +12,9 @@ import SignatureIntro from '@/components/SignatureIntro'
 import Skills from '@/components/Skills'
 import Testimonials from '@/components/Testimonials'
 import { getVerifiedCredentials } from '@/lib/credentials-source'
-import { listSummaries } from '@/lib/journal-source'
 import { listExperiments } from '@/lib/lab-source'
 import { approvedTestimonials } from '@/lib/testimonials'
+import { profile } from '@/lib/profile'
 import { site, siteUrl } from '@/lib/site'
 
 const personJsonLd = {
@@ -23,16 +22,16 @@ const personJsonLd = {
   '@type': 'Person',
   name: 'Yara Jaber',
   alternateName: 'يارا جبر',
-  jobTitle: 'Full-Stack Developer & Computer Systems Engineer',
+  jobTitle: profile.title.en,
   url: siteUrl,
   image: `${siteUrl}${site.portrait.src}`,
   email: `mailto:${site.email}`,
   sameAs: [site.linkedin, site.github],
 }
 
-// Numbering: Experience & Credentials 05 · Journal 06 · Services 07 · Lab 08 · Testimonials 09 (only with approved entries) · Contact 09 or 10.
+// Numbering: Experience & Credentials 05 · Services 06 · Lab 07 · Testimonials 08 (only with approved entries) · Contact 08 or 09.
 export default async function Page() {
-  const [articles, experiments] = await Promise.all([listSummaries(), listExperiments()])
+  const experiments = await listExperiments()
   const credentials = getVerifiedCredentials()
   const hasTestimonials = approvedTestimonials().length > 0
   return (
@@ -50,11 +49,10 @@ export default async function Page() {
         <ProjectGallery />
         <Skills />
         <ExperienceCredentials items={credentials} />
-        <Journal articles={articles} />
-        <Services n={7} />
-        <Lab n={8} experiments={experiments} />
-        <Testimonials n={9} />
-        <Contact n={hasTestimonials ? 10 : 9} />
+        <Services n={6} />
+        <Lab n={7} experiments={experiments} />
+        <Testimonials n={8} />
+        <Contact n={hasTestimonials ? 9 : 8} />
       </main>
       <AskYara />
     </>

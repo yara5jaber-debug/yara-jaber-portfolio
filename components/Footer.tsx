@@ -5,7 +5,7 @@ import { digits } from '@/lib/projects'
 import { site } from '@/lib/site'
 import '@/app/contact.css'
 
-const links = ['about', 'projects', 'journal', 'services', 'lab', 'contact'] as const
+const links = ['about', 'projects', 'services', 'lab', 'contact'] as const
 
 export default function Footer() {
   const { t, lang } = usePrefs()
@@ -33,18 +33,7 @@ export default function Footer() {
               <li><a href={`mailto:${site.email}`} className="ft-link" dir="ltr">{site.email}</a></li>
               <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="ft-link" dir="ltr">LinkedIn<span className="sr-only"> {t.contactSection.newTab}</span></a></li>
               <li><a href={site.github} target="_blank" rel="noopener noreferrer" className="ft-link" dir="ltr">GitHub<span className="sr-only"> {t.contactSection.newTab}</span></a></li>
-              {/* Temporarily disabled until the verified final CV PDF is ready for deployment. */}
-              <li>
-                <button
-                  type="button"
-                  disabled
-                  aria-label={`${t.cv} — ${t.cvPending}`}
-                  title={t.cvPending}
-                  className="cursor-not-allowed text-start text-muted opacity-75"
-                >
-                  {t.cv}
-                </button>
-              </li>
+              <li><a href={site.cv} download="Yara-Hamed-Jaber-CV.pdf" className="ft-link">{t.cv}</a></li>
             </ul>
           </div>
         </div>
