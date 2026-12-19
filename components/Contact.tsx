@@ -2,9 +2,10 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { usePrefs } from './PrefsProvider'
 import Reveal from './Reveal'
+import WhatsAppLink, { WhatsAppIcon } from './WhatsAppLink'
 import { digits } from '@/lib/projects'
 import {
-  CONTACT_LIMITS, CONTACT_TOPICS, prepareMailto, submitContact, validateContact,
+  CONTACT_LIMITS, CONTACT_TOPICS, prepareMailto, prepareWhatsApp, submitContact, validateContact,
   type ContactError, type ContactErrors, type ContactField,
 } from '@/lib/contact'
 import { site } from '@/lib/site'
@@ -20,7 +21,6 @@ export default function Contact({ n }: { n: number }) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
-  const [honey, setHoney] = useState('')
   const [errors, setErrors] = useState<ContactErrors>({})
   const [status, setStatus] = useState<Status>('idle')
   const [copied, setCopied] = useState(false)
@@ -34,21 +34,37 @@ export default function Contact({ n }: { n: number }) {
   const errText = (e: ContactError) => (e === 'required' ? c.errRequired : e === 'invalid' ? c.errEmail : c.errTooLong)
   const clear = (f: ContactField) => { if (errors[f]) setErrors((x) => ({ ...x, [f]: undefined })) }
 
-  const onSubmit = async (e: FormEvent) => {
-    e.preventDefault()
-    if (status === 'sending') return
+  const validateForm = () => {
     const input = { topic, name, email, message }
     const errs = validateContact(input)
     setErrors(errs)
     const first = (['name', 'email', 'message'] as const).find((k) => errs[k])
-    if (first) { setStatus('idle'); document.getElementById(`ct-${first}`)?.focus(); return }
+    if (first) {
+      setStatus('idle')
+      document.getElementById(`ct-${first}`)?.focus()
+      return null
+    }
+    return input
+  }
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    if (status === 'sending') return
+    const input = validateForm()
+    if (!input) return
 
     setStatus('sending')
-    const out = await submitContact(input, lang, { website: honey, elapsed: Date.now() - started.current })
+    const botcheck = new FormData(e.currentTarget).has('botcheck')
+    const out = await submitContact(input, lang, { botcheck, elapsed: Date.now() - started.current })
     if (out.status === 'sent') { setStatus('sent'); setName(''); setEmail(''); setMessage(''); return }
     if (out.status === 'unavailable') { setStatus('fallback'); window.location.href = prepareMailto(input, c.subjects, site.email); return }
     if (out.status === 'rejected' && out.errors) setErrors(out.errors)
     setStatus(out.status)
+  }
+
+  const openWhatsApp = () => {
+    const input = validateForm()
+    if (input) window.open(prepareWhatsApp(input, c, site.whatsapp), '_blank', 'noopener,noreferrer')
   }
 
   const copy = async () => {
@@ -106,6 +122,7 @@ export default function Contact({ n }: { n: number }) {
               <ul className="ct-links">
                 <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="ct-link"><span dir="ltr">LinkedIn</span><span aria-hidden="true">↗</span><span className="sr-only"> {c.newTab}</span></a></li>
                 <li><a href={site.github} target="_blank" rel="noopener noreferrer" className="ct-link"><span dir="ltr">GitHub</span><span aria-hidden="true">↗</span><span className="sr-only"> {c.newTab}</span></a></li>
+                {site.whatsapp && <li><WhatsAppLink href={site.whatsapp} label={c.whatsapp} newTab={c.newTab} className="ct-link" /></li>}
                 <li>
                   <a href={site.cv} download="Yara-Hamed-Jaber-CV.pdf" className="ct-link">
                     <span>{t.cv}</span>
@@ -138,13 +155,14 @@ export default function Contact({ n }: { n: number }) {
                 <textarea {...p} className="ct-input" rows={5} placeholder={c.messagePh} value={message} maxLength={CONTACT_LIMITS.message + 200} onChange={(e) => { setMessage(e.target.value); clear('message') }} />
               ))}
 
-              {/* honeypot: invisible to people, tempting to bots */}
-              <div className="ct-honey" aria-hidden="true">
-                <label>Website<input type="text" tabIndex={-1} autoComplete="off" value={honey} onChange={(e) => setHoney(e.target.value)} /></label>
-              </div>
+              <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
 
               <div className="ct-actions">
                 <button type="submit" className="btn btn-solid" disabled={status === 'sending'}>{status === 'sending' ? c.sending : c.send}</button>
+                <button type="button" className="btn btn-ghost" onClick={openWhatsApp} disabled={status === 'sending'}>
+                  <WhatsAppIcon />
+                  {c.sendWhatsApp}<span className="sr-only"> {c.newTab}</span>
+                </button>
                 <p className="ct-hint">{c.hint}</p>
               </div>
               <p className={`ct-status${status === 'sent' ? ' is-ok' : ''}`} role="status">

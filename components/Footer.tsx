@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { usePrefs } from './PrefsProvider'
+import WhatsAppLink from './WhatsAppLink'
 import { digits } from '@/lib/projects'
 import { site } from '@/lib/site'
 import '@/app/contact.css'
@@ -33,6 +34,7 @@ export default function Footer() {
               <li><a href={`mailto:${site.email}`} className="ft-link" dir="ltr">{site.email}</a></li>
               <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="ft-link" dir="ltr">LinkedIn<span className="sr-only"> {t.contactSection.newTab}</span></a></li>
               <li><a href={site.github} target="_blank" rel="noopener noreferrer" className="ft-link" dir="ltr">GitHub<span className="sr-only"> {t.contactSection.newTab}</span></a></li>
+              {site.whatsapp && <li><WhatsAppLink href={site.whatsapp} label={t.contactSection.whatsapp} newTab={t.contactSection.newTab} className="ft-link" /></li>}
               <li><a href={site.cv} download="Yara-Hamed-Jaber-CV.pdf" className="ft-link">{t.cv}</a></li>
             </ul>
           </div>

@@ -19,19 +19,18 @@ registerHooks({
 const { dict } = await import('../lib/i18n.ts')
 const { buildPortfolioKnowledge, featuredFacts } = await import('../lib/knowledge.ts')
 import { ASK_ENDPOINT, askYara } from '../lib/ask.ts'
-import { ASK_MAX_QUESTION_LENGTH, isAskLang, normalizeQuestion, validateQuestion } from '../lib/ask-validation.ts'
-import { normalizeContact, prepareMailto, submitContact, validateContact } from '../lib/contact.ts'
+import { ASK_MAX_QUESTION_LENGTH, askAnswerLanguage, formatAskAnswer, isAskLang, normalizeQuestion, validateQuestion } from '../lib/ask-validation.ts'
+import { normalizeContact, prepareMailto, prepareWhatsApp, submitContact, validateContact } from '../lib/contact.ts'
 import { credentialItems, publishedCredentials } from '../lib/credentials.ts'
 import { publishedGalleryProjects } from '../lib/gallery.ts'
 import { labExperiments } from '../lib/lab-data.ts'
 import { isVisible as isLabVisible, safeUrl, sortExperiments } from '../lib/lab.ts'
 import { evaluateClamp, evaluateContrast, evaluateRbacAction, evaluateRbacMatrix, normalizeHex } from '../lib/lab-simulators.ts'
 import { getProject, otherProject, projects } from '../lib/projects.ts'
-import { allowAsk, allowContact } from '../lib/rate-limit.ts'
+import { allowAsk } from '../lib/rate-limit.ts'
 import { site } from '../lib/site.ts'
 
 const { POST: askRoutePost } = await import('../app/api/ask/route.ts')
-const { POST: contactRoutePost } = await import('../app/api/contact/route.ts')
 
 const root = path.resolve(import.meta.dirname, '..')
 const publicFile = (webPath) => path.join(root, 'public', webPath.replace(/^\/+/, ''))
@@ -71,7 +70,8 @@ test('i18n: EN and AR dictionaries have full structural parity and privacy compl
   assert.equal('experienceSection' in dict.ar, false)
   assert.match(dict.en.kicker, /FRONT-END DEVELOPER \| REACT\.JS \| NEXT\.JS \| TYPESCRIPT/i)
   assert.match(dict.ar.kicker, /React\.js \| Next\.js \| TypeScript/)
-  assert.equal(dict.en.aboutSection.close, 'Front-end today. Full-stack tomorrow.')
+  assert.deepEqual(dict.en.aboutSection.title, ['Front-end today.', 'Full-stack tomorrow.'])
+  assert.deepEqual(dict.ar.aboutSection.title, ['مطوّرة واجهات أمامية اليوم،', 'ومطوّرة Full-Stack غدًا.'])
   assert.equal(dict.en.aboutSection.rows.find((r) => r.k === 'Languages')?.v, 'Arabic · English')
   assert.equal(dict.ar.aboutSection.rows.find((r) => r.k === 'اللغات')?.v, 'العربية · الإنجليزية')
   assert.ok(existsSync(publicFile(site.cv)), `Missing final CV PDF: ${site.cv}`)
@@ -226,6 +226,11 @@ test('ask yara: validation, grounded knowledge, and isolated rate limiter obey s
   assert.equal(isAskLang('en'), true)
   assert.equal(isAskLang('ar'), true)
   assert.equal(isAskLang('fr'), false)
+  assert.equal(askAnswerLanguage('TALAQ ما هو مشروع', 'en'), 'ar')
+  assert.equal(askAnswerLanguage('What is TALAQ?', 'ar'), 'en')
+  assert.equal(askAnswerLanguage('123?', 'ar'), 'ar')
+  assert.equal(formatAskAnswer('## Projects\n\n- **TALAQ**\n- [EduTrack](https://example.com)'), 'Projects\n\n• TALAQ\n• EduTrack')
+  assert.equal(formatAskAnswer('كلمة '.repeat(75)), `${'كلمة '.repeat(69)}كلمة…`)
 
   assert.equal(normalizeQuestion('  hello\x00\x1b   world\n\t '), 'hello world')
   assert.deepEqual(validateQuestion('   '), { ok: false, error: 'required' })
@@ -239,6 +244,7 @@ test('ask yara: validation, grounded knowledge, and isolated rate limiter obey s
   })
 
   assert.deepEqual(featuredFacts.map((f) => f.id), ['talaq', 'edutrack'])
+  assert.match(site.whatsapp, /^https:\/\/wa\.me\/[1-9]\d{6,14}$/)
 
   for (const lang of ['en', 'ar']) {
     const context = buildPortfolioKnowledge(lang)
@@ -247,6 +253,7 @@ test('ask yara: validation, grounded knowledge, and isolated rate limiter obey s
     assert.ok(context.includes('Approved Technologies W.L.L.'))
     assert.ok(context.includes('Code Tech'))
     assert.ok(context.includes('yara.5jaber@gmail.com'))
+    assert.ok(context.includes(site.whatsapp))
     assert.equal(/gaza/i.test(context), false)
     assert.equal(context.includes('reserved-credential'), false)
     assert.equal(context.includes('Draft:'), false)
@@ -258,7 +265,6 @@ test('ask yara: validation, grounded knowledge, and isolated rate limiter obey s
   })
   for (let i = 0; i < 6; i++) assert.equal(allowAsk(req), true)
   assert.equal(allowAsk(req), false)
-  assert.equal(allowContact(req), true)
 })
 
 test('ask yara route: enforces origin, content-type, byte cap, validation, 503 fallback, and rate limit', async () => {
@@ -338,26 +344,29 @@ test('ask yara route & client: bounded retries, distinct 429/503 upstream mappin
   try {
     // 1. Transient 503 followed by 200 succeeds on retry (2 attempts)
     let calls = 0
-    globalThis.fetch = async () => {
+    globalThis.fetch = async (_url, init) => {
       calls += 1
+      const instruction = JSON.parse(init.body).systemInstruction.parts[0].text
+      assert.match(instruction, /باللغة العربية/)
+      assert.match(instruction, /70/)
       if (calls === 1) {
         return Response.json(
           { error: { code: 503, status: 'UNAVAILABLE', message: 'Service overloaded' } },
           { status: 503 },
         )
       }
-      return Response.json({ candidates: [{ content: { parts: [{ text: 'TALAQ is an Arabic support platform.' }] } }] })
+      return Response.json({ candidates: [{ content: { parts: [{ text: '**TALAQ** منصة عربية لإدارة تذاكر الدعم.' }] } }] })
     }
     const recovered = await askRoutePost(
       new Request('http://localhost:3000/api/ask', {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.10' },
-        body: JSON.stringify({ question: 'What is TALAQ?', lang: 'en' }),
+        body: JSON.stringify({ question: 'TALAQ ما هو مشروع', lang: 'en' }),
       }),
     )
     assert.equal(calls, 2)
     assert.equal(recovered.status, 200)
-    assert.deepEqual(await recovered.json(), { answer: 'TALAQ is an Arabic support platform.' })
+    assert.deepEqual(await recovered.json(), { answer: 'TALAQ منصة عربية لإدارة تذاكر الدعم.' })
 
     // 2. Persistent upstream 429 exhausts 2 retries (3 attempts total) and returns 429
     calls = 0
@@ -462,7 +471,7 @@ test('ask yara route & client: bounded retries, distinct 429/503 upstream mappin
   }
 })
 
-test('contact: validation, mailto fallback, spam guards, Resend delivery, and rate limit', async () => {
+test('contact: validation, mailto and WhatsApp handoffs, honeypot, and browser delivery', async () => {
   const clean = normalizeContact({
     topic: 'project',
     name: '  Yara\r\nTester  ',
@@ -486,155 +495,79 @@ test('contact: validation, mailto fallback, spam guards, Resend delivery, and ra
   assert.ok(mailto.startsWith('mailto:yara.5jaber@gmail.com?subject='))
   assert.ok(mailto.includes('Opportunity'))
 
-  const prevKey = process.env.RESEND_API_KEY
-  const prevFrom = process.env.CONTACT_FROM_EMAIL
-  const prevTo = process.env.CONTACT_TO_EMAIL
+  const whatsapp = new URL(prepareWhatsApp(
+    { topic: 'project', name: '  سام  ', email: 'sam@example.com', message: 'مرحبًا!\r\nهل نناقش المشروع؟ & التفاصيل' },
+    dict.ar.contactSection,
+    site.whatsapp,
+  ))
+  assert.equal(`${whatsapp.origin}${whatsapp.pathname}`, site.whatsapp)
+  assert.equal(whatsapp.searchParams.get('text'), 'استفسار عن مشروع\nاسمك: سام\nبريدك الإلكتروني: sam@example.com\n\nمرحبًا!\nهل نناقش المشروع؟ & التفاصيل')
+  assert.equal(new URL(prepareWhatsApp(
+    { topic: 'hello', name: '', email: '', message: 'Hello there' },
+    dict.en.contactSection,
+    site.whatsapp,
+  )).searchParams.get('text'), 'Hello\n\nHello there')
+
+  const prevKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
   const prevFetch = globalThis.fetch
-  const prevConsoleError = console.error
-  const logs = []
-  console.error = (...args) => logs.push(args)
+  const input = { topic: 'project', name: 'Sam', email: 'sam@example.com', message: 'Let us discuss a project.' }
+  const meta = { botcheck: false, elapsed: 4000 }
+  const send = (details = input, context = meta) => submitContact(details, 'en', context)
 
   try {
-    delete process.env.RESEND_API_KEY
-    delete process.env.CONTACT_FROM_EMAIL
+    let requests = 0
+    const mock = (response) => async (url, init) => {
+      requests += 1
+      assert.equal(url, 'https://api.web3forms.com/submit')
+      assert.equal(init.headers.Accept, 'application/json')
+      assert.deepEqual(JSON.parse(init.body), {
+        access_key: 'public-mock-key',
+        subject: '[Portfolio] Project inquiry — Sam',
+        topic: 'Project inquiry',
+        language: 'English',
+        message: 'Let us discuss a project.',
+        name: 'Sam',
+        email: 'sam@example.com',
+      })
+      return response()
+    }
+    globalThis.fetch = mock(() => Response.json({ success: true }))
 
-    const badOrigin = await contactRoutePost(
-      new Request('http://localhost:3000/api/contact', {
-        method: 'POST',
-        headers: { origin: 'https://evil.example', host: 'localhost:3000', 'content-type': 'application/json' },
-        body: JSON.stringify({ topic: 'hello', name: '', email: '', message: 'Hello there', elapsed: 4000 }),
-      }),
-    )
-    assert.equal(badOrigin.status, 403)
+    delete process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
+    assert.deepEqual(await send(), { status: 'unavailable' })
 
-    const badType = await contactRoutePost(
-      new Request('http://localhost:3000/api/contact', {
-        method: 'POST',
-        headers: { 'content-type': 'text/plain' },
-        body: 'hi',
-      }),
-    )
-    assert.equal(badType.status, 415)
+    process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY = 'public-mock-key'
+    assert.deepEqual(await send(input, { ...meta, botcheck: true }), { status: 'rejected' })
+    assert.deepEqual(await send(input, { ...meta, elapsed: 500 }), { status: 'tooFast' })
+    assert.deepEqual(await send({ ...input, email: 'invalid' }), { status: 'rejected', errors: { email: 'invalid' } })
+    assert.deepEqual(await send({ ...input, message: 'https://a.test https://b.test https://c.test' }), { status: 'rejected' })
+    assert.equal(requests, 0)
+    assert.deepEqual(await send(), { status: 'sent' })
+    assert.equal(requests, 1)
 
-    const tooLarge = await contactRoutePost(
-      new Request('http://localhost:3000/api/contact', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ topic: 'hello', message: 'x'.repeat(8100), elapsed: 4000 }),
-      }),
-    )
-    assert.equal(tooLarge.status, 413)
-
-    const honeypotHit = await contactRoutePost(
-      new Request('http://localhost:3000/api/contact', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ topic: 'hello', website: 'https://spam.example', message: 'Hello there', elapsed: 4000 }),
-      }),
-    )
-    assert.equal(honeypotHit.status, 400)
-
-    const tooFast = await contactRoutePost(
-      new Request('http://localhost:3000/api/contact', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ topic: 'hello', website: '', message: 'Hello there', elapsed: 500 }),
-      }),
-    )
-    assert.equal(tooFast.status, 422)
-
-    const tooManyLinks = await contactRoutePost(
-      new Request('http://localhost:3000/api/contact', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          topic: 'hello',
-          website: '',
-          message: 'Check https://a.com https://b.com https://c.com',
-          elapsed: 4000,
-        }),
-      }),
-    )
-    assert.equal(tooManyLinks.status, 400)
-
-    const unconfigured = await contactRoutePost(
-      new Request('http://localhost:3000/api/contact', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.50' },
-        body: JSON.stringify({ topic: 'hello', website: '', name: 'Test', email: '', message: 'Valid message here', elapsed: 4000 }),
-      }),
-    )
-    assert.equal(unconfigured.status, 503)
-    assert.deepEqual(await unconfigured.json(), { error: 'not_configured' })
-
-    // Mock Resend API success and failure without sending real emails
-    process.env.RESEND_API_KEY = 're_fake_secret_key_for_test'
-    process.env.CONTACT_FROM_EMAIL = 'Portfolio <contact@example.com>'
-    process.env.CONTACT_TO_EMAIL = 'yara.5jaber@gmail.com'
-
-    let resendPayload = null
-    globalThis.fetch = async (_url, init) => {
-      resendPayload = JSON.parse(init.body)
-      return Response.json({ id: 're_msg_123' }, { status: 200 })
+    for (const [status, success, expected] of [
+      [200, false, 'failed'],
+      [200, 'true', 'failed'],
+      [400, false, 'rejected'],
+      [403, false, 'failed'],
+      [429, false, 'limited'],
+      [500, true, 'failed'],
+      [503, false, 'unavailable'],
+    ]) {
+      globalThis.fetch = mock(() => Response.json({ success }, { status }))
+      assert.deepEqual(await send(), { status: expected })
     }
 
-    const okRes = await contactRoutePost(
-      new Request('http://localhost:3000/api/contact', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.51' },
-        body: JSON.stringify({
-          topic: 'project',
-          website: '',
-          name: 'Sam',
-          email: 'sam@example.com',
-          message: 'Let us discuss a project.',
-          lang: 'en',
-          elapsed: 4000,
-        }),
-      }),
-    )
-    assert.equal(okRes.status, 200)
-    assert.deepEqual(await okRes.json(), { ok: true })
-    assert.equal(resendPayload.from, 'Portfolio <contact@example.com>')
-    assert.equal(resendPayload.reply_to, 'sam@example.com')
+    globalThis.fetch = mock(() => { throw new TypeError('Network failure') })
+    assert.deepEqual(await send(), { status: 'failed' })
 
-    globalThis.fetch = async () => Response.json({ message: 'provider error' }, { status: 500 })
-    const failRes = await contactRoutePost(
-      new Request('http://localhost:3000/api/contact', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.51' },
-        body: JSON.stringify({
-          topic: 'hello',
-          website: '',
-          name: '',
-          email: '',
-          message: 'Private secret message content',
-          elapsed: 4000,
-        }),
-      }),
-    )
-    assert.equal(failRes.status, 502)
-    assert.deepEqual(await failRes.json(), { error: 'send_failed' })
-
-    // Diagnostic logs must never contain Resend key or message body
-    const serialized = JSON.stringify(logs)
-    assert.equal(serialized.includes('re_fake_secret_key_for_test'), false)
-    assert.equal(serialized.includes('Private secret message content'), false)
-
-    // Client submitContact maps 503 unavailable honestly
-    globalThis.fetch = async () => Response.json({ error: 'not_configured' }, { status: 503 })
-    assert.deepEqual(
-      await submitContact({ topic: 'hello', name: '', email: '', message: 'Hello world' }, 'en', { website: '', elapsed: 4000 }),
-      { status: 'unavailable' },
-    )
+    const { default: config } = await import('../next.config.ts')
+    const headerRules = await config.headers()
+    const csp = headerRules[0].headers.find((header) => header.key === 'Content-Security-Policy')
+    assert.ok(csp.value.split('; ').includes("connect-src 'self' https://api.web3forms.com"))
   } finally {
     globalThis.fetch = prevFetch
-    console.error = prevConsoleError
-    if (prevKey !== undefined) process.env.RESEND_API_KEY = prevKey
-    else delete process.env.RESEND_API_KEY
-    if (prevFrom !== undefined) process.env.CONTACT_FROM_EMAIL = prevFrom
-    else delete process.env.CONTACT_FROM_EMAIL
-    if (prevTo !== undefined) process.env.CONTACT_TO_EMAIL = prevTo
-    else delete process.env.CONTACT_TO_EMAIL
+    if (prevKey !== undefined) process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY = prevKey
+    else delete process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
   }
 })

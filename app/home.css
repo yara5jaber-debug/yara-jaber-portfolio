@@ -1,0 +1,16 @@
+/* Split each homepage section gap across the two sides of its divider. */
+.home-main, .home-main ~ .ft {
+  --home-section-inset:1.75rem;
+  --home-content-gap:1.5rem;
+}
+
+@media (min-width:1024px) {
+  .home-main, .home-main ~ .ft {
+    --home-section-inset:2.75rem;
+    --home-content-gap:2.25rem;
+  }
+}
+
+.home-main > section:not(.hero) { padding-block:var(--home-section-inset); }
+.home-main ~ .ft { padding-block-start:var(--home-section-inset); }
+.home-content { margin-block-start:var(--home-content-gap); }

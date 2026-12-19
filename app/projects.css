@@ -1,5 +1,5 @@
 /* Featured Projects + case-study pages. Colours and fonts come from the tokens in globals.css. */
-.projects { position:relative; padding-block:clamp(5rem,11vw,9rem); border-top:1px solid var(--line); }
+.projects { position:relative; border-top:1px solid var(--line); }
 .pj-num { display:block; font-family:"Playfair Display",Georgia,serif; font-style:italic; font-weight:500; font-size:clamp(4.5rem,13vw,10.5rem); line-height:.8; color:transparent; -webkit-text-stroke:1px var(--accent); }
 .pj-title { font-family:var(--f-display); font-weight:500; font-size:clamp(2.5rem,7.2vw,6.2rem); line-height:1; letter-spacing:-.01em; }
 .pj-line { display:block; overflow:hidden; padding:.05em .1em .2em; margin:-.05em -.1em -.2em; }

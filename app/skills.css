@@ -1,6 +1,6 @@
 /* Skills section. Colours and fonts come from the tokens in globals.css; shared pieces (.pj-*, .gal-next) live in projects.css / gallery.css. */
-.skills { position:relative; padding-block:clamp(5rem,11vw,9rem); border-top:1px solid var(--line); }
-.sk-grid { display:grid; gap:3rem; margin-top:clamp(3rem,7vw,5rem); }
+.skills { position:relative; border-top:1px solid var(--line); }
+.sk-grid { display:grid; gap:3rem; margin-block-start:var(--home-content-gap); }
 .sk-grid > * { min-width:0; }
 @media (min-width:1024px) { .sk-grid { grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:5rem; align-items:start; } }
 

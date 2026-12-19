@@ -22,7 +22,7 @@ export default function Hero() {
   return (
     <section id="home" className="hero relative min-h-svh overflow-hidden" onPointerMove={onMove}>
       <div className="hero-glow" aria-hidden="true" />
-      <div className="relative mx-auto grid min-h-svh max-w-[1280px] items-center gap-12 px-6 pb-14 pt-28 lg:grid-cols-12 lg:gap-6 lg:px-10">
+      <div className="relative mx-auto grid min-h-svh max-w-[1280px] items-center gap-12 px-6 pb-[var(--home-section-inset)] pt-28 lg:grid-cols-12 lg:gap-6 lg:px-10">
         <div className="lg:col-span-7">
           <div className="rv flex items-center gap-4" style={d('0s')}>
             <p className="kicker">{t.kicker}</p>

@@ -15,7 +15,7 @@ export default function FeaturedProjects() {
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
         <SectionHeader num={s.num} label={s.label} titleId="projects-title" title={s.title} statement={s.statement} />
 
-        <div className="mt-20 lg:mt-28">
+        <div className="home-content">
           {projects.map((p, i) => (
             <div key={p.slug} className="pj-block">
               {i > 0 && <Reveal variant="line" className="pj-divider" />}

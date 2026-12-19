@@ -12,6 +12,7 @@ import '@/app/credentials.css'
 type ActiveDoc = {
   title: string
   doc: CredentialDocument
+  opener: HTMLButtonElement
 }
 
 function StarMark() {
@@ -43,7 +44,7 @@ function DocumentActions({
         <button
           type="button"
           className="btn btn-solid"
-          onClick={() => onPreview({ title, doc })}
+          onClick={(e) => onPreview({ title, doc, opener: e.currentTarget })}
         >
           {c.previewPdf}
         </button>
@@ -177,36 +178,26 @@ export default function ExperienceCredentials({ items }: { items: PublishedCrede
   const { t, lang } = usePrefs()
   const c = t.credentialsSection
   const [preview, setPreview] = useState<ActiveDoc | null>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
   const closeBtnRef = useRef<HTMLButtonElement>(null)
-  const openerRef = useRef<HTMLElement | null>(null)
-
-  const openPreview = (next: ActiveDoc) => {
-    openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    setPreview(next)
-  }
 
   useEffect(() => {
-    if (!preview) return
+    const dialog = dialogRef.current
+    if (!preview || !dialog) return
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    const raf = requestAnimationFrame(() => closeBtnRef.current?.focus())
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setPreview(null)
-        openerRef.current?.focus()
-      }
-    }
-    window.addEventListener('keydown', onKey)
+    dialog.showModal()
+    closeBtnRef.current?.focus()
     return () => {
-      cancelAnimationFrame(raf)
+      dialog.close()
       document.body.style.overflow = prevOverflow
-      window.removeEventListener('keydown', onKey)
     }
   }, [preview])
 
   const closePreview = () => {
+    dialogRef.current?.close()
+    preview?.opener.focus()
     setPreview(null)
-    openerRef.current?.focus()
   }
 
   return (
@@ -227,9 +218,9 @@ export default function ExperienceCredentials({ items }: { items: PublishedCrede
         <div className="cred-grid">
           {items.map((item, idx) =>
             item.kind === 'training' ? (
-              <TrainingCard key={item.id} item={item} index={idx} onPreview={openPreview} />
+              <TrainingCard key={item.id} item={item} index={idx} onPreview={setPreview} />
             ) : (
-              <CertificateCard key={item.id} item={item} index={idx} onPreview={openPreview} />
+              <CertificateCard key={item.id} item={item} index={idx} onPreview={setPreview} />
             ),
           )}
         </div>
@@ -243,16 +234,19 @@ export default function ExperienceCredentials({ items }: { items: PublishedCrede
         </Reveal>
       </div>
 
-      {preview && (
-        <div
-          className="cred-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cred-modal-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) closePreview()
-          }}
-        >
+      <dialog
+        ref={dialogRef}
+        className="cred-modal-backdrop"
+        aria-labelledby="cred-modal-title"
+        onCancel={(e) => {
+          e.preventDefault()
+          closePreview()
+        }}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) closePreview()
+        }}
+      >
+        {preview && (
           <div className="cred-modal">
             <div className="cred-modal-bar">
               <div>
@@ -287,8 +281,8 @@ export default function ExperienceCredentials({ items }: { items: PublishedCrede
               className="cred-modal-frame"
             />
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </section>
   )
 }

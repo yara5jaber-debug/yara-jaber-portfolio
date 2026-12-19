@@ -7,13 +7,11 @@ export type ContactError = 'required' | 'invalid' | 'tooLong'
 export type ContactErrors = Partial<Record<ContactField, ContactError>>
 
 export const CONTACT_TOPICS: ContactTopic[] = ['project', 'role', 'hello']
-export const TOPIC_LABELS: Record<ContactTopic, string> = { project: 'Project inquiry', role: 'Opportunity', hello: 'Hello' } // used in the email subject
+const TOPIC_LABELS: Record<ContactTopic, string> = { project: 'Project inquiry', role: 'Opportunity', hello: 'Hello' }
 export const CONTACT_LIMITS = { name: 80, email: 254, message: 2000, minMessage: 3 } as const
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
-export const isTopic = (v: unknown): v is ContactTopic => typeof v === 'string' && (CONTACT_TOPICS as string[]).includes(v)
-
-// Shared by the form and the API route. Removes control characters (no header or line injection through name/email).
+// Strip control characters from the contact details before validation or delivery.
 export function normalizeContact(i: ContactInput): ContactInput {
   const line = (s: string) => s.replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim()
   return {
@@ -37,7 +35,7 @@ export function validateContact(raw: ContactInput): ContactErrors {
   return e
 }
 
-// Used only when the server reports that email sending is not configured.
+// Used when Web3Forms is unconfigured or unavailable.
 export function prepareMailto(raw: ContactInput, subjects: Record<ContactTopic, string>, to: string): string {
   const i = normalizeContact(raw)
   const subject = i.name ? `${subjects[i.topic]} — ${i.name}` : subjects[i.topic]
@@ -46,22 +44,59 @@ export function prepareMailto(raw: ContactInput, subjects: Record<ContactTopic, 
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
+export function prepareWhatsApp(
+  raw: ContactInput,
+  copy: { subjects: Record<ContactTopic, string>; name: string; emailField: string },
+  href: string,
+): string {
+  const input = normalizeContact(raw)
+  const details = [copy.subjects[input.topic]]
+  if (input.name) details.push(`${copy.name}: ${input.name}`)
+  if (input.email) details.push(`${copy.emailField}: ${input.email}`)
+
+  const url = new URL(href)
+  url.searchParams.set('text', `${details.join('\n')}\n\n${input.message}`)
+  return url.toString()
+}
+
 export type ContactOutcome = { status: 'sent' | 'unavailable' | 'limited' | 'tooFast' | 'rejected' | 'failed'; errors?: ContactErrors }
 
-// "sent" is returned only when the API answered { ok: true }, which the server sends only after Resend confirmed the email.
-export async function submitContact(raw: ContactInput, lang: Lang, meta: { website: string; elapsed: number }): Promise<ContactOutcome> {
+export async function submitContact(raw: ContactInput, lang: Lang, meta: { botcheck: boolean; elapsed: number }): Promise<ContactOutcome> {
+  if (meta.botcheck) return { status: 'rejected' }
+  if (meta.elapsed < 2500) return { status: 'tooFast' }
+
+  const input = normalizeContact(raw)
+  const errors = validateContact(input)
+  if (Object.keys(errors).length) return { status: 'rejected', errors }
+  if ((input.message.match(/https?:\/\/|www\./gi) ?? []).length > 2) return { status: 'rejected' }
+
+  const key = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim()
+  if (!key) return { status: 'unavailable' }
+  const topic = TOPIC_LABELS[input.topic]
+  const subject = `[Portfolio] ${topic}${input.name ? ` — ${input.name.slice(0, 60)}` : ''}`
+
   try {
-    const res = await fetch('/api/contact', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...normalizeContact(raw), lang, website: meta.website, elapsed: meta.elapsed }),
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: key,
+        subject,
+        topic,
+        language: lang === 'ar' ? 'Arabic' : 'English',
+        message: input.message,
+        ...(input.name ? { name: input.name } : {}),
+        ...(input.email ? { email: input.email } : {}),
+      }),
+      redirect: 'error',
+      signal: AbortSignal.timeout(10_000),
     })
-    const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: ContactErrors }
-    if (res.ok && data.ok === true) return { status: 'sent' }
     if (res.status === 503) return { status: 'unavailable' }
     if (res.status === 429) return { status: 'limited' }
-    if (res.status === 422) return { status: 'tooFast' }
-    if (res.status === 400) return { status: 'rejected', errors: data.fields }
-    return { status: 'failed' }
+    if (res.status === 400) return { status: 'rejected' }
+    if (!res.ok) return { status: 'failed' }
+    const data = (await res.json()) as { success?: unknown } | null
+    return { status: data?.success === true ? 'sent' : 'failed' }
   } catch {
     return { status: 'failed' }
   }

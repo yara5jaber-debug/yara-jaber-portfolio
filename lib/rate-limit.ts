@@ -19,12 +19,7 @@ function visitorKey(req: Request, salt?: string): string {
   return createHash('sha256').update(`${salt ?? ''}|${ip}`).digest('hex').slice(0, 32)
 }
 
-export function allowContact(req: Request): boolean {
-  const k = visitorKey(req, process.env.CONTACT_RATE_SALT)
-  return take(`c10:${k}`, 3, 10 * 60_000) && take(`c24:${k}`, 8, 24 * 3_600_000) && take('c-global', 200, 24 * 3_600_000)
-}
-
 export function allowAsk(req: Request): boolean {
-  const k = visitorKey(req, process.env.ASK_RATE_SALT || process.env.CONTACT_RATE_SALT)
+  const k = visitorKey(req, process.env.ASK_RATE_SALT)
   return take(`a10:${k}`, 6, 10 * 60_000) && take(`a24:${k}`, 25, 24 * 3_600_000) && take('a-global', 300, 24 * 3_600_000)
 }

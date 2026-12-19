@@ -1,12 +1,12 @@
 /* Yara Lab. Tokens from globals.css; .pj-* from projects.css; .gal-next from gallery.css. */
-.lab { position:relative; padding-block:clamp(5rem,11vw,9rem); border-top:1px solid var(--line); }
-.lab-filters-wrap { margin-top:clamp(3rem,7vw,5rem); }
+.lab { position:relative; border-top:1px solid var(--line); }
+.lab-filters-wrap { margin-block-start:var(--home-content-gap); }
 .lab-filters { display:flex; flex-wrap:wrap; gap:.6rem; }
 .lab-filter { padding:.55rem 1.1rem; border:1px solid var(--line); border-radius:999px; font-size:.9rem; transition:border-color .2s,color .2s,background-color .2s; }
 .lab-filter:hover { border-color:var(--accent); color:var(--accent); }
 .lab-filter[aria-pressed="true"] { background:var(--accent-solid); border-color:var(--accent-solid); color:var(--on-solid); }
 
-.lab-grid { display:grid; gap:2.5rem; margin-top:clamp(2rem,5vw,3rem); }
+.lab-grid { display:grid; gap:2.5rem; margin-block-start:var(--home-content-gap); }
 .lab-grid > * { min-width:0; }
 @media (min-width:1024px) { .lab-grid:not(:has(.lab-solo)) { grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:4rem; align-items:start; } }
 .lab-solo { max-width:52rem; }

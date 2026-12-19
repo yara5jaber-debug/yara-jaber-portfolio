@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { usePrefs } from './PrefsProvider'
+import WhatsAppLink from './WhatsAppLink'
 import { askYara } from '@/lib/ask'
 import { site } from '@/lib/site'
 import '@/app/ask.css'
@@ -50,6 +51,7 @@ export default function AskYara() {
             <div>
               <p className="ask-title">{a.title}</p>
               <p className="ask-sub">{a.hint}</p>
+              {site.whatsapp && <WhatsAppLink href={site.whatsapp} label={t.contactSection.whatsapp} newTab={t.contactSection.newTab} className="link-u ask-mail hover:text-accent" />}
             </div>
             <button type="button" className="icon-btn" onClick={close} aria-label={a.close}>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
@@ -66,7 +68,7 @@ export default function AskYara() {
             {msgs.map((m) => (
               <div key={m.id} className={`ask-msg ask-${m.role}`}>
                 <p className="kicker ask-who">{m.role === 'you' ? a.you : a.yara}</p>
-                <p className="ask-text">{m.text}</p>
+                <p className="ask-text" dir="auto">{m.text}</p>
                 {m.mail && <a href={m.mail} className="link-u ask-mail">{a.emailIt}</a>}
               </div>
             ))}

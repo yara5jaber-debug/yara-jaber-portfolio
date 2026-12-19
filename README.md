@@ -1,11 +1,11 @@
 # YARA JABER | Personal Portfolio
 
 <p align="center">
-  <strong>Full-Stack Developer & Computer Systems Engineer</strong>
+  <strong>Front-End Developer | React.js | Next.js | TypeScript</strong>
 </p>
 
 <p align="center">
-  Building Digital Experiences That Matter.
+  Front-end today. Full-stack tomorrow.
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 
 ## About
 
-I'm Yara Jaber, a Full-Stack Developer and Computer Systems Engineer passionate about building complete, responsive, and meaningful digital experiences.
+I'm Yara Jaber, a front-end developer building responsive web applications with React.js, Next.js, and TypeScript. My next career goal is full-stack development.
 
 My work combines front-end development, backend integration, API communication, authentication, and database-driven applications.
 
@@ -45,11 +45,15 @@ The portfolio is built using:
 - About section, TALAQ and EduTrack featured showcases, and static case-study routes (`/projects/[slug]`).
 - Exhibition-style secondary Project Gallery (`ProjectGallery`).
 - Interactive Skills explorer linked to real projects (`Skills`).
-- The Journal UI and `/journal/[slug]` article route (`Journal`, `ArticleView`, `JournalCover`, `CodeBlock`), awaiting published bilingual entries.
+- Experience & Credentials with interactive PDF previews and open/download actions.
+- Services and Yara Lab, with three workbenches for RTL, contrast and fluid typography, and role-based access.
+- Contact form with Web3Forms delivery and an email fallback, plus WhatsApp links in Contact, Footer, and Ask Yara.
+- Ask Yara, a bilingual Gemini assistant grounded in published portfolio content.
+- A printable Recruiter View (`/recruiter`) with dedicated page and social metadata, project summaries, and a downloadable CV.
 - Branded bilingual `not-found.tsx` and `error.tsx` views.
 - Reduced-motion and no-JS visibility fallbacks.
 
-*Features listed here describe the current portfolio implementation. Remaining sections are being developed in phases.*
+The Journal articles are archived in `docs/archive/journal-articles.json`. Legacy Journal URLs redirect to the Projects section.
 
 ## Brand Identity
 
@@ -134,6 +138,16 @@ Open your browser and visit:
 http://localhost:3000
 ```
 
+Use `.env.example` as a template for environment settings. Contact submits directly from the browser to Web3Forms using the public `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` registered to the destination Gmail address. Set the key before building. The Gemini key for Ask Yara stays server-side.
+
+### Verification
+
+```bash
+npm run typecheck
+node --test tests/portfolio.test.mjs
+npm run build
+```
+
 ## Project Structure
 
 ```text
@@ -150,48 +164,50 @@ yara-jaber-portfolio/
 │   ├── shot-nav.css
 │   ├── gallery.css
 │   ├── skills.css
-│   ├── journal.css
 │   ├── reveal.css
+│   ├── api/ask/                # Ask Yara endpoint
 │   ├── projects/[slug]/page.tsx
-│   └── journal/[slug]/page.tsx
+│   └── recruiter/page.tsx
 │
 ├── components/
 │   ├── About.tsx
-│   ├── ArticleView.tsx
+│   ├── AskYara.tsx
 │   ├── BrandJ.tsx
 │   ├── CaseStudy.tsx
-│   ├── CodeBlock.tsx
+│   ├── Contact.tsx
+│   ├── ExperienceCredentials.tsx
 │   ├── FeaturedProjects.tsx
 │   ├── Footer.tsx
 │   ├── Hero.tsx
-│   ├── Journal.tsx
-│   ├── JournalCover.tsx
+│   ├── Lab.tsx
 │   ├── MediaFrame.tsx
 │   ├── Nav.tsx
-│   ├── NextSections.tsx
 │   ├── PrefsProvider.tsx
 │   ├── ProjectGallery.tsx
 │   ├── ProjectLinks.tsx
 │   ├── ProjectShowcase.tsx
+│   ├── Recruiter.tsx
 │   ├── Reveal.tsx
 │   ├── Signature.tsx
 │   ├── SignatureIntro.tsx
+│   ├── Services.tsx
 │   ├── Skills.tsx
 │   └── TechStrip.tsx
 │
 ├── lib/
 │   ├── gallery.ts
 │   ├── i18n.ts
-│   ├── journal.ts
-│   ├── journal-data.ts
-│   ├── journal-source.ts
+│   ├── knowledge.ts
+│   ├── profile.ts
 │   ├── projects.ts
 │   ├── site.ts
 │   └── skills.ts
 │
 ├── docs/
+├── tests/
 ├── public/
-│   └── images/
+│   ├── images/
+│   └── files/
 │
 ├── .gitignore
 ├── AGENTS.md
@@ -213,10 +229,10 @@ The portfolio is being developed in phases:
 - [x] Featured Projects and case studies (`TALAQ`, `EduTrack`).
 - [x] Secondary Project Gallery.
 - [x] Skills section.
-- [ ] Experience ("Career Constellation" — deferred awaiting verified content and assets).
-- [ ] The Journal (UI & `/journal/[slug]` route built; awaiting published bilingual articles).
-- [ ] Contact section.
-- [ ] Ask Yara, Yara Lab, and Recruiter Mode.
+- [x] Experience & Credentials, Services, and Contact.
+- [x] Ask Yara, Yara Lab, and Recruiter Mode.
+- [x] Journal archive and legacy redirects.
+- [ ] Full Career Constellation, pending additional verified content and assets.
 - [ ] Admin Dashboard and Supabase integration.
 - [ ] Final testing, deployment, and custom domain.
 
@@ -252,7 +268,7 @@ The interface considers accessibility through:
 
 **Yara Jaber**
 
-Full-Stack Developer & Computer Systems Engineer.
+Front-End Developer | React.js | Next.js | TypeScript
 
 - [GitHub](https://github.com/yara5jaber-debug)
 - [LinkedIn](https://linkedin.com/in/yara-jaber-07430b377)
@@ -262,5 +278,5 @@ Full-Stack Developer & Computer Systems Engineer.
 <p align="center">
   <strong>YARA JABER</strong>
   <br />
-  Building Digital Experiences That Matter.
+  Front-end today. Full-stack tomorrow.
 </p>

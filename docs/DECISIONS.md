@@ -1,8 +1,8 @@
 # Yara Jaber Portfolio — Decisions
 
 ## Approved Identity
-- Name and title are fixed: YARA JABER / يارا جبر; Full-Stack Developer & Computer Systems Engineer.
-- Brand statement is fixed: "Building Digital Experiences That Matter."
+- YARA JABER / يارا جبر currently works in front-end development. The portfolio title is `Front-End Developer | React.js | Next.js | TypeScript`.
+- The English tagline is “Front-end today. Full-stack tomorrow.” The Arabic tagline is “مطوّرة واجهات أمامية اليوم، ومطوّرة Full-Stack غدًا.” Ask Yara describes full-stack development as her future career goal.
 - Project names TALAQ and EduTrack remain Latin letters in every locale.
 
 ## Approved Visual Decisions
@@ -79,7 +79,7 @@
 - Focused zero-dependency tests use Node's built-in `node --test` runner in `tests/portfolio.test.mjs`; ESLint package installation (`eslint`, `eslint-config-next`) awaits owner approval.
 
 ## Contact delivery, Ask Yara, Lab, Recruiter (pre-Supabase)
-- Contact sends email through Resend's REST API from `app/api/contact/route.ts` (server-side key, no package). It reports success only when Resend returns an id. Without credentials it states that sending is not set up and opens the visitor's email app. Contact does not use Supabase.
+- Contact submits to Web3Forms from the browser using its free client-side integration. The public access key determines the inbox. The form rejects a checked honeypot before sending and reports success only on a successful HTTP response with `success: true`. The Content Security Policy permits connections to the Web3Forms API.
 - Contact spam protection: same-origin check, 8 KB cap, honeypot, minimum fill time, link cap, control-character stripping, plain-text email body, and in-memory rate limits (3 per 10 minutes and 8 per day per hashed IP, 200 per day global). The in-memory limiter is a basic brake on serverless hosts; a shared store replaces it later.
 - The reply email is optional; without it Yara cannot answer.
 - Ask Yara is an interface only; `lib/ask.ts` documents the future contract and never produces answers.

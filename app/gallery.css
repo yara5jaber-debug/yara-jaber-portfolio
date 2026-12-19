@@ -1,6 +1,6 @@
 /* Creative Project Gallery. Colours and fonts come from the tokens in globals.css; shared bits live in projects.css. */
-.gallery { position:relative; padding-block:clamp(5rem,11vw,9rem); border-top:1px solid var(--line); }
-.gal-grid { display:grid; gap:2.5rem; margin-top:clamp(3rem,7vw,5rem); }
+.gallery { position:relative; border-top:1px solid var(--line); }
+.gal-grid { display:grid; gap:2.5rem; margin-block-start:var(--home-content-gap); }
 .gal-grid > * { min-width:0; }
 @media (min-width:1024px) { .gal-grid { grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:4.5rem; align-items:start; } }
 .gal-list { border-bottom:1px solid var(--line); }
@@ -29,6 +29,7 @@ html[dir="rtl"] .gal-btn:hover .gal-name, html[dir="rtl"] .gal-row.is-active .ga
 }
 .gal-parallax { transition:transform .45s var(--ease); }
 @media (min-width:1024px) { .gal-parallax { transform:translate(calc(var(--gx,0) * 10px), calc(var(--gy,0) * 8px)); } }
+.gallery .frame-img-auto[src*="prayer-times-overview.png"] { object-fit:contain; object-position:center top; }
 .gal-notes { display:flex; flex-wrap:wrap; gap:.4rem 1.6rem; margin-top:1.4rem; font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
 .gal-notes li { display:flex; gap:.5rem; align-items:center; }
 .gal-notes li span { color:var(--accent); }
@@ -38,7 +39,7 @@ html[dir="rtl"] .gal-btn:hover .gal-name, html[dir="rtl"] .gal-row.is-active .ga
 .gal-none { color:var(--muted); }
 
 /* transition into the next section */
-.gal-next { display:flex; align-items:baseline; justify-content:space-between; gap:1.5rem; margin-top:clamp(4rem,9vw,7rem); padding-block:2.2rem; border-top:1px solid var(--line); border-bottom:1px solid var(--line); transition:color .25s; }
+.gal-next { display:flex; align-items:baseline; justify-content:space-between; gap:1.5rem; margin-block-start:var(--home-content-gap); padding-block:2.2rem; border-top:1px solid var(--line); border-bottom:1px solid var(--line); transition:color .25s; }
 .gal-next:hover { color:var(--accent); }
 .gal-next .kicker { color:var(--muted); }
 .gal-next-name { font-family:var(--f-display); font-style:italic; font-size:clamp(2.2rem,7vw,5.2rem); line-height:1; }

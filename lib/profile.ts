@@ -15,7 +15,7 @@ export const profile = {
   } satisfies L,
   tagline: {
     en: 'Front-end today. Full-stack tomorrow.',
-    ar: 'واجهات أمامية اليوم. وتطوير متكامل (Full-Stack) غداً.',
+    ar: 'مطوّرة واجهات أمامية اليوم، ومطوّرة Full-Stack غدًا.',
   } satisfies L,
   languages: {
     en: 'Arabic · English',

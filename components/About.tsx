@@ -2,10 +2,9 @@
 import Image from 'next/image'
 import { usePrefs } from './PrefsProvider'
 import Reveal from './Reveal'
-import { site } from '@/lib/site'
 import '@/app/about.css'
 
-// 01 / ABOUT ME: editorial profile. All text lives in lib/i18n.ts (t.aboutSection); the portrait comes from lib/site.ts.
+// 01 / ABOUT ME: editorial profile. All text lives in lib/i18n.ts (t.aboutSection).
 export default function About() {
   const { t, lang } = usePrefs()
   const a = t.aboutSection
@@ -23,16 +22,16 @@ export default function About() {
         </div>
 
         <h2 id="about-title" className="about-title mt-10 lg:mt-14">
-          <span className="about-line"><Reveal as="span" variant="rise">{a.title[0]}</Reveal></span>
+          <span className="about-line"><Reveal as="span" variant="rise">{a.title[0]}</Reveal></span>{' '}
           <span className="about-line about-accent"><Reveal as="span" variant="rise" delay={0.12}>{a.title[1]}</Reveal></span>
         </h2>
 
-        <div className="mt-14 grid gap-14 lg:mt-20 lg:grid-cols-12 lg:gap-8">
-          <figure className={`about-figure lg:col-span-4 ${ar ? 'lg:mt-28' : 'lg:mt-8'}`}>
+        <div className="home-content grid gap-14 lg:grid-cols-12 lg:gap-8">
+          <figure className={`about-figure lg:col-span-4 ${ar ? 'lg:mt-12' : 'lg:mt-4'}`}>
             <div className="about-stack">
               <div className="about-frame" aria-hidden="true" />
               <Reveal variant="clip" className="about-photo">
-                <Image src={site.portrait.src} alt={t.portraitAlt} fill sizes="(min-width: 1024px) 320px, 70vw" className="about-img" style={{ objectPosition: site.portrait.focus }} />
+                <Image src="/images/yara-github-profile1.webp" alt={t.portraitAlt} fill sizes="(max-width: 368px) calc(100vw - 3rem), 320px" className="about-img" />
               </Reveal>
             </div>
             <span className="about-vert kicker" aria-hidden="true">{a.vertical}</span>
@@ -44,8 +43,6 @@ export default function About() {
               <Reveal delay={0.1}><p>{a.p1}</p></Reveal>
               <Reveal delay={0.2}><p>{a.p2}</p></Reveal>
             </div>
-            <Reveal delay={0.1}><p className="about-close mt-8">{a.close}</p></Reveal>
-
             <dl className="about-info mt-12">
               {a.rows.map((row, i) => (
                 <Reveal key={row.k} delay={i * 0.08} className="about-row">

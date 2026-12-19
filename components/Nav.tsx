@@ -156,7 +156,7 @@ export default function Nav() {
           </div>
         </div>
         {open && (
-          <div ref={drawerRef} id="mobile-nav" role="dialog" aria-modal="true" aria-label={t.menu} className="menu-in border-t border-line bg-bg px-6 pb-6 xl:hidden">
+          <div ref={drawerRef} id="mobile-nav" role="dialog" aria-modal="true" aria-label={t.menu} className="menu-in max-h-[calc(100dvh_-_5rem_-_1px)] overflow-y-auto overscroll-y-contain border-t border-line bg-bg px-6 pb-6 xl:hidden">
             <nav aria-label="Mobile" className="mobile-links flex flex-col">{links}</nav>
             <a href={`mailto:${site.email}`} className="btn btn-solid mt-5 w-full justify-center" onClick={() => setOpen(false)}>{t.getInTouch}</a>
           </div>

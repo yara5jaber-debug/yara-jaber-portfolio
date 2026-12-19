@@ -16,6 +16,7 @@ import { listExperiments } from '@/lib/lab-source'
 import { approvedTestimonials } from '@/lib/testimonials'
 import { profile } from '@/lib/profile'
 import { site, siteUrl } from '@/lib/site'
+import './home.css'
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -42,7 +43,7 @@ export default async function Page() {
       />
       <SignatureIntro />
       <Nav />
-      <main>
+      <main className="home-main">
         <Hero />
         <About />
         <FeaturedProjects />

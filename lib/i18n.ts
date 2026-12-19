@@ -10,11 +10,10 @@ const en = {
   explore: 'Explore My Work', about: 'About Me', cv: 'Download CV', cvPending: 'CV update in progress',
   portraitAlt: 'Portrait of Yara Jaber', homeAria: 'Yara Jaber — home',
   aboutSection: {
-    num: '01', label: 'ABOUT ME', title: ['Front-End', 'Developer.'] as [string, string],
+    num: '01', label: 'ABOUT ME', title: ['Front-end today.', 'Full-stack tomorrow.'] as [string, string],
     lead: 'Front-End Developer building responsive web applications with React.js, Next.js, and TypeScript.',
     p1: 'I work with React.js, Next.js, TypeScript, Tailwind CSS, and Supabase, and I integrate REST APIs, validate forms, and build authentication flows.',
     p2: 'My work also covers role-based access control and database-level security with PostgreSQL and Row Level Security.',
-    close: profile.tagline.en,
     vertical: 'YARA JABER — PROFILE',
     rows: [
       { k: 'Focus', v: 'Front-End Development · React.js · Next.js · TypeScript' },
@@ -171,13 +170,13 @@ const en = {
   contactSection: {
     label: 'CONTACT', title: ['Say', 'Hello.'] as [string, string],
     statement: 'Whether it is an opportunity, a project, or just a hello, my inbox is open.',
-    emailLabel: 'Email', channels: 'Elsewhere', newTab: '(opens in a new tab)',
+    emailLabel: 'Email', channels: 'Elsewhere', whatsapp: 'WhatsApp', newTab: '(opens in a new tab)',
     topicLabel: 'What is this about?',
     topics: { project: 'A project', role: 'An opportunity', hello: 'Just saying hello' },
     subjects: { project: 'Project inquiry', role: 'Opportunity', hello: 'Hello' },
     name: 'Your name', optional: 'optional', emailField: 'Your email', emailPh: 'So Yara can reply',
     message: 'Your message', messagePh: 'Tell me a little about it…',
-    send: 'Send message', sending: 'Sending…',
+    send: 'Send message', sending: 'Sending…', sendWhatsApp: 'Send via WhatsApp',
     hint: 'Your message is sent to Yara by email. Your address is optional, but without it she cannot reply.',
     errRequired: 'Please write a short message.', errEmail: 'That email address does not look right.', errTooLong: 'This is too long.',
     sent: 'Your message was sent to Yara.',
@@ -189,7 +188,7 @@ const en = {
     copy: 'Copy email', copied: 'Copied',
   },
   footerSection: {
-    statement: 'Building Digital Experiences That Matter.',
+    statement: profile.tagline.en,
     explore: 'Explore', elsewhere: 'Elsewhere', top: 'Back to top', rights: 'All rights reserved.', recruiter: 'Recruiter view',
   },
   recruiterSection: {
@@ -234,11 +233,10 @@ const ar: Dict = {
   explore: 'استكشف أعمالي', about: 'نبذة عني', cv: 'تحميل السيرة الذاتية (بالإنجليزية)', cvPending: 'السيرة الذاتية قيد التحديث',
   portraitAlt: 'صورة يارا جبر', homeAria: 'يارا جبر — الرئيسية',
   aboutSection: {
-    num: '٠١', label: 'نبذة عني', title: ['مطوّرة', 'واجهات أمامية.'],
+    num: '٠١', label: 'نبذة عني', title: ['مطوّرة واجهات أمامية اليوم،', 'ومطوّرة Full-Stack غدًا.'],
     lead: 'مطوّرة واجهات أمامية (Front-End) أبني تطبيقات ويب متجاوبة بـ React.js وNext.js وTypeScript.',
     p1: 'أعمل بـ React.js وNext.js وTypeScript وTailwind CSS وSupabase، وأتولى التكامل مع واجهات REST API والتحقق من النماذج وبناء تدفقات تسجيل الدخول.',
     p2: 'يشمل عملي أيضاً التحكم بالصلاحيات حسب الأدوار وحماية البيانات على مستوى قاعدة البيانات عبر PostgreSQL وRow Level Security.',
-    close: profile.tagline.ar,
     vertical: 'يارا جبر — نبذة',
     rows: [
       { k: 'التوجّه', v: 'تطوير الواجهات الأمامية · React.js · Next.js · TypeScript' },
@@ -395,13 +393,13 @@ const ar: Dict = {
   contactSection: {
     label: 'تواصل', title: ['قل', 'مرحباً.'],
     statement: 'سواء كانت فرصة أو مشروعاً أو مجرد تحية، بريدي مفتوح لك.',
-    emailLabel: 'البريد الإلكتروني', channels: 'روابط أخرى', newTab: '(يفتح في تبويب جديد)',
+    emailLabel: 'البريد الإلكتروني', channels: 'روابط أخرى', whatsapp: 'واتساب', newTab: '(يفتح في تبويب جديد)',
     topicLabel: 'ما موضوع رسالتك؟',
     topics: { project: 'مشروع', role: 'فرصة عمل', hello: 'تحية فقط' },
     subjects: { project: 'استفسار عن مشروع', role: 'فرصة عمل', hello: 'تحية' },
     name: 'اسمك', optional: 'اختياري', emailField: 'بريدك الإلكتروني', emailPh: 'لتتمكن يارا من الرد',
     message: 'رسالتك', messagePh: 'أخبرني قليلاً عن الموضوع…',
-    send: 'أرسل الرسالة', sending: 'جارٍ الإرسال…',
+    send: 'أرسل الرسالة', sending: 'جارٍ الإرسال…', sendWhatsApp: 'أرسل عبر واتساب',
     hint: 'تصل رسالتك إلى يارا بالبريد الإلكتروني. عنوانك اختياري، لكن بدونه لن تتمكن من الرد عليك.',
     errRequired: 'اكتب رسالة قصيرة.', errEmail: 'عنوان البريد غير صحيح.', errTooLong: 'النص أطول من المسموح.',
     sent: 'أُرسلت رسالتك إلى يارا.',
@@ -413,7 +411,7 @@ const ar: Dict = {
     copy: 'نسخ البريد', copied: 'تم النسخ',
   },
   footerSection: {
-    statement: 'أبني تجارب رقمية ذات معنى.',
+    statement: profile.tagline.ar,
     explore: 'استكشف', elsewhere: 'روابط', top: 'العودة للأعلى', rights: 'جميع الحقوق محفوظة.', recruiter: 'عرض مسؤولي التوظيف',
   },
   recruiterSection: {
