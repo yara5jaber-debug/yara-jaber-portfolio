@@ -92,7 +92,7 @@ export function buildPortfolioKnowledge(lang: Lang): string {
     if (cred.kind === 'training') {
       return `- ${cred.badge[lang]} — ${cred.organization} | ${cred.role[lang]} (${cred.period[lang]}): ${cred.responsibilities[lang].join(' ')} Note: Practical training experience only, not permanent employment.`
     }
-    return `- ${cred.badge[lang]} — ${cred.issuer}: ${cred.title} (${cred.hours[lang]}, ${cred.period[lang]}).`
+    return `- ${cred.badge[lang]} — ${cred.issuer[lang]}: ${cred.title[lang]} (${cred.hours[lang]}, ${cred.period[lang]}).`
   })
 
   const serviceLines = services.map((s) => {

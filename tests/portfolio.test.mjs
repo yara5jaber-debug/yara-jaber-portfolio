@@ -17,6 +17,7 @@ registerHooks({
 })
 
 const { dict } = await import('../lib/i18n.ts')
+const { getVerifiedCredentials } = await import('../lib/credentials-source.ts')
 const { buildPortfolioKnowledge, featuredFacts } = await import('../lib/knowledge.ts')
 import { ASK_ENDPOINT, askYara } from '../lib/ask.ts'
 import { ASK_MAX_QUESTION_LENGTH, askAnswerLanguage, formatAskAnswer, isAskLang, normalizeQuestion, validateQuestion } from '../lib/ask-validation.ts'
@@ -128,13 +129,25 @@ test('projects & gallery: featured projects, gallery URLs, and ready media asset
 })
 
 test('credentials: verified documents exist, reserved slots stay hidden, and details match records', () => {
-  assert.equal(credentialItems.length, 4)
+  assert.equal(credentialItems.length, 5)
   assert.equal(credentialItems.filter((c) => c.status === 'reserved').length, 2)
-  assert.equal(publishedCredentials.length, 2)
   assert.deepEqual(
     publishedCredentials.map((c) => c.id),
-    ['approved-technologies', 'code-tech-frontend'],
+    ['approved-technologies', 'code-tech-frontend', 'afaaqware-frontend'],
   )
+
+  const afaaqware = getVerifiedCredentials().find((item) => item.id === 'afaaqware-frontend')
+  assert.equal(afaaqware?.kind, 'certificate')
+  assert.deepEqual(afaaqware.title, {
+    en: 'Front-End Training Program',
+    ar: 'البرنامج التدريبي لتطوير الواجهات الأمامية',
+  })
+  assert.deepEqual(afaaqware.issuer, { en: 'AfaaqWare — Egypt', ar: 'AfaaqWare — مصر' })
+  assert.deepEqual(afaaqware.hours, { en: '60 Training Hours', ar: '٦٠ ساعة تدريبية' })
+  assert.deepEqual(afaaqware.period, { en: 'November 2026', ar: 'نوفمبر ٢٠٢٦' })
+  assert.equal(afaaqware.certificateId, 'AFW-FE-R08-0001')
+  assert.equal(afaaqware.document.path, '/files/credentials/afaaqware-frontend-certificate.pdf')
+  assert.equal(afaaqware.document.available, true)
 
   for (const item of publishedCredentials) {
     assert.equal(item.status, 'published')
@@ -252,6 +265,7 @@ test('ask yara: validation, grounded knowledge, and isolated rate limiter obey s
     assert.ok(context.includes('EduTrack'))
     assert.ok(context.includes('Approved Technologies W.L.L.'))
     assert.ok(context.includes('Code Tech'))
+    assert.ok(context.includes(lang === 'en' ? 'Front-End Training Program' : 'البرنامج التدريبي لتطوير الواجهات الأمامية'))
     assert.ok(context.includes('yara.5jaber@gmail.com'))
     assert.ok(context.includes(site.whatsapp))
     assert.equal(/gaza/i.test(context), false)

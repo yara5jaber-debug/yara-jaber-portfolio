@@ -23,14 +23,15 @@ export type TrainingCredential = {
 }
 
 export type CertificateCredential = {
-  id: 'code-tech-frontend'
+  id: 'code-tech-frontend' | 'afaaqware-frontend'
   kind: 'certificate'
   status: 'published'
   badge: L
-  issuer: string
-  title: string
+  issuer: L
+  title: L
   hours: L
   period: L
+  certificateId?: string
   document: CredentialDocument
 }
 
@@ -97,8 +98,8 @@ export const credentialItems: CredentialRecord[] = [
       en: 'Verified Course Certificate',
       ar: 'شهادة دورة تدريبية موثّقة',
     },
-    issuer: 'Code Tech',
-    title: 'FrontEnd Web Development',
+    issuer: { en: 'Code Tech', ar: 'Code Tech' },
+    title: { en: 'FrontEnd Web Development', ar: 'FrontEnd Web Development' },
     hours: {
       en: '120 training hours',
       ar: '١٢٠ ساعة تدريبية',
@@ -109,6 +110,39 @@ export const credentialItems: CredentialRecord[] = [
     },
     document: {
       path: '/files/credentials/frontend-web-development.pdf',
+      label: {
+        en: 'Original Certificate (PDF)',
+        ar: 'الشهادة الأصلية (PDF)',
+      },
+    },
+  },
+  {
+    id: 'afaaqware-frontend',
+    kind: 'certificate',
+    status: 'published',
+    badge: {
+      en: 'Verified Course Certificate',
+      ar: 'شهادة دورة تدريبية موثّقة',
+    },
+    issuer: {
+      en: 'AfaaqWare — Egypt',
+      ar: 'AfaaqWare — مصر',
+    },
+    title: {
+      en: 'Front-End Training Program',
+      ar: 'البرنامج التدريبي لتطوير الواجهات الأمامية',
+    },
+    hours: {
+      en: '60 Training Hours',
+      ar: '٦٠ ساعة تدريبية',
+    },
+    period: {
+      en: 'November 2026',
+      ar: 'نوفمبر ٢٠٢٦',
+    },
+    certificateId: 'AFW-FE-R08-0001',
+    document: {
+      path: '/files/credentials/afaaqware-frontend-certificate.pdf',
       label: {
         en: 'Original Certificate (PDF)',
         ar: 'الشهادة الأصلية (PDF)',

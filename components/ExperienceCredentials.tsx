@@ -143,14 +143,14 @@ function CertificateCard({
           </div>
 
           <div className="cred-body">
-            <p className="cred-org" dir="ltr">{item.issuer}</p>
-            <h3 id={`cred-${item.id}-title`} className="cred-title" dir="ltr">{item.title}</h3>
+            <p className="cred-org" dir="auto">{item.issuer[lang]}</p>
+            <h3 id={`cred-${item.id}-title`} className="cred-title" dir="auto">{item.title[lang]}</h3>
             <p className="cred-period">{item.period[lang]}</p>
 
             <dl className="cred-cert-meta">
               <div className="cred-cert-row">
                 <dt className="kicker">{c.issuerLabel}</dt>
-                <dd dir="ltr">{item.issuer}</dd>
+                <dd dir="auto">{item.issuer[lang]}</dd>
               </div>
               <div className="cred-cert-row">
                 <dt className="kicker">{c.durationLabel}</dt>
@@ -160,12 +160,18 @@ function CertificateCard({
                 <dt className="kicker">{c.datesLabel}</dt>
                 <dd>{item.period[lang]}</dd>
               </div>
+              {item.certificateId && (
+                <div className="cred-cert-row">
+                  <dt className="kicker">{c.certificateIdLabel}</dt>
+                  <dd dir="ltr">{item.certificateId}</dd>
+                </div>
+              )}
             </dl>
           </div>
         </div>
 
         <DocumentActions
-          title={`${item.issuer} — ${item.title}`}
+          title={`${item.issuer[lang]} — ${item.title[lang]}`}
           doc={item.document}
           onPreview={onPreview}
         />
