@@ -1,5 +1,4 @@
 'use client'
-import Image from 'next/image'
 import { usePrefs } from './PrefsProvider'
 import Reveal from './Reveal'
 import '@/app/about.css'
@@ -26,24 +25,20 @@ export default function About() {
           <span className="about-line about-accent"><Reveal as="span" variant="rise" delay={0.12}>{a.title[1]}</Reveal></span>
         </h2>
 
-        <div className="home-content grid gap-14 lg:grid-cols-12 lg:gap-8">
-          <figure className={`about-figure lg:col-span-4 ${ar ? 'lg:mt-12' : 'lg:mt-4'}`}>
-            <div className="about-stack">
-              <div className="about-frame" aria-hidden="true" />
-              <Reveal variant="clip" className="about-photo">
-                <Image src="/images/yara-github-profile1.webp" alt={t.portraitAlt} fill sizes="(max-width: 368px) calc(100vw - 3rem), 320px" className="about-img" />
-              </Reveal>
-            </div>
-            <span className="about-vert kicker" aria-hidden="true">{a.vertical}</span>
-          </figure>
-
-          <div className="lg:col-span-7 lg:col-start-6">
+        <div className="home-content grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+          <div className="lg:col-span-5">
             <Reveal><p className="about-lead">{a.lead}</p></Reveal>
-            <div className="about-body mt-8 grid gap-6 md:grid-cols-2">
+            <Reveal delay={0.1}>
+              <p className="kicker mt-6 text-muted">{a.vertical}</p>
+            </Reveal>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="about-body grid gap-6 md:grid-cols-2">
               <Reveal delay={0.1}><p>{a.p1}</p></Reveal>
               <Reveal delay={0.2}><p>{a.p2}</p></Reveal>
             </div>
-            <dl className="about-info mt-12">
+            <dl className="about-info mt-10">
               {a.rows.map((row, i) => (
                 <Reveal key={row.k} delay={i * 0.08} className="about-row">
                   <dt className="kicker">{row.k}</dt>

@@ -4,17 +4,6 @@
 .about-title { font-family:var(--f-display); font-weight:500; font-size:clamp(min(2.2rem,8vw),5.4vw,4.9rem); line-height:1; letter-spacing:-.01em; }
 .about-line { display:block; overflow:hidden; padding:.05em .1em .2em; margin:-.05em -.1em -.2em; }
 .about-accent { color:var(--accent); font-style:italic; }
-.about-figure { position:relative; max-width:320px; }
-.about-stack { position:relative; }
-.about-frame { position:absolute; inset:0; border:1px solid var(--accent); border-radius:50%; translate:14px 14px; }
-html[dir="rtl"] .about-frame { translate:-14px 14px; }
-.about-photo { position:relative; aspect-ratio:1; border-radius:50%; overflow:hidden; }
-.about-img { object-fit:contain; }
-.about-cap { display:flex; align-items:center; gap:.6rem; margin-top:1.8rem; color:var(--muted); }
-.about-cap svg { width:.9rem; height:.9rem; color:var(--accent); flex:none; }
-.about-vert { display:none; position:absolute; top:0; right:-2.4rem; writing-mode:vertical-rl; color:var(--muted); } /* physical right/left: logical insets would follow the vertical writing mode */
-html[dir="rtl"] .about-vert { right:auto; left:-2.4rem; }
-@media (min-width:1024px) { .about-vert { display:block; } }
 .about-lead { font-family:var(--f-display); font-size:clamp(1.5rem,2.6vw,2.15rem); line-height:1.3; }
 .about-body { color:color-mix(in srgb,var(--fg) 85%,transparent); font-size:1.02rem; line-height:1.75; }
 .about-info { border-bottom:1px solid var(--line); }

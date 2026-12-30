@@ -1,7 +1,7 @@
 'use client'
 import Image from 'next/image'
 import type { CSSProperties, PointerEvent } from 'react'
-import portraitImg from '@/public/images/yara-portrait.jpg'
+import heroPortrait from '@/public/images/yara-hero-profile.webp'
 import { usePrefs } from './PrefsProvider'
 import Signature from './Signature'
 import TechStrip from './TechStrip'
@@ -47,15 +47,14 @@ export default function Hero() {
             <div className="portrait-back" aria-hidden="true" />
             <div className="portrait-frame">
               <Image
-                src={site.portrait.src}
+                src={heroPortrait}
                 alt={t.portraitAlt}
                 fill
                 priority
-                placeholder={portraitImg.blurDataURL ? 'blur' : undefined}
-                blurDataURL={portraitImg.blurDataURL}
+                placeholder={heroPortrait.blurDataURL ? 'blur' : undefined}
                 sizes="(min-width: 1024px) 340px, 72vw"
                 className="object-cover"
-                style={{ objectPosition: site.portrait.focus }}
+                style={{ objectPosition: '50% 25%' }}
               />
             </div>
             <svg className="portrait-orbit" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse className="draw" cx="50" cy="50" rx="49" ry="47" /></svg>
