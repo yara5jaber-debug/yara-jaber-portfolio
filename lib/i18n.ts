@@ -13,7 +13,7 @@ const en = {
     num: '01', label: 'ABOUT ME', title: ['Front-end today.', 'Full-stack tomorrow.'] as [string, string],
     lead: 'Front-End Developer building responsive web applications with React.js, Next.js, and TypeScript.',
     p1: 'I work with React.js, Next.js, TypeScript, Tailwind CSS, and Supabase, and I integrate REST APIs, validate forms, and build authentication flows.',
-    p2: 'My work also covers role-based access control and database-level security with PostgreSQL and Row Level Security.',
+    p2: 'My work also covers role-based access control, PostgreSQL Row Level Security, and using AI-assisted workflows for coding, debugging, code review, and testing.',
     vertical: 'YARA JABER — PROFILE',
     rows: [
       { k: 'Focus', v: 'Front-End Development · React.js · Next.js · TypeScript' },
@@ -30,6 +30,7 @@ const en = {
     needShot: 'Screenshot needed', addFile: 'Add this file',
     caseLabel: 'CASE STUDY', back: 'All work', next: 'Next project', contents: 'Contents', glance: 'At a glance', gallery: 'More views', category: 'Category',
     controls: 'Screenshot navigation', prev: 'Previous screenshot', nextShot: 'Next screenshot', showShot: 'Show screenshot', of: 'of',
+    pauseAuto: 'Pause slideshow', resumeAuto: 'Resume slideshow',
   },
   gallerySection: {
     num: '03', label: 'MORE WORK', title: ['More', 'Projects.'] as [string, string],
@@ -237,7 +238,7 @@ const ar: Dict = {
     num: '٠١', label: 'نبذة عني', title: ['مطوّرة واجهات أمامية اليوم،', 'ومطوّرة Full-Stack غدًا.'],
     lead: 'مطوّرة واجهات أمامية (Front-End) أبني تطبيقات ويب متجاوبة بـ React.js وNext.js وTypeScript.',
     p1: 'أعمل بـ React.js وNext.js وTypeScript وTailwind CSS وSupabase، وأتولى التكامل مع واجهات REST API والتحقق من النماذج وبناء تدفقات تسجيل الدخول.',
-    p2: 'يشمل عملي أيضاً التحكم بالصلاحيات حسب الأدوار وحماية البيانات على مستوى قاعدة البيانات عبر PostgreSQL وRow Level Security.',
+    p2: 'يشمل عملي أيضاً التحكم بالصلاحيات حسب الأدوار وحماية البيانات عبر PostgreSQL وRow Level Security، مع توظيف أدوات الذكاء الاصطناعي في التطوير وتصحيح الأخطاء ومراجعة الكود والاختبار.',
     vertical: 'يارا جبر — نبذة',
     rows: [
       { k: 'التوجّه', v: 'تطوير الواجهات الأمامية · React.js · Next.js · TypeScript' },
@@ -254,6 +255,7 @@ const ar: Dict = {
     needShot: 'لقطة شاشة مطلوبة', addFile: 'أضيفي هذا الملف',
     caseLabel: 'دراسة حالة', back: 'كل الأعمال', next: 'المشروع التالي', contents: 'المحتويات', glance: 'نظرة سريعة', gallery: 'لقطات إضافية', category: 'التصنيف',
     controls: 'التنقل بين اللقطات', prev: 'اللقطة السابقة', nextShot: 'اللقطة التالية', showShot: 'عرض اللقطة', of: 'من',
+    pauseAuto: 'إيقاف العرض التلقائي', resumeAuto: 'تشغيل العرض التلقائي',
   },
   gallerySection: {
     num: '٠٣', label: 'المزيد من الأعمال', title: ['مشاريع', 'أخرى.'],

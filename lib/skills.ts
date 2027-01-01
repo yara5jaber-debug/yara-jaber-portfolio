@@ -7,7 +7,7 @@ type L = Record<Lang, string>
 // Every skill below comes from Yara's CV and her real projects. There are NO proficiency levels or percentages on purpose.
 // `projects` lists only the projects where the skill is actually part of the project's documented stack or features.
 export type ProjectId = 'talaq' | 'edutrack' | 'prayer-times' | 'photography-booking' | 'user-management-system'
-export type SkillGroupId = 'frontend' | 'backend' | 'databases' | 'tools' | 'practices'
+export type SkillGroupId = 'frontend' | 'backend' | 'databases' | 'tools' | 'practices' | 'ai'
 
 export type SkillGroup = { id: SkillGroupId; title: L; description: L }
 export type Skill = { id: string; group: SkillGroupId; name: L; projects: ProjectId[] }
@@ -18,6 +18,14 @@ export const skillGroups: SkillGroup[] = [
   { id: 'databases', title: { en: 'Databases', ar: 'قواعد البيانات' }, description: { en: 'PostgreSQL, Supabase and database-level security.', ar: 'PostgreSQL وSupabase والحماية على مستوى قاعدة البيانات.' } },
   { id: 'tools', title: { en: 'Tools', ar: 'الأدوات' }, description: { en: 'Version control, hosting and editor.', ar: 'التحكم بالإصدارات والاستضافة والمحرر.' } },
   { id: 'practices', title: { en: 'Development Practices', ar: 'ممارسات التطوير' }, description: { en: 'How I build: validation, interface states, access control.', ar: 'كيف أبني: التحقق وحالات الواجهة والتحكم بالوصول.' } },
+  {
+    id: 'ai',
+    title: { en: 'AI-Assisted Development', ar: 'التطوير بمساعدة الذكاء الاصطناعي' },
+    description: {
+      en: 'I leverage AI-powered development tools to accelerate software development, support problem-solving, and improve code quality while maintaining engineering standards.',
+      ar: 'أوظّف أدوات الذكاء الاصطناعي لتسريع عمليات تطوير البرمجيات ودعم حل المشكلات وتحسين جودة الكود، مع الالتزام بالمعايير الهندسية.',
+    },
+  },
 ]
 
 const same = (s: string): L => ({ en: s, ar: s }) // technology names stay in Latin letters in both languages
@@ -64,6 +72,16 @@ export const skills: Skill[] = [
   { id: 'states', group: 'practices', name: { en: 'Loading, empty, and error states', ar: 'حالات التحميل والفراغ والخطأ' }, projects: ['edutrack'] },
   { id: 'auth-flows', group: 'practices', name: { en: 'Authentication flows', ar: 'تدفقات تسجيل الدخول' }, projects: ['talaq', 'edutrack', 'user-management-system'] },
   { id: 'rbac', group: 'practices', name: { en: 'Role-based access control', ar: 'التحكم بالصلاحيات حسب الأدوار' }, projects: ['talaq'] },
+  // AI-Assisted Development
+  { id: 'chatgpt', group: 'ai', name: same('ChatGPT'), projects: [] },
+  { id: 'codex', group: 'ai', name: same('OpenAI Codex'), projects: [] },
+  { id: 'antigravity', group: 'ai', name: same('Google Antigravity'), projects: [] },
+  { id: 'claude', group: 'ai', name: same('Claude'), projects: [] },
+  { id: 'prompt-eng', group: 'ai', name: same('Prompt Engineering'), projects: [] },
+  { id: 'ai-coding', group: 'ai', name: same('AI-Assisted Coding'), projects: [] },
+  { id: 'ai-debugging', group: 'ai', name: same('AI-Assisted Debugging'), projects: [] },
+  { id: 'ai-review', group: 'ai', name: same('AI-Assisted Code Review'), projects: [] },
+  { id: 'ai-testing-docs', group: 'ai', name: same('AI-Assisted Testing & Documentation'), projects: [] },
 ]
 
 export const skillsOf = (group: SkillGroupId) => skills.filter((s) => s.group === group)

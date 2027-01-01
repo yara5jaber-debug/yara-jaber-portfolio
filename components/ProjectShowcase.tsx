@@ -1,5 +1,5 @@
 'use client'
-import { useRef, useState, type KeyboardEvent, type PointerEvent, type TouchEvent } from 'react'
+import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type TouchEvent } from 'react'
 import { usePrefs } from './PrefsProvider'
 import Reveal from './Reveal'
 import MediaFrame from './MediaFrame'
@@ -7,6 +7,8 @@ import ProjectLinks from './ProjectLinks'
 import { digits, type Project } from '@/lib/projects'
 import '@/app/projects.css'
 import '@/app/shot-nav.css'
+
+const AUTO_INTERVAL_MS = 4000
 
 function Stack({ stack }: { stack: string[] }) {
   return (
@@ -26,42 +28,180 @@ function Chevron({ next = false }: { next?: boolean }) {
   )
 }
 
-// Composition A (TALAQ): oversized upright title on one side; the screenshots are layered on the other.
-// One screenshot is in front; the two behind it are clickable. Previous/next buttons sit BELOW the frames (never over a
-// screenshot), work with the keyboard (Tab, then arrow keys) and with a swipe on touch screens.
-function Layered({ project }: { project: Project }) {
-  const { t, lang } = usePrefs()
-  const s = t.projectsSection
-  const rtl = lang === 'ar'
-  const media = project.media
-  const n = media.length
-  const [active, setActive] = useState(0)
-  const touchX = useRef<number | null>(null)
-  const go = (d: number) => setActive((a) => (a + d + n) % n)
-  const at = (k: number) => media[(active + k) % n]
+function PlayPauseIcon({ paused }: { paused: boolean }) {
+  return paused ? (
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+      <path d="M8 5.5v13l10-6.5-10-6.5z" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+      <rect x="6.5" y="5.5" width="3.5" height="13" rx="1" />
+      <rect x="14" y="5.5" width="3.5" height="13" rx="1" />
+    </svg>
+  )
+}
 
-  const onMove = (e: PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== 'mouse') return
-    const r = e.currentTarget.getBoundingClientRect()
-    e.currentTarget.style.setProperty('--mx', String(((e.clientX - r.left) / r.width - 0.5) * 2))
-    e.currentTarget.style.setProperty('--my', String(((e.clientY - r.top) / r.height - 0.5) * 2))
+function useCarousel(count: number, rtl: boolean) {
+  const [active, setActive] = useState(0)
+  const [userPaused, setUserPaused] = useState(false)
+  const [hoverPaused, setHoverPaused] = useState(false)
+  const [focusPaused, setFocusPaused] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(false)
+  const touchX = useRef<number | null>(null)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setReducedMotion(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
+
+  const paused = count <= 1 || userPaused || hoverPaused || focusPaused || reducedMotion
+
+  useEffect(() => {
+    if (paused) return
+    const timer = window.setInterval(() => {
+      setActive((a) => (a + 1) % count)
+    }, AUTO_INTERVAL_MS)
+    return () => window.clearInterval(timer)
+  }, [count, paused])
+
+  const go = (delta: number, manual = false) => {
+    if (manual) setUserPaused(true)
+    setActive((a) => (a + delta + count) % count)
   }
-  const onKey = (e: KeyboardEvent<HTMLElement>) => {
-    if (e.key === 'ArrowRight') go(rtl ? -1 : 1)
-    else if (e.key === 'ArrowLeft') go(rtl ? 1 : -1)
+
+  const goTo = (index: number, manual = false) => {
+    if (manual) setUserPaused(true)
+    setActive(((index % count) + count) % count)
   }
+
+  const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
+    if (count <= 1) return
+    if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      go(rtl ? -1 : 1, true)
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      go(rtl ? 1 : -1, true)
+    } else if (e.key === 'Home') {
+      e.preventDefault()
+      goTo(0, true)
+    } else if (e.key === 'End') {
+      e.preventDefault()
+      goTo(count - 1, true)
+    }
+  }
+
+  const onTouchStart = (e: TouchEvent<HTMLElement>) => {
+    touchX.current = e.touches[0].clientX
+  }
+
   const onTouchEnd = (e: TouchEvent<HTMLElement>) => {
     const start = touchX.current
     touchX.current = null
-    if (start === null) return
+    if (start === null || count <= 1) return
     const dx = e.changedTouches[0].clientX - start
-    if (Math.abs(dx) > 40) go((dx < 0 ? 1 : -1) * (rtl ? -1 : 1))
+    if (Math.abs(dx) > 40) go((dx < 0 ? 1 : -1) * (rtl ? -1 : 1), true)
   }
-  const sizes = '(min-width: 1024px) 55vw, 100vw'
+
+  const onBlurCapture = (e: FocusEvent<HTMLElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+      setFocusPaused(false)
+    }
+  }
+
+  return {
+    active,
+    userPaused,
+    togglePause: () => setUserPaused((p) => !p),
+    go,
+    goTo,
+    regionProps: {
+      onKeyDown,
+      onMouseEnter: () => setHoverPaused(true),
+      onMouseLeave: () => setHoverPaused(false),
+      onFocusCapture: () => setFocusPaused(true),
+      onBlurCapture,
+    },
+    touchProps: { onTouchStart, onTouchEnd },
+  }
+}
+
+function EditorialControls({
+  project,
+  active,
+  userPaused,
+  onPrev,
+  onNext,
+  onSelect,
+  onTogglePause,
+}: {
+  project: Project
+  active: number
+  userPaused: boolean
+  onPrev: () => void
+  onNext: () => void
+  onSelect: (index: number) => void
+  onTogglePause: () => void
+}) {
+  const { t, lang } = usePrefs()
+  const s = t.projectsSection
+  const n = project.media.length
+  if (n <= 1) return null
+
+  return (
+    <div className="pj-ctrl" role="group" aria-label={s.controls}>
+      <button type="button" className="pj-ctrl-btn" aria-label={s.prev} onClick={onPrev}>
+        <Chevron />
+      </button>
+      <div className="pj-ctrl-count">
+        <p className="pj-ctrl-top" aria-live="polite">
+          <span className="pj-ctrl-num">{digits(pad(active + 1), lang)} / {digits(pad(n), lang)}</span>
+          <span className="pj-ctrl-cap">{project.media[active].caption[lang]}</span>
+        </p>
+        <div className="pj-bars" role="group" aria-label={s.previews}>
+          {project.media.map((m, i) => (
+            <button
+              key={`${m.file}-${i}`}
+              type="button"
+              className="pj-bar-btn"
+              data-on={i === active}
+              aria-pressed={i === active}
+              aria-label={`${s.showShot}: ${m.caption[lang]}`}
+              onClick={() => onSelect(i)}
+            />
+          ))}
+        </div>
+      </div>
+      <button
+        type="button"
+        className="pj-ctrl-btn"
+        aria-pressed={userPaused}
+        aria-label={userPaused ? s.resumeAuto : s.pauseAuto}
+        title={userPaused ? s.resumeAuto : s.pauseAuto}
+        onClick={onTogglePause}
+      >
+        <PlayPauseIcon paused={userPaused} />
+      </button>
+      <button type="button" className="pj-ctrl-btn" aria-label={s.nextShot} onClick={onNext}>
+        <Chevron next />
+      </button>
+    </div>
+  )
+}
+
+// Composition A (TALAQ): editorial details on one side; single-frame auto carousel on the other (zero overlapping images).
+function Layered({ project }: { project: Project }) {
+  const { lang } = usePrefs()
+  const media = project.media
+  const carousel = useCarousel(media.length, lang === 'ar')
+  const sizes = '(min-width: 1024px) 58vw, 100vw'
 
   return (
     <article className="pj pj-layered" aria-labelledby={`${project.slug}-name`}>
-      <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
+      <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-10">
         <div className="lg:col-span-5">
           <Reveal>
             <div className="pj-eyebrow"><span className="pj-index">{digits(project.number, lang)}</span><span className="kicker">{project.category[lang]}</span></div>
@@ -77,60 +217,33 @@ function Layered({ project }: { project: Project }) {
           <Reveal delay={0.25}><ProjectLinks project={project} /></Reveal>
         </div>
 
-        <div className="lg:col-span-7" onKeyDown={onKey}>
-          <div className="pj-stage-layered" onPointerMove={onMove}>
-            <Reveal className="layer layer-main">
-              <div className="layer-move" onTouchStart={(e) => { touchX.current = e.touches[0].clientX }} onTouchEnd={onTouchEnd}>
-                <div key={active} className="frame-swap">
-                  <MediaFrame media={at(0)} domain={project.domain} sizes={sizes} priority={active === 0} />
-                </div>
-              </div>
-            </Reveal>
-            {n > 1 && (
-              <Reveal delay={0.12} className="layer layer-a">
-                <div className="layer-move">
-                  <MediaFrame media={at(1)} domain={project.domain} sizes="(min-width: 1024px) 28vw, 50vw" />
-                  <button type="button" className="layer-hit" aria-label={`${s.showShot}: ${at(1).caption[lang]}`} onClick={() => go(1)} />
-                </div>
-              </Reveal>
-            )}
-            {n > 2 && (
-              <Reveal delay={0.24} className="layer layer-b">
-                <div className="layer-move">
-                  <MediaFrame media={at(2)} domain={project.domain} sizes="(min-width: 1024px) 24vw, 50vw" />
-                  <button type="button" className="layer-hit" aria-label={`${s.showShot}: ${at(2).caption[lang]}`} onClick={() => go(2)} />
-                </div>
-              </Reveal>
-            )}
-            {project.notes?.map((note, i) => <span key={i} className={`note note-${i + 1} kicker`} aria-hidden="true">{note[lang]}</span>)}
+        <div className="lg:col-span-7" {...carousel.regionProps}>
+          <div className="pj-carousel-stage" {...carousel.touchProps}>
+            <div key={carousel.active} className="frame-swap">
+              <MediaFrame media={media[carousel.active]} domain={project.domain} sizes={sizes} priority={carousel.active === 0} />
+            </div>
           </div>
 
-          {n > 1 && (
-            <div className="pj-ctrl" role="group" aria-label={s.controls}>
-              <button type="button" className="pj-ctrl-btn" aria-label={s.prev} onClick={() => go(-1)}><Chevron /></button>
-              <div className="pj-ctrl-count">
-                <p className="pj-ctrl-top" aria-live="polite">
-                  <span className="pj-ctrl-num">{digits(pad(active + 1), lang)} / {digits(pad(n), lang)}</span>
-                  <span className="pj-ctrl-cap">{media[active].caption[lang]}</span>
-                </p>
-                <div className="pj-bars" aria-hidden="true">
-                  {media.map((m, i) => <span key={`${m.file}-${i}`} data-on={i === active} />)}
-                </div>
-              </div>
-              <button type="button" className="pj-ctrl-btn" aria-label={s.nextShot} onClick={() => go(1)}><Chevron next /></button>
-            </div>
-          )}
+          <EditorialControls
+            project={project}
+            active={carousel.active}
+            userPaused={carousel.userPaused}
+            onPrev={() => carousel.go(-1, true)}
+            onNext={() => carousel.go(1, true)}
+            onSelect={(idx) => carousel.goTo(idx, true)}
+            onTogglePause={carousel.togglePause}
+          />
         </div>
       </div>
     </article>
   )
 }
 
-// Composition B (EduTrack): full-width italic title, one large preview you can switch between
-// (tabs), then a numbered feature index beside the summary and links.
+// Composition B (EduTrack): full-width italic title, single-frame auto carousel + tabs, then numbered feature index.
 function Stage({ project }: { project: Project }) {
   const { t, lang } = usePrefs()
-  const [active, setActive] = useState(0)
+  const carousel = useCarousel(project.media.length, lang === 'ar')
+
   return (
     <article className="pj pj-stage" aria-labelledby={`${project.slug}-name`}>
       <Reveal>
@@ -140,18 +253,33 @@ function Stage({ project }: { project: Project }) {
         <span className="pj-mask"><Reveal as="span" variant="rise">{project.name}</Reveal></span>
       </h3>
 
-      <Reveal className="mt-10 lg:mt-14">
-        <div key={active} className="frame-swap">
-          <MediaFrame media={project.media[active]} domain={project.domain} sizes="(min-width: 1280px) 1200px, 100vw" priority={active === 0} />
+      <div className="mt-10 lg:mt-14" {...carousel.regionProps}>
+        <Reveal>
+          <div className="pj-carousel-stage" {...carousel.touchProps}>
+            <div key={carousel.active} className="frame-swap">
+              <MediaFrame media={project.media[carousel.active]} domain={project.domain} sizes="(min-width: 1280px) 1200px, 100vw" priority={carousel.active === 0} />
+            </div>
+          </div>
+        </Reveal>
+
+        <EditorialControls
+          project={project}
+          active={carousel.active}
+          userPaused={carousel.userPaused}
+          onPrev={() => carousel.go(-1, true)}
+          onNext={() => carousel.go(1, true)}
+          onSelect={(idx) => carousel.goTo(idx, true)}
+          onTogglePause={carousel.togglePause}
+        />
+
+        <div className="stage-tabs" role="group" aria-label={t.projectsSection.previews}>
+          {project.media.map((m, i) => (
+            <button key={`${m.file}-${i}`} type="button" className="stage-tab" aria-pressed={i === carousel.active} onClick={() => carousel.goTo(i, true)}>
+              <span className="kicker">{digits(`0${i + 1}`, lang)}</span>
+              <span>{m.caption[lang]}</span>
+            </button>
+          ))}
         </div>
-      </Reveal>
-      <div className="stage-tabs" role="group" aria-label={t.projectsSection.previews}>
-        {project.media.map((m, i) => (
-          <button key={`${m.file}-${i}`} type="button" className="stage-tab" aria-pressed={i === active} onClick={() => setActive(i)}>
-            <span className="kicker">{digits(`0${i + 1}`, lang)}</span>
-            <span>{m.caption[lang]}</span>
-          </button>
-        ))}
       </div>
 
       <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-10">

@@ -88,8 +88,6 @@ html[dir="rtl"] .sig-orbit { -webkit-mask-image:linear-gradient(to left,transpar
    Two tight lines, the orbit frames the surname, the star floats beside the first word, away from letter tails. */
 .sig-arabic .sig-rise { font-family:var(--f-display); font-style:normal; font-weight:700; line-height:1.05; }
 .sig-arabic { line-height:1; --j-height:0em;
-  --orbit-left:auto; --orbit-right:-.15em; --orbit-width:1.5em; --orbit-top:1.02em; --orbit-height:.84em; --orbit-tilt:-3deg;
-  --orbit-hide-until:0%; --orbit-full-from:0%;
   --star-right:auto; --star-left:-.22em; --star-top:.05em; }
 .sig-arabic .sig-mask + .sig-mask { margin-top:-.85em; } /* pulls the surname up under the first name */
 

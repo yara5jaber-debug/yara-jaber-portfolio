@@ -85,6 +85,9 @@ export function buildPortfolioKnowledge(lang: Lang): string {
 
   const skillsLines = skillGroups.map((group) => {
     const items = skillsOf(group.id).map((s) => s.name[lang]).join(', ')
+    if (group.id === 'ai') {
+      return `- ${group.title[lang]} (workflow tools, not specialized AI/ML engineering): ${items}`
+    }
     return `- ${group.title[lang]}: ${items}`
   })
 

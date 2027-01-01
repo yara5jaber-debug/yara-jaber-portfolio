@@ -19,6 +19,7 @@ registerHooks({
 const { dict } = await import('../lib/i18n.ts')
 const { getVerifiedCredentials } = await import('../lib/credentials-source.ts')
 const { buildPortfolioKnowledge, featuredFacts } = await import('../lib/knowledge.ts')
+const { skillGroups, skills, skillsOf } = await import('../lib/skills.ts')
 import { ASK_ENDPOINT, askYara } from '../lib/ask.ts'
 import { ASK_MAX_QUESTION_LENGTH, askAnswerLanguage, formatAskAnswer, isAskLang, normalizeQuestion, validateQuestion } from '../lib/ask-validation.ts'
 import { normalizeContact, prepareMailto, prepareWhatsApp, submitContact, validateContact } from '../lib/contact.ts'
@@ -104,6 +105,13 @@ test('projects & gallery: featured projects, gallery URLs, and ready media asset
   assert.equal(getProject('unknown'), undefined)
 
   assert.ok(existsSync(publicFile(site.portrait.src)), `Missing portrait: ${site.portrait.src}`)
+  assert.ok(existsSync(publicFile(site.ogImage)), `Missing OG image: ${site.ogImage}`)
+
+  const aiGroup = skillGroups.find((g) => g.id === 'ai')
+  assert.ok(aiGroup)
+  const aiSkills = skillsOf('ai')
+  assert.equal(aiSkills.length, 9)
+  assert.equal(new Set(skills.map((s) => s.id)).size, skills.length)
 
   for (const p of projects) {
     assert.ok(p.links.live.startsWith('https://'))

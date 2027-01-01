@@ -46,13 +46,21 @@ export const metadata: Metadata = {
     siteName: 'Yara Jaber',
     title: siteTitle,
     description: siteDescription,
-    images: [{ url: site.portrait.src, alt: 'Portrait of Yara Jaber' }],
+    images: [
+      {
+        url: site.ogImage,
+        width: 1200,
+        height: 630,
+        type: 'image/png',
+        alt: 'Yara Jaber — Front-End Developer | React.js | Next.js | TypeScript',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: siteTitle,
     description: siteDescription,
-    images: [site.portrait.src],
+    images: [site.ogImage],
   },
   robots: { index: true, follow: true },
 }
