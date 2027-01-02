@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: path },
+  robots: { index: false, follow: true },
   openGraph: {
     type: 'website',
     title: shareTitle,
@@ -42,7 +43,7 @@ export default function RecruiterPage() {
   return (
     <>
       <Nav />
-      <main><Recruiter /></main>
+      <main className="inner-main recruiter-main"><Recruiter /></main>
     </>
   )
 }

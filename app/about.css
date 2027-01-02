@@ -1,6 +1,6 @@
 /* About section styles. Colours and fonts come from the tokens in globals.css. */
 .about { position:relative; border-top:1px solid var(--line); }
-.about-num { display:block; font-family:"Playfair Display",Georgia,serif; font-style:italic; font-weight:500; font-size:clamp(4.5rem,13vw,10.5rem); line-height:.8; color:transparent; -webkit-text-stroke:1px var(--accent); }
+.about-num { display:block; font-family:"Playfair Display",Georgia,serif; font-style:italic; font-weight:500; font-size:1.5rem; line-height:1; color:var(--accent); }
 .about-title { font-family:var(--f-display); font-weight:500; font-size:clamp(min(2.2rem,8vw),5.4vw,4.9rem); line-height:1; letter-spacing:-.01em; }
 .about-line { display:block; overflow:hidden; padding:.05em .1em .2em; margin:-.05em -.1em -.2em; }
 .about-accent { color:var(--accent); font-style:italic; }

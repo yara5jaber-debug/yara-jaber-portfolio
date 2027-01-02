@@ -32,7 +32,7 @@ export default function NotFound() {
             <Link href="/" className="btn btn-solid">
               {nf.home} <span aria-hidden="true" className="inline-block rtl:-scale-x-100">→</span>
             </Link>
-            <Link href="/#projects" className="btn btn-ghost">{nf.projects}</Link>
+            <Link href="/projects" className="btn btn-ghost">{nf.projects}</Link>
           </div>
         </section>
       </main>

@@ -1,16 +1,24 @@
-/* Split each homepage section gap across the two sides of its divider. */
-.home-main, .home-main ~ .ft {
-  --home-section-inset:1.75rem;
-  --home-content-gap:1.5rem;
-}
+/* Homepage compact preview spacing and editorial rhythm. */
+.home-main ~ .ft { padding-block-start:2.5rem; }
 
-@media (min-width:1024px) {
-  .home-main, .home-main ~ .ft {
-    --home-section-inset:2.75rem;
-    --home-content-gap:2.25rem;
-  }
-}
+.hp-sec { padding-block:clamp(2.5rem,5vw,3.75rem); border-top:1px solid var(--line); }
+.hp-kicker-row { display:flex; align-items:center; gap:.85rem; }
+.hp-heading { font-family:var(--f-display); font-weight:500; font-size:clamp(1.65rem,3vw,2.5rem); line-height:1.15; }
+html[lang="ar"] .hp-heading { font-weight:700; line-height:1.4; }
+.hp-copy { max-width:58ch; color:color-mix(in srgb,var(--fg) 84%,transparent); line-height:1.7; font-size:.98rem; }
+html[lang="ar"] .hp-copy { line-height:1.95; }
 
-.home-main > section:not(.hero) { padding-block:var(--home-section-inset); }
-.home-main ~ .ft { padding-block-start:var(--home-section-inset); }
-.home-content { margin-block-start:var(--home-content-gap); }
+.hp-card { display:flex; flex-direction:column; padding:1.25rem; border:1px solid var(--line); background:var(--bg); transition:border-color .25s; }
+.hp-card:hover { border-color:var(--accent); }
+.hp-thumb { position:relative; display:block; aspect-ratio:16/10; overflow:hidden; border:1px solid var(--line); background:color-mix(in srgb,var(--bg) 92%,var(--fg)); }
+.hp-card-title { font-family:var(--f-display); font-size:1.55rem; font-weight:600; line-height:1.2; }
+
+.hp-list { border-bottom:1px solid var(--line); }
+.hp-list-row { display:grid; gap:.35rem 1.5rem; padding-block:.85rem; border-top:1px solid var(--line); font-size:.95rem; }
+@media (min-width:768px) { .hp-list-row { grid-template-columns:minmax(0,18rem) 1fr; align-items:baseline; } }
+
+.hp-compact-ul { display:grid; gap:.45rem; padding:0; list-style:none; font-size:.96rem; color:color-mix(in srgb,var(--fg) 86%,transparent); }
+.hp-compact-ul li { position:relative; padding-inline-start:1.1rem; }
+.hp-compact-ul li::before { content:""; position:absolute; inset-inline-start:0; top:.68em; width:.55rem; height:1px; background:var(--accent); }
+
+html[lang="ar"] .hp-en, html:not([lang="ar"]) .hp-ar-text { display:none; }

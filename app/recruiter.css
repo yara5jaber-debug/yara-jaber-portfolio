@@ -1,5 +1,4 @@
 /* Recruiter view. Tokens from globals.css. Print styles force a readable light palette. */
-.rc { padding-top:clamp(7rem,12vw,9rem); padding-bottom:clamp(4rem,8vw,7rem); }
 .rc-grid { display:grid; gap:3rem; }
 .rc-grid > * { min-width:0; }
 @media (min-width:1024px) { .rc-grid { grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:5rem; align-items:start; } .rc-side { position:sticky; top:7rem; } }
@@ -48,7 +47,7 @@
 @media print {
   :root, html[data-theme="dark"] { --bg:#fff; --fg:#111; --accent:#70152F; --muted:#444; --line:#bbb; --glow:transparent; }
   header, footer, .rc-actions, .ask { display:none !important; }
-  .rc { padding-top:0; }
+  .recruiter-main { padding-block:0; }
   .rc-grid { display:block; }
   .rc-sec { animation:none; break-inside:avoid; }
 }

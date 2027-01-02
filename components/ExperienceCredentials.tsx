@@ -1,4 +1,5 @@
 'use client'
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { usePrefs } from './PrefsProvider'
 import Reveal from './Reveal'
@@ -213,7 +214,7 @@ export default function ExperienceCredentials({ items }: { items: PublishedCrede
       aria-labelledby="experience-title"
     >
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
-        <SectionHeader
+        <SectionHeader as="h1"
           num={digits(c.num, lang)}
           label={c.label}
           titleId="experience-title"
@@ -232,11 +233,11 @@ export default function ExperienceCredentials({ items }: { items: PublishedCrede
         </div>
 
         <Reveal>
-          <a href="#services" className="gal-next">
+          <Link href="/services" className="gal-next">
             <span className="kicker">{c.next}</span>
             <span className="gal-next-name">{t.nav.services}</span>
             <span aria-hidden="true" className="gal-next-arrow">↓</span>
-          </a>
+          </Link>
         </Reveal>
       </div>
 

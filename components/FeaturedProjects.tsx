@@ -13,9 +13,9 @@ export default function FeaturedProjects() {
   return (
     <section id="projects" className={`projects${lang === 'ar' ? ' projects-ar' : ''}`} aria-labelledby="projects-title">
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
-        <SectionHeader num={s.num} label={s.label} titleId="projects-title" title={s.title} statement={s.statement} />
+        <SectionHeader as="h1" num={s.num} label={s.label} titleId="projects-title" title={s.title} statement={s.statement} />
 
-        <div className="home-content">
+        <div className="section-content">
           {projects.map((p, i) => (
             <div key={p.slug} className="pj-block">
               {i > 0 && <Reveal variant="line" className="pj-divider" />}

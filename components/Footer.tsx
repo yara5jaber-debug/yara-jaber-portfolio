@@ -6,7 +6,15 @@ import { digits } from '@/lib/projects'
 import { site } from '@/lib/site'
 import '@/app/contact.css'
 
-const links = ['about', 'projects', 'services', 'lab', 'contact'] as const
+const links = [
+  ['about', '/about'],
+  ['projects', '/projects'],
+  ['skills', '/skills'],
+  ['experience', '/experience'],
+  ['services', '/services'],
+  ['lab', '/lab'],
+  ['contact', '/contact'],
+] as const
 
 export default function Footer() {
   const { t, lang } = usePrefs()
@@ -18,14 +26,14 @@ export default function Footer() {
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
         <div className="ft-grid">
           <div className="ft-brand">
-            <Link href="/#home" className="ft-mark" aria-label={t.homeAria} dir="ltr">YJ<span>.</span></Link>
+            <Link href="/#home" className="ft-mark" dir="ltr"><span aria-hidden="true">YJ<span className="ft-mark-dot">.</span></span><span className="sr-only">{t.homeAria}</span></Link>
             <p className="ft-statement">{f.statement}</p>
           </div>
           <nav aria-label={f.explore} className="ft-col">
             <p className="kicker ft-head">{f.explore}</p>
             <ul>
-              {links.map((id) => <li key={id}><Link href={`/#${id}`} className="ft-link">{t.nav[id]}</Link></li>)}
-              <li><Link href="/recruiter" className="ft-link">{f.recruiter}</Link></li>
+              {links.map(([id, href]) => <li key={id}><Link prefetch={false} href={href} className="ft-link">{t.nav[id]}</Link></li>)}
+              <li><Link prefetch={false} href="/recruiter" className="ft-link">{f.recruiter}</Link></li>
             </ul>
           </nav>
           <div className="ft-col">

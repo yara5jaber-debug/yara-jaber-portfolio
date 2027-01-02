@@ -1,12 +1,12 @@
 /* Yara Lab. Tokens from globals.css; .pj-* from projects.css; .gal-next from gallery.css. */
 .lab { position:relative; border-top:1px solid var(--line); }
-.lab-filters-wrap { margin-block-start:var(--home-content-gap); }
+.lab-filters-wrap { margin-block-start:var(--section-header-gap); padding-bottom:var(--lab-filter-gap); border-bottom:1px solid var(--line); }
 .lab-filters { display:flex; flex-wrap:wrap; gap:.6rem; }
 .lab-filter { padding:.55rem 1.1rem; border:1px solid var(--line); border-radius:999px; font-size:.9rem; transition:border-color .2s,color .2s,background-color .2s; }
 .lab-filter:hover { border-color:var(--accent); color:var(--accent); }
 .lab-filter[aria-pressed="true"] { background:var(--accent-solid); border-color:var(--accent-solid); color:var(--on-solid); }
 
-.lab-grid { display:grid; gap:2.5rem; margin-block-start:var(--home-content-gap); }
+.lab-grid { display:grid; gap:2.5rem; margin-block-start:var(--lab-filter-gap); }
 .lab-grid > * { min-width:0; }
 @media (min-width:1024px) { .lab-grid:not(:has(.lab-solo)) { grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:4rem; align-items:start; } }
 .lab-solo { max-width:52rem; }
@@ -25,7 +25,7 @@ html[dir="rtl"] .lab-spec:hover .lab-spec-name, html[dir="rtl"] .lab-spec.is-on 
 .lab-spec-kind { grid-area:kind; }
 
 .lab-stage { position:relative; overflow:hidden; border:1px solid var(--line); max-width:100%; min-width:0;
-  background:radial-gradient(60% 70% at var(--mx,72%) var(--my,28%),var(--glow),transparent 70%),color-mix(in srgb,var(--fg) 3%,var(--bg)); transition:border-color .4s; }
+  background:color-mix(in srgb,var(--fg) 3%,var(--bg)); transition:border-color .4s; }
 .lab-stage.is-empty { aspect-ratio:4/3; }
 .lab-stage.lab-stage-interactive { height:auto; padding:clamp(1rem,3vw,1.75rem); }
 .lab-stage:hover { border-color:var(--accent); }

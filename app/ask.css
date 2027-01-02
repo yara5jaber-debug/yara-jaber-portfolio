@@ -1,7 +1,6 @@
 /* Ask Yara launcher and panel. Tokens from globals.css. Hidden while the signature intro plays. */
 .ask { position:fixed; inset-inline-end:1.25rem; bottom:1.25rem; z-index:45; display:flex; flex-direction:column; align-items:flex-end; gap:.8rem; }
 html[dir="rtl"] .ask { align-items:flex-start; }
-html[data-intro="play"] .ask { display:none; }
 .ask-launch { display:inline-flex; align-items:center; gap:.55rem; padding:.75rem 1.2rem; border-radius:999px; background:var(--accent-solid); color:var(--on-solid); font-size:.9rem; font-weight:500;
   box-shadow:0 8px 28px -10px rgba(45,28,24,.45); transition:transform .25s var(--ease), background-color .2s; }
 .ask-launch:hover { transform:translateY(-2px); background:color-mix(in srgb,var(--accent-solid) 85%,black); }
@@ -39,3 +38,5 @@ html[dir="rtl"] .ask-prompt:hover { transform:translateX(-3px); }
 .ask-ar .kicker { letter-spacing:0; }
 @media (max-width:480px) { .ask { inset-inline-end:.75rem; bottom:.75rem; } }
 @media (prefers-reduced-motion: reduce) { .ask-busy { animation:none; } }
+
+@media print { .ask { display:none; } }
