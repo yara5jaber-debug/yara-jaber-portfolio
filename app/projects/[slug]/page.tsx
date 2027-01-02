@@ -46,7 +46,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <>
       <Nav />
-      <main>
+      <main className="inner-main">
         <CaseStudy project={project} />
       </main>
     </>

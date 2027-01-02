@@ -31,7 +31,7 @@ export default function Skills() {
   return (
     <section id="skills" className={`skills${lang === 'ar' ? ' skills-ar' : ''}`} aria-labelledby="skills-title">
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
-        <SectionHeader num={s.num} label={s.label} titleId="skills-title" title={s.title} statement={s.statement} />
+        <SectionHeader as="h1" num={s.num} label={s.label} titleId="skills-title" title={s.title} statement={s.statement} />
 
         <div className="sk-grid">
           <nav className="sk-groups" aria-label={s.groups}>
@@ -104,11 +104,11 @@ export default function Skills() {
         </div>
 
         <Reveal>
-          <a href="#experience" className="gal-next">
+          <Link href="/experience" className="gal-next">
             <span className="kicker">{s.next}</span>
             <span className="gal-next-name">{t.nav.experience}</span>
             <span aria-hidden="true" className="gal-next-arrow">↓</span>
-          </a>
+          </Link>
         </Reveal>
       </div>
     </section>

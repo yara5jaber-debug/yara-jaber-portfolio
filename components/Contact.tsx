@@ -103,10 +103,10 @@ export default function Contact({ n }: { n: number }) {
           </div>
         </div>
 
-        <h2 id="contact-title" className="ct-title mt-10 lg:mt-14">
+        <h1 id="contact-title" className="ct-title mt-10 lg:mt-14">
           <span className="pj-line"><Reveal as="span" variant="rise">{c.title[0]}</Reveal></span>
           <span className="pj-line pj-accent"><Reveal as="span" variant="rise" delay={0.12}>{c.title[1]}</Reveal></span>
-        </h2>
+        </h1>
 
         <div className="ct-grid">
           <div className="ct-side">

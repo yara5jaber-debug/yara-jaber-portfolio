@@ -29,10 +29,10 @@ export default function Services({ n }: { n: number }) {
         </div>
 
         <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-12 lg:items-end">
-          <h2 id="services-title" className="pj-title lg:col-span-7">
+          <h1 id="services-title" className="pj-title lg:col-span-7">
             <span className="pj-line"><Reveal as="span" variant="rise">{s.title[0]}</Reveal></span>
             <span className="pj-line pj-accent"><Reveal as="span" variant="rise" delay={0.12}>{s.title[1]}</Reveal></span>
-          </h2>
+          </h1>
           <Reveal delay={0.2} className="lg:col-span-4 lg:col-start-9"><p className="pj-statement">{s.statement}</p></Reveal>
         </div>
 
@@ -85,11 +85,11 @@ export default function Services({ n }: { n: number }) {
           </p>
         </Reveal>
         <Reveal>
-          <a href="#lab" className="gal-next">
+          <Link href="/lab" className="gal-next">
             <span className="kicker">{s.next}</span>
             <span className="gal-next-name">{t.nav.lab}</span>
             <span aria-hidden="true" className="gal-next-arrow">↓</span>
-          </a>
+          </Link>
         </Reveal>
       </div>
     </section>

@@ -10,15 +10,6 @@ import { publishedGalleryProjects, type PublishedGalleryProject } from '@/lib/ga
 import '@/app/projects.css'
 import '@/app/gallery.css'
 
-const hostOf = (p: PublishedGalleryProject) => {
-  if (!p.links?.live) return ''
-  try {
-    return new URL(p.links.live).host
-  } catch {
-    return ''
-  }
-}
-
 // Text + links for one project.
 function Detail({ project }: { project: PublishedGalleryProject }) {
   const { t, lang } = usePrefs()
@@ -52,7 +43,7 @@ function Shots({ project, shot, onPick, sizes }: { project: PublishedGalleryProj
   return (
     <>
       <div key={`${project.slug}-${shot}`} className="frame-swap">
-        <MediaFrame media={media[shot]} domain={hostOf(project)} sizes={sizes} />
+        <MediaFrame media={media[shot]} sizes={sizes} />
       </div>
       {media.length > 1 && (
         <div className="stage-tabs gal-tabs" role="group" aria-label={t.gallerySection.views}>
@@ -158,11 +149,11 @@ export default function ProjectGallery() {
         </div>
 
         <Reveal>
-          <a href="#skills" className="gal-next">
+          <Link href="/skills" className="gal-next">
             <span className="kicker">{g.next}</span>
             <span className="gal-next-name">{t.skillsSection.name}</span>
             <span aria-hidden="true" className="gal-next-arrow">↓</span>
-          </a>
+          </Link>
         </Reveal>
       </div>
     </section>

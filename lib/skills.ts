@@ -92,7 +92,7 @@ export function projectInfo(id: ProjectId): ProjectInfo | null {
   const featured = getProject(id)
   if (featured) return { id, name: featured.name, href: `/projects/${featured.slug}`, featured: true }
   const g = galleryItems.find((p) => p.slug === id && p.status === 'published')
-  return g ? { id, name: g.name, href: '/#gallery', featured: false } : null
+  return g ? { id, name: g.name, href: '/projects#gallery', featured: false } : null
 }
 
 // Skills that appear in at least one of the same projects as `skill` (derived from the data above, nothing invented).

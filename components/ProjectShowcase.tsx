@@ -220,7 +220,7 @@ function Layered({ project }: { project: Project }) {
         <div className="lg:col-span-7" {...carousel.regionProps}>
           <div className="pj-carousel-stage" {...carousel.touchProps}>
             <div key={carousel.active} className="frame-swap">
-              <MediaFrame media={media[carousel.active]} domain={project.domain} sizes={sizes} priority={carousel.active === 0} />
+              <MediaFrame media={media[carousel.active]} sizes={sizes} priority={carousel.active === 0} />
             </div>
           </div>
 
@@ -257,7 +257,7 @@ function Stage({ project }: { project: Project }) {
         <Reveal>
           <div className="pj-carousel-stage" {...carousel.touchProps}>
             <div key={carousel.active} className="frame-swap">
-              <MediaFrame media={project.media[carousel.active]} domain={project.domain} sizes="(min-width: 1280px) 1200px, 100vw" priority={carousel.active === 0} />
+              <MediaFrame media={project.media[carousel.active]} sizes="(min-width: 1280px) 1200px, 100vw" priority={carousel.active === 0} />
             </div>
           </div>
         </Reveal>

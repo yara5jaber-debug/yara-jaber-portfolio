@@ -3,9 +3,9 @@ import { profile } from './profile'
 export type Lang = 'en' | 'ar'
 type Row = { k: string; v: string; ltr?: boolean }
 const en = {
-  nav: { home: 'Home', about: 'About', projects: 'Projects', experience: 'Experience', services: 'Services', lab: 'Yara Lab', contact: 'Contact' },
+  nav: { home: 'Home', about: 'About', projects: 'Projects', skills: 'Skills', experience: 'Experience', services: 'Services', lab: 'Yara Lab', contact: 'Contact' },
   getInTouch: 'Get in Touch', menu: 'Menu', theme: 'Toggle light/dark mode', langLabel: 'Switch language to Arabic', langShort: 'العربية',
-  skip: 'Skip intro', kicker: profile.title.en.toUpperCase(), name: profile.shortName.en,
+  kicker: profile.title.en.toUpperCase(), name: profile.shortName.en,
   intro: 'I design and build web experiences that are beautiful, performant, and meaningful.',
   explore: 'Explore My Work', about: 'About Me', cv: 'Download CV', cvPending: 'CV update in progress',
   portraitAlt: 'Portrait of Yara Jaber', homeAria: 'Yara Jaber — home',
@@ -228,9 +228,9 @@ const en = {
 }
 export type Dict = typeof en
 const ar: Dict = {
-  nav: { home: 'الرئيسية', about: 'نبذة عني', projects: 'المشاريع', experience: 'الخبرة', services: 'الخدمات', lab: 'المختبر', contact: 'تواصل' },
+  nav: { home: 'الرئيسية', about: 'نبذة عني', projects: 'المشاريع', skills: 'المهارات', experience: 'الخبرة', services: 'الخدمات', lab: 'المختبر', contact: 'تواصل' },
   getInTouch: 'تواصل معي', menu: 'القائمة', theme: 'تبديل الوضع الفاتح/الداكن', langLabel: 'التبديل إلى الإنجليزية', langShort: 'EN',
-  skip: 'تخطي المقدمة', kicker: profile.title.ar, name: profile.shortName.ar,
+  kicker: profile.title.ar, name: profile.shortName.ar,
   intro: 'أصمّم وأبني تجارب ويب جميلة وسريعة وذات معنى.',
   explore: 'استكشف أعمالي', about: 'نبذة عني', cv: 'تحميل السيرة الذاتية (بالإنجليزية)', cvPending: 'السيرة الذاتية قيد التحديث',
   portraitAlt: 'صورة يارا جبر', homeAria: 'يارا جبر — الرئيسية',

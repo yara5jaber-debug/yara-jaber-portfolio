@@ -20,12 +20,12 @@ export default function About() {
           </div>
         </div>
 
-        <h2 id="about-title" className="about-title mt-10 lg:mt-14">
+        <h1 id="about-title" className="about-title mt-10 lg:mt-14">
           <span className="about-line"><Reveal as="span" variant="rise">{a.title[0]}</Reveal></span>{' '}
           <span className="about-line about-accent"><Reveal as="span" variant="rise" delay={0.12}>{a.title[1]}</Reveal></span>
-        </h2>
+        </h1>
 
-        <div className="home-content grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+        <div className="section-content grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           <div className="lg:col-span-5">
             <Reveal><p className="about-lead">{a.lead}</p></Reveal>
             <Reveal delay={0.1}>

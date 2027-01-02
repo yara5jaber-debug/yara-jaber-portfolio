@@ -20,7 +20,7 @@ export default function CaseStudy({ project }: { project: Project }) {
       <header className="cs-head">
         <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
           <Reveal>
-            <Link href="/#projects" className="link-u kicker">
+            <Link href="/projects" className="link-u kicker">
               <span aria-hidden="true" className="inline-block rtl:-scale-x-100">←</span> {s.back}
             </Link>
           </Reveal>
@@ -39,7 +39,7 @@ export default function CaseStudy({ project }: { project: Project }) {
             <Reveal delay={0.15} className="lg:col-span-5 lg:col-start-8"><ProjectLinks project={project} caseStudy={false} /></Reveal>
           </div>
           <Reveal delay={0.1} className="mt-12 lg:mt-16">
-            <MediaFrame media={project.media[0]} domain={project.domain} sizes="(min-width: 1280px) 1200px, 100vw" priority />
+            <MediaFrame media={project.media[0]} sizes="(min-width: 1280px) 1200px, 100vw" priority />
           </Reveal>
         </div>
       </header>
@@ -83,7 +83,7 @@ export default function CaseStudy({ project }: { project: Project }) {
             <div className="mt-6 grid gap-8 md:grid-cols-2">
               {gallery.map((m, i) => (
                 <Reveal key={`${m.file}-${i}`} delay={i * 0.1}>
-                  <MediaFrame media={m} domain={project.domain} sizes="(min-width: 768px) 50vw, 100vw" />
+                  <MediaFrame media={m} sizes="(min-width: 768px) 50vw, 100vw" />
                   <p className="kicker cs-cap">{m.caption[lang]}</p>
                 </Reveal>
               ))}

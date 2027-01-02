@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { usePrefs } from './PrefsProvider'
 import Reveal from './Reveal'
@@ -114,7 +115,7 @@ export default function Lab({ n, experiments }: { n: number; experiments: Experi
   return (
     <section id="lab" className={`lab${lang === 'ar' ? ' lab-ar' : ''}`} aria-labelledby="lab-title">
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
-        <SectionHeader
+        <SectionHeader as="h1"
           num={num(n)}
           label={l.label}
           titleId="lab-title"
@@ -248,11 +249,11 @@ export default function Lab({ n, experiments }: { n: number; experiments: Experi
         </div>
 
         <Reveal>
-          <a href="#contact" className="gal-next">
+          <Link href="/contact" className="gal-next">
             <span className="kicker">{l.next}</span>
             <span className="gal-next-name">{t.nav.contact}</span>
             <span aria-hidden="true" className="gal-next-arrow">↓</span>
-          </a>
+          </Link>
         </Reveal>
       </div>
     </section>
