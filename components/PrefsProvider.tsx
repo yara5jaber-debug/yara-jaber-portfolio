@@ -19,6 +19,8 @@ export default function PrefsProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const el = document.documentElement
     const targetLang: Lang = el.lang === 'ar' ? 'ar' : 'en'
+    // Post-hydration sync from pre-paint boot attributes prevents SSR/client mismatch.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLang(targetLang)
     setTheme(el.dataset.theme === 'dark' ? 'dark' : 'light')
     if (targetLang === 'en') {
