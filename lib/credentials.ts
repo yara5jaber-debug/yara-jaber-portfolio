@@ -23,7 +23,7 @@ export type TrainingCredential = {
 }
 
 export type CertificateCredential = {
-  id: 'code-tech-frontend' | 'afaaqware-frontend'
+  id: 'code-tech-frontend' | 'afaaqware-frontend' | 'khibra-web-ai'
   kind: 'certificate'
   status: 'published'
   badge: L
@@ -143,6 +143,39 @@ export const credentialItems: CredentialRecord[] = [
     certificateId: 'AFW-FE-R08-0001',
     document: {
       path: '/files/credentials/afaaqware-frontend-certificate.pdf',
+      label: {
+        en: 'Original Certificate (PDF)',
+        ar: 'الشهادة الأصلية (PDF)',
+      },
+    },
+  },
+  {
+    id: 'khibra-web-ai',
+    kind: 'certificate',
+    status: 'published',
+    badge: {
+      en: 'Certificate of Attendance',
+      ar: 'شهادة حضور',
+    },
+    issuer: {
+      en: 'Khibra for Training & Digital Knowledge Development',
+      ar: 'خبرة للتدريب وتطوير المعرفة الرقمية',
+    },
+    title: {
+      en: 'Web Developer in the Era of AI',
+      ar: 'مطوّر الويب في عصر الذكاء الاصطناعي',
+    },
+    hours: {
+      en: '10 Training Hours',
+      ar: '١٠ ساعات تدريبية',
+    },
+    period: {
+      en: 'January 2, 2027',
+      ar: '٢ يناير ٢٠٢٧',
+    },
+    certificateId: 'KH-CERT-2027-EJ5U',
+    document: {
+      path: '/files/credentials/khibra-web-ai-certificate.pdf',
       label: {
         en: 'Original Certificate (PDF)',
         ar: 'الشهادة الأصلية (PDF)',
