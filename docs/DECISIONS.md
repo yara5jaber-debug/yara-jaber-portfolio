@@ -100,3 +100,9 @@
 - Connected `lib/ask.ts` (`ASK_ENDPOINT = '/api/ask'`) to `app/api/ask/route.ts`, calling the Google Gemini REST `generateContent` endpoint directly via native `fetch` with a 12s `AbortSignal.timeout` and `x-goog-api-key` header (server-side `GEMINI_API_KEY`, optional `ASK_MODEL` defaulting to `gemini-2.5-flash`).
 - Grounded context is generated per language strictly from verified `published` local modules (`buildPortfolioKnowledge(lang)` in `lib/knowledge.ts`), excluding draft Journal entries, reserved credential slots, geographic references, and unverified claims.
 - Requests enforce same-origin validation, `application/json`, `2500`-byte body cap, `500`-character sanitized question limit (`lib/ask-validation.ts`), strict `'en' | 'ar'` check, isolated `allowAsk` rate limits (`6 / 10min`, `25 / 24h`, `300 / 24h` global in `lib/rate-limit.ts`), and `503` graceful `mailto:` fallback when unconfigured.
+
+## Portfolio refinement
+
+- Keep compact homepage previews on the server. Render their bilingual copy together and use the document language to select the visible copy. The existing preference provider still owns language switching and local storage. Only the two project image alt strings use a small client boundary.
+- Load the Ask Yara panel when the shared trigger is activated. Put mobile navigation in a native modal dialog so the top layer and background inertness also cover the Ask Yara trigger and panel.
+- Use direct lint dependencies with ESLint 9 and the Babel parser to retain the existing rules alongside the TypeScript 7 CLI. Generate Next.js route types before the independent CI type check.

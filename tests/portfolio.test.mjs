@@ -95,6 +95,15 @@ test('journal removal: articles archived and permanent redirects configured', as
       ['/journal/:slug', '/#projects', true],
     ],
   )
+
+  for (const seg of ['about', 'projects', 'skills', 'experience', 'services', 'lab', 'contact']) {
+    assert.ok(existsSync(path.join(root, 'app', seg, 'page.tsx')), `Missing dedicated page route: /${seg}`)
+  }
+  const { default: sitemapFn } = await import('../app/sitemap.ts')
+  const entries = sitemapFn()
+  for (const seg of ['/about', '/projects', '/skills', '/experience', '/services', '/lab', '/contact']) {
+    assert.ok(entries.some((e) => e.url.endsWith(seg)), `Missing sitemap entry for ${seg}`)
+  }
 })
 
 test('projects & gallery: featured projects, gallery URLs, and ready media assets exist on disk', () => {
@@ -137,11 +146,11 @@ test('projects & gallery: featured projects, gallery URLs, and ready media asset
 })
 
 test('credentials: verified documents exist, reserved slots stay hidden, and details match records', () => {
-  assert.equal(credentialItems.length, 5)
+  assert.equal(credentialItems.length, 6)
   assert.equal(credentialItems.filter((c) => c.status === 'reserved').length, 2)
   assert.deepEqual(
     publishedCredentials.map((c) => c.id),
-    ['approved-technologies', 'code-tech-frontend', 'afaaqware-frontend'],
+    ['approved-technologies', 'code-tech-frontend', 'afaaqware-frontend', 'khibra-web-ai'],
   )
 
   const afaaqware = getVerifiedCredentials().find((item) => item.id === 'afaaqware-frontend')
@@ -154,6 +163,19 @@ test('credentials: verified documents exist, reserved slots stay hidden, and det
   assert.deepEqual(afaaqware.hours, { en: '60 Training Hours', ar: '٦٠ ساعة تدريبية' })
   assert.deepEqual(afaaqware.period, { en: 'November 2026', ar: 'نوفمبر ٢٠٢٦' })
   assert.equal(afaaqware.certificateId, 'AFW-FE-R08-0001')
+
+  const khibra = getVerifiedCredentials().find((item) => item.id === 'khibra-web-ai')
+  assert.equal(khibra?.kind, 'certificate')
+  assert.deepEqual(khibra.title, {
+    en: 'Web Developer in the Era of AI',
+    ar: 'مطوّر الويب في عصر الذكاء الاصطناعي',
+  })
+  assert.deepEqual(khibra.hours, { en: '10 Training Hours', ar: '١٠ ساعات تدريبية' })
+  assert.deepEqual(khibra.period, { en: 'January 2, 2027', ar: '٢ يناير ٢٠٢٧' })
+  assert.equal(khibra.certificateId, 'KH-CERT-2027-EJ5U')
+  assert.deepEqual(khibra.badge, { en: 'Certificate of Attendance', ar: 'شهادة حضور' })
+  assert.equal(khibra.document.path, '/files/credentials/khibra-web-ai-certificate.pdf')
+  assert.equal(khibra.document.available, true)
   assert.equal(afaaqware.document.path, '/files/credentials/afaaqware-frontend-certificate.pdf')
   assert.equal(afaaqware.document.available, true)
 

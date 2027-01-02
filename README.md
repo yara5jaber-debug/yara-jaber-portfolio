@@ -36,8 +36,7 @@ The portfolio is built using:
 
 ## Current Features
 
-- Editorial-inspired personal brand and visual identity.
-- Custom animated signature introduction (`SignatureIntro`).
+- Editorial-inspired personal brand and multi-page visual identity (`/`, `/about`, `/projects`, `/skills`, `/experience`, `/services`, `/lab`, `/contact`, `/recruiter`).
 - Responsive Hero section and `Footer` landmark.
 - Custom SVG signature typography (`Signature`, `BrandJ`).
 - Bilingual content architecture (English and Arabic) with RTL support.
@@ -144,9 +143,13 @@ Use `.env.example` as a template for environment settings. Contact submits direc
 
 ```bash
 npm run typecheck
-node --test tests/portfolio.test.mjs
+npm run lint
+npm test
 npm run build
+npm run test:e2e
 ```
+
+For browser tests, set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=playwright-test-key` in the environment before running the production build, and install Chromium with `npx playwright install chromium`. The Contact test intercepts its outgoing request and verifies the payload. The test value is for local and CI builds only.
 
 ## Project Structure
 
