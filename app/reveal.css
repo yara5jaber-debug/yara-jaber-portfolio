@@ -1,6 +1,6 @@
 /* Reusable scroll-reveal system. <Reveal variant="..."> adds data-in="1" when the element enters the viewport. */
 /* Initial hidden states apply only when JS is active (data-js="1") and motion is not reduced. */
-.reveal { --rd:0s; transition:opacity .9s var(--ease) var(--rd), transform .9s var(--ease) var(--rd), clip-path 1.1s var(--ease) var(--rd); }
+.reveal { --rd:0s; transition:opacity .55s var(--ease) var(--rd), transform .55s var(--ease) var(--rd), clip-path .65s var(--ease) var(--rd); }
 .reveal-rise { display:block; }
 html[data-js="1"] .reveal-up:not([data-in]) { opacity:0; transform:translateY(24px); }
 html[data-js="1"] .reveal-rise:not([data-in]) { transform:translateY(112%); }

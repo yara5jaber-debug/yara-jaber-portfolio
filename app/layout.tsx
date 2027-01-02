@@ -10,6 +10,7 @@ import '@fontsource/ibm-plex-sans-arabic/400.css'
 import '@fontsource/ibm-plex-sans-arabic/500.css'
 import './globals.css'
 import Footer from '@/components/Footer'
+import AskYaraTrigger from '@/components/AskYaraTrigger'
 import PrefsProvider from '@/components/PrefsProvider'
 import { profile } from '@/lib/profile'
 import { site, siteUrl } from '@/lib/site'
@@ -72,19 +73,19 @@ export const viewport: Viewport = {
   ],
 }
 
-// Runs before first paint: marks JS active, restores language/theme without flash, and decides whether the intro plays this session.
+// Runs before first paint: marks JS active and restores language/theme without flash.
 const boot = `(function(){try{var d=document.documentElement,s=localStorage;d.dataset.js='1';
+function legacyGallery(){if(location.pathname==='/'&&location.hash==='#gallery')location.replace('/projects'+location.search+'#gallery')}
+legacyGallery();addEventListener('hashchange',legacyGallery);
+
 if(s.getItem('yj-lang')==='ar'){d.lang='ar';d.dir='rtl';d.dataset.langSync='pending';setTimeout(function(){delete d.dataset.langSync},1500)}
-if(s.getItem('yj-theme')==='dark')d.dataset.theme='dark';
-var skip=matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('yj-intro');
-d.dataset.intro=skip?'skip':'play';
-if(!skip)setTimeout(function(){if(d.dataset.intro==='play')d.dataset.intro='done'},3500)}catch(e){}})();`
+if(s.getItem('yj-theme')==='dark')d.dataset.theme='dark';}catch(e){}})();`
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" dir="ltr" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: boot }} /></head>
-      <body><PrefsProvider>{children}<Footer /></PrefsProvider></body>
+      <body><PrefsProvider>{children}<Footer /><AskYaraTrigger /></PrefsProvider></body>
     </html>
   )
 }
